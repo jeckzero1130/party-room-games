@@ -73,12 +73,13 @@ npm run verify:songs     # 모든 곡이 iTunes 미리듣기를 반환하는지 
 ```
 
 - 주제당 15곡 이상, 한 판에 10곡을 무작위로 냅니다. 주제 곡이 모자라면 다른 주제 곡으로 채웁니다.
-- 재생 시 `https://itunes.apple.com/search?term=...&media=music&country=KR`로 미리듣기 URL을 찾습니다.
+- 재생 시 `https://itunes.apple.com/search?term=...&media=music&country=US`로 미리듣기 URL을 찾습니다.
   찾지 못하면 그 곡은 자동으로 건너뜁니다.
 - 곡을 추가·수정한 뒤에는 `npm run verify:songs`로 확인하고, ❌·⚠️ 곡은 검색어(`itunesQuery`)를 고치거나 교체하세요.
 
 ## 알려진 제한
 
-- 노래 맞추기는 iTunes 미리듣기에 의존합니다. 국가별 스토어 사정으로 일부 곡이 빠질 수 있습니다(자동 스킵).
+- 노래 맞추기는 iTunes 미리듣기에 의존합니다. 한국 스토어(KR)는 음악 검색 결과가 없어 미국 스토어(US)를 씁니다. 곡이 내려가면 자동으로 건너뜁니다.
+- `verify:songs`를 프록시 환경에서 돌릴 때는 `NODE_USE_ENV_PROXY=1`을 붙이세요(Node 내장 fetch는 프록시 변수를 읽지 않음).
 - 한 팀의 차례 도중 새로고침하면 그 팀의 차례가 처음부터 다시 시작됩니다(이미 얻은 점수는 유지).
 - 기록은 같은 기기·같은 브라우저의 localStorage에만 저장됩니다.

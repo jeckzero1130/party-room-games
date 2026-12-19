@@ -10,6 +10,8 @@ export interface Preview {
 }
 
 const API = 'https://itunes.apple.com/search'
+/** 한국 스토어(KR)는 음악 검색 결과가 0건이라 미국 스토어 사용 (2026-12 확인) */
+export const ITUNES_COUNTRY = 'US'
 const mem = new Map<string, Preview | null>()
 const inflight = new Map<string, Promise<Preview | null>>()
 
@@ -56,7 +58,7 @@ function parse(json: { results?: ItunesResult[] }): Preview | null {
 }
 
 function buildUrl(term: string, extra = '') {
-  return `${API}?term=${encodeURIComponent(term)}&media=music&entity=song&limit=5&country=KR${extra}`
+  return `${API}?term=${encodeURIComponent(term)}&media=music&entity=song&limit=5&country=${ITUNES_COUNTRY}${extra}`
 }
 
 let jsonpSeq = 0

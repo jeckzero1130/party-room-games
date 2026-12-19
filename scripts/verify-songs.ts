@@ -27,7 +27,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 
 async function search(term: string): Promise<Hit[]> {
-  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=5&country=KR`
+  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=5&country=US`
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch(url)
     if (res.status === 403 || res.status === 429 || res.status >= 500) {
