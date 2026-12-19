@@ -86,7 +86,7 @@ export default function TelepathyPose({ teamId, index, isLast, onTurnEnd }: Turn
           {round} / {CHANCES}번째 · <span className="text-good">성공 {log.filter((l) => l.ok).length}</span>
         </span>
       </div>
-      <div className="flex min-h-[30dvh] flex-col items-center justify-center rounded-[2.5rem] border-4 border-neon-violet bg-surface p-6 text-center">
+      <div className="flex min-h-[22dvh] flex-col items-center justify-center rounded-[2.5rem] border-4 border-neon-violet sm:min-h-[30dvh] bg-surface p-6 text-center">
         {word && (
           <>
             <span className="text-6xl sm:text-7xl" aria-hidden>

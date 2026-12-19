@@ -98,7 +98,7 @@ export default function Charades({ teamId, index, isLast, onTurnEnd }: TurnProps
       <button
         type="button"
         aria-label={visible ? `제시어 ${word?.word ?? ''}` : '누르고 있는 동안 제시어 보기'}
-        className={`relative flex min-h-[40dvh] flex-1 flex-col items-center justify-center rounded-[2.5rem] border-4 p-6 transition ${
+        className={`relative flex min-h-[26dvh] flex-1 flex-col sm:min-h-[40dvh] items-center justify-center rounded-[2.5rem] border-4 p-6 transition ${
           flash === 'ok' ? 'border-good bg-good/20' : flash === 'pass' ? 'border-muted bg-surface-2' : 'border-neon-pink bg-surface'
         }`}
         onPointerDown={() => setHolding(true)}

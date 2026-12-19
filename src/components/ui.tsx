@@ -15,8 +15,8 @@ const VARIANT: Record<Variant, string> = {
 }
 const SIZE: Record<Size, string> = {
   md: 'min-h-12 px-5 text-lg rounded-2xl',
-  lg: 'min-h-16 px-7 text-2xl rounded-3xl',
-  xl: 'min-h-24 px-8 text-3xl sm:text-4xl rounded-[2rem]',
+  lg: 'min-h-16 px-4 sm:px-7 text-xl sm:text-2xl rounded-3xl',
+  xl: 'min-h-20 sm:min-h-24 px-4 sm:px-8 text-2xl sm:text-4xl rounded-[2rem]',
 }
 
 export function Btn({

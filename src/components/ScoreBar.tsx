@@ -1,6 +1,6 @@
 import { useSession } from '../store/session'
 import { leaders, totals } from '../lib/scoring'
-import { TeamBadge } from './ui'
+import { teamColor } from '../lib/teamStyle'
 
 /** 상단 고정 팀별 점수 바. 누르면 점수 패널 열기. */
 export function ScoreBar({ onOpenPanel }: { onOpenPanel: () => void }) {
@@ -11,25 +11,30 @@ export function ScoreBar({ onOpenPanel }: { onOpenPanel: () => void }) {
   const lead = new Set(leaders(events, teams))
   return (
     <div className="flex gap-2 overflow-x-auto px-3 pb-2 [scrollbar-width:none] sm:px-4">
-      {teams.map((t, i) => (
+      {teams.map((t) => {
+        const c = teamColor(t.color)
+        return (
         <button
           key={t.id}
           type="button"
           onClick={onOpenPanel}
           aria-label={`${t.name} 팀 ${tot[t.id]}점${lead.has(t.id) ? ', 선두' : ''}. 점수 패널 열기`}
-          className={`flex min-h-12 shrink-0 grow basis-0 items-center gap-2 rounded-2xl border-2 bg-surface px-3 py-1 text-left transition active:scale-95 ${
+          className={`flex min-h-12 shrink-0 grow basis-0 items-center gap-1.5 rounded-2xl border-2 bg-surface py-1 pl-2 pr-3 text-left transition active:scale-95 sm:gap-2 ${
             lead.has(t.id) ? 'border-neon-amber shadow-[0_0_16px_rgba(251,191,36,0.45)]' : 'border-line'
           }`}
-          style={{ minWidth: 120 }}
+          style={{ minWidth: 96, borderLeft: `8px solid ${c.bg}` }}
         >
-          <TeamBadge team={t} index={i} size={32} />
+          <span aria-hidden className="text-lg font-black sm:text-xl" style={{ color: c.bg }}>
+            {c.symbol}
+          </span>
           <span className="min-w-0 flex-1 truncate text-base font-bold sm:text-lg">
-            {lead.has(t.id) && <span aria-hidden>👑 </span>}
+            {lead.has(t.id) && <span aria-hidden>👑</span>}
             {t.name}
           </span>
           <span className="text-2xl font-black tabular-nums sm:text-3xl">{tot[t.id]}</span>
         </button>
-      ))}
+        )
+      })}
     </div>
   )
 }

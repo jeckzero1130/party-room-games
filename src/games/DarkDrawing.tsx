@@ -162,7 +162,7 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
           </button>
         </div>
       )}
-      <div className="relative min-h-[45dvh] flex-1">
+      <div className="relative min-h-[40dvh] flex-1">
         <div className="absolute inset-0">
           <DarkCanvas mode={phase === 'draw' ? 'draw' : 'reveal'} strokesRef={strokes} onRevealDone={() => setRevealed(true)} />
         </div>

@@ -154,7 +154,7 @@ export default function TeamBuild() {
           </div>
           <p className="mt-3 text-base text-muted">팀 이름을 비워 두면 기본 이름이 순서대로 붙어요.</p>
 
-          <div className="sticky bottom-0 mt-6 grid grid-cols-1 gap-3 bg-gradient-to-t from-bg via-bg/95 to-transparent pb-[calc(env(safe-area-inset-bottom)+8px)] pt-4 sm:grid-cols-2">
+          <div className="sticky bottom-0 mt-6 grid gap-3 bg-gradient-to-t from-bg via-bg/95 to-transparent pb-[calc(env(safe-area-inset-bottom)+8px)] pt-4 grid-cols-2">
             <Btn size="xl" variant={drawn ? 'secondary' : 'primary'} onClick={draw} disabled={shuffling}>
               {shuffling ? '섞는 중… 🎲' : drawn ? '🔄 다시 뽑기' : '🎲 랜덤 뽑기'}
             </Btn>
