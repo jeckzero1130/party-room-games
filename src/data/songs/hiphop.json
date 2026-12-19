@@ -245,5 +245,143 @@
     "artist": "Drake",
     "itunesQuery": "God's Plan Drake",
     "trackId": 1406109863
+  },
+  {
+    "title": "All I Wanna Do",
+    "artist": "박재범",
+    "itunesQuery": "All I Wanna Do Jay Park",
+    "en": {
+      "artist": "Jay Park"
+    },
+    "ja": {
+      "artist": "Jay Park"
+    },
+    "trackId": 1580386679
+  },
+  {
+    "title": "Small girl",
+    "artist": "이영지",
+    "itunesQuery": "Small girl Lee Young Ji",
+    "en": {
+      "artist": "Lee Young Ji"
+    },
+    "ja": {
+      "artist": "Lee Young Ji"
+    },
+    "trackId": 6791534453
+  },
+  {
+    "title": "SPOT!",
+    "artist": "지코, 제니",
+    "itunesQuery": "SPOT! ZICO JENNIE",
+    "en": {
+      "artist": "ZICO"
+    },
+    "ja": {
+      "artist": "ZICO"
+    },
+    "trackId": 1742019076
+  },
+  {
+    "title": "Mockingbird",
+    "artist": "Eminem",
+    "itunesQuery": "Mockingbird Eminem",
+    "trackId": 1425131554
+  },
+  {
+    "title": "The Real Slim Shady",
+    "artist": "Eminem",
+    "itunesQuery": "The Real Slim Shady Eminem",
+    "trackId": 1440906589
+  },
+  {
+    "title": "Stronger",
+    "artist": "Kanye West",
+    "itunesQuery": "Stronger Kanye West",
+    "trackId": 1442846328
+  },
+  {
+    "title": "Gold Digger",
+    "artist": "Kanye West, Jamie Foxx",
+    "itunesQuery": "Gold Digger Kanye West",
+    "trackId": 1440763833
+  },
+  {
+    "title": "Hotline Bling",
+    "artist": "Drake",
+    "itunesQuery": "Hotline Bling Drake",
+    "trackId": 1440841730
+  },
+  {
+    "title": "One Dance",
+    "artist": "Drake, Wizkid, Kyla",
+    "itunesQuery": "One Dance Drake",
+    "trackId": 1440841384
+  },
+  {
+    "title": "Not Like Us",
+    "artist": "Kendrick Lamar",
+    "itunesQuery": "Not Like Us Kendrick Lamar",
+    "trackId": 1781353929
+  },
+  {
+    "title": "rockstar",
+    "artist": "Post Malone, 21 Savage",
+    "itunesQuery": "rockstar Post Malone 21 Savage",
+    "trackId": 1373506170
+  },
+  {
+    "title": "goosebumps",
+    "artist": "Travis Scott",
+    "itunesQuery": "goosebumps Travis Scott",
+    "trackId": 1151481750
+  },
+  {
+    "title": "Lucid Dreams",
+    "artist": "Juice WRLD",
+    "itunesQuery": "Lucid Dreams Juice WRLD",
+    "trackId": 1447177630
+  },
+  {
+    "title": "Hot in Herre",
+    "artist": "Nelly",
+    "itunesQuery": "Hot in Herre Nelly",
+    "trackId": 1440735156
+  },
+  {
+    "title": "Low",
+    "artist": "Flo Rida, T-Pain",
+    "itunesQuery": "Low Flo Rida T-Pain",
+    "trackId": 272171635
+  },
+  {
+    "title": "Thrift Shop",
+    "artist": "Macklemore & Ryan Lewis",
+    "itunesQuery": "Thrift Shop Macklemore",
+    "trackId": 560097550
+  },
+  {
+    "title": "Can't Hold Us",
+    "artist": "Macklemore & Ryan Lewis",
+    "itunesQuery": "Can't Hold Us Macklemore",
+    "trackId": 560097549
+  },
+  {
+    "title": "Black and Yellow",
+    "artist": "Wiz Khalifa",
+    "itunesQuery": "Black and Yellow Wiz Khalifa",
+    "trackId": 410746673
+  },
+  {
+    "title": "Bodak Yellow",
+    "artist": "Cardi B",
+    "itunesQuery": "Bodak Yellow Cardi B",
+    "trackId": 1368105797
+  },
+  {
+    "title": "Hey Ya!",
+    "artist": "OutKast",
+    "itunesQuery": "Hey Ya! OutKast",
+    "trackId": 1774799818
   }
 ]

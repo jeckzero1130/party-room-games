@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { SONGS, SONG_TOPICS, buildSongQueue, songKey } from './index'
 
 describe('노래 데이터', () => {
-  it('노래 주제마다 30곡 이상, 다른 주제 파일은 없음', () => {
+  it('노래 주제마다 50곡 이상, 다른 주제 파일은 없음', () => {
     const keys = new Set(SONG_TOPICS.map((t) => t.key))
     for (const s of SONGS) expect(keys.has(s.topic), `알 수 없는 주제: ${s.topic}`).toBe(true)
-    for (const t of SONG_TOPICS) expect(SONGS.filter((s) => s.topic === t.key).length, t.key).toBeGreaterThanOrEqual(30)
+    for (const t of SONG_TOPICS) expect(SONGS.filter((s) => s.topic === t.key).length, t.key).toBeGreaterThanOrEqual(50)
   })
 
   it('모든 곡에 검색어와 trackId가 있고 같은 곡이 중복되지 않음', () => {

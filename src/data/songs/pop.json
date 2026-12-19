@@ -1,17 +1,5 @@
 [
   {
-    "title": "Bohemian Rhapsody",
-    "artist": "Queen",
-    "itunesQuery": "Bohemian Rhapsody Queen",
-    "trackId": 6781024437
-  },
-  {
-    "title": "Billie Jean",
-    "artist": "Michael Jackson",
-    "itunesQuery": "Billie Jean Michael Jackson",
-    "trackId": 269573364
-  },
-  {
     "title": "Shape of You",
     "artist": "Ed Sheeran",
     "itunesQuery": "Shape of You Ed Sheeran",
@@ -40,30 +28,6 @@
     "artist": "Billie Eilish",
     "itunesQuery": "bad guy Billie Eilish",
     "trackId": 1450695739
-  },
-  {
-    "title": "Hey Jude",
-    "artist": "The Beatles",
-    "itunesQuery": "Hey Jude The Beatles",
-    "trackId": 1441133277
-  },
-  {
-    "title": "Dancing Queen",
-    "artist": "ABBA",
-    "itunesQuery": "Dancing Queen ABBA",
-    "trackId": 1422648513
-  },
-  {
-    "title": "I Want It That Way",
-    "artist": "Backstreet Boys",
-    "itunesQuery": "I Want It That Way Backstreet Boys",
-    "trackId": 283567164
-  },
-  {
-    "title": "...Baby One More Time",
-    "artist": "Britney Spears",
-    "itunesQuery": "Baby One More Time Britney Spears",
-    "trackId": 273143820
   },
   {
     "title": "Rolling in the Deep",
@@ -168,15 +132,171 @@
     "trackId": 1029609244
   },
   {
-    "title": "Thriller",
-    "artist": "Michael Jackson",
-    "itunesQuery": "Thriller Michael Jackson",
-    "trackId": 269573303
+    "title": "Perfect",
+    "artist": "Ed Sheeran",
+    "itunesQuery": "Perfect Ed Sheeran",
+    "trackId": 1193701400
   },
   {
-    "title": "Let It Be",
-    "artist": "The Beatles",
-    "itunesQuery": "Let It Be The Beatles",
-    "trackId": 1441164738
+    "title": "Hello",
+    "artist": "Adele",
+    "itunesQuery": "Hello Adele",
+    "trackId": 1544494392
+  },
+  {
+    "title": "Easy On Me",
+    "artist": "Adele",
+    "itunesQuery": "Easy On Me Adele",
+    "trackId": 1590036021
+  },
+  {
+    "title": "Blank Space",
+    "artist": "Taylor Swift",
+    "itunesQuery": "Blank Space Taylor Swift",
+    "trackId": 1440935808
+  },
+  {
+    "title": "Anti-Hero",
+    "artist": "Taylor Swift",
+    "itunesQuery": "Anti-Hero Taylor Swift",
+    "trackId": 1649434293
+  },
+  {
+    "title": "Locked Out of Heaven",
+    "artist": "Bruno Mars",
+    "itunesQuery": "Locked Out of Heaven Bruno Mars",
+    "trackId": 573962551
+  },
+  {
+    "title": "Die With A Smile",
+    "artist": "Lady Gaga, Bruno Mars",
+    "itunesQuery": "Die With A Smile Lady Gaga Bruno Mars",
+    "trackId": 1762656732
+  },
+  {
+    "title": "Bad Romance",
+    "artist": "Lady Gaga",
+    "itunesQuery": "Bad Romance Lady Gaga",
+    "trackId": 1440814279
+  },
+  {
+    "title": "Umbrella",
+    "artist": "Rihanna, JAY-Z",
+    "itunesQuery": "Umbrella Rihanna",
+    "trackId": 1472503762
+  },
+  {
+    "title": "Halo",
+    "artist": "Beyoncé",
+    "itunesQuery": "Halo Beyonce",
+    "trackId": 296016893
+  },
+  {
+    "title": "Crazy in Love",
+    "artist": "Beyoncé, JAY-Z",
+    "itunesQuery": "Crazy in Love Beyonce",
+    "trackId": 201274644
+  },
+  {
+    "title": "Sorry",
+    "artist": "Justin Bieber",
+    "itunesQuery": "Sorry Justin Bieber",
+    "trackId": 1440826320
+  },
+  {
+    "title": "drivers license",
+    "artist": "Olivia Rodrigo",
+    "itunesQuery": "drivers license Olivia Rodrigo",
+    "trackId": 1560735480
+  },
+  {
+    "title": "good 4 u",
+    "artist": "Olivia Rodrigo",
+    "itunesQuery": "good 4 u Olivia Rodrigo",
+    "trackId": 1560735856
+  },
+  {
+    "title": "Levitating",
+    "artist": "Dua Lipa",
+    "itunesQuery": "Levitating Dua Lipa",
+    "trackId": 1538003843
+  },
+  {
+    "title": "Starboy",
+    "artist": "The Weeknd, Daft Punk",
+    "itunesQuery": "Starboy The Weeknd",
+    "trackId": 1440870375
+  },
+  {
+    "title": "Espresso",
+    "artist": "Sabrina Carpenter",
+    "itunesQuery": "Espresso Sabrina Carpenter",
+    "trackId": 1744253558
+  },
+  {
+    "title": "BIRDS OF A FEATHER",
+    "artist": "Billie Eilish",
+    "itunesQuery": "BIRDS OF A FEATHER Billie Eilish",
+    "trackId": 1739659142
+  },
+  {
+    "title": "Counting Stars",
+    "artist": "OneRepublic",
+    "itunesQuery": "Counting Stars OneRepublic",
+    "trackId": 1440854619
+  },
+  {
+    "title": "Believer",
+    "artist": "Imagine Dragons",
+    "itunesQuery": "Believer Imagine Dragons",
+    "trackId": 1411628233
+  },
+  {
+    "title": "Wake Me Up",
+    "artist": "Avicii",
+    "itunesQuery": "Wake Me Up Avicii",
+    "trackId": 1440872929
+  },
+  {
+    "title": "7 rings",
+    "artist": "Ariana Grande",
+    "itunesQuery": "7 rings Ariana Grande",
+    "trackId": 1450334168
+  },
+  {
+    "title": "Chandelier",
+    "artist": "Sia",
+    "itunesQuery": "Chandelier Sia",
+    "trackId": 882945383
+  },
+  {
+    "title": "Havana",
+    "artist": "Camila Cabello",
+    "itunesQuery": "Havana Camila Cabello",
+    "trackId": 1321217032
+  },
+  {
+    "title": "Call Me Maybe",
+    "artist": "Carly Rae Jepsen",
+    "itunesQuery": "Call Me Maybe Carly Rae Jepsen",
+    "trackId": 1442997912
+  },
+  {
+    "title": "Somebody That I Used to Know",
+    "artist": "Gotye, Kimbra",
+    "itunesQuery": "Somebody That I Used to Know Gotye",
+    "trackId": 1440754487
+  },
+  {
+    "title": "Heat Waves",
+    "artist": "Glass Animals",
+    "itunesQuery": "Heat Waves Glass Animals",
+    "trackId": 1508562516
+  },
+  {
+    "title": "Sunflower",
+    "artist": "Post Malone, Swae Lee",
+    "itunesQuery": "Sunflower Post Malone Swae Lee",
+    "trackId": 1445949267
   }
 ]

@@ -341,5 +341,255 @@
       "artist": "iKON"
     },
     "trackId": 1339623399
+  },
+  {
+    "title": "봄날",
+    "artist": "방탄소년단",
+    "itunesQuery": "Spring Day BTS",
+    "en": {
+      "title": "Spring Day",
+      "artist": "BTS"
+    },
+    "ja": {
+      "artist": "BTS",
+      "title": "Spring Day"
+    },
+    "trackId": 1596529381
+  },
+  {
+    "title": "작은 것들을 위한 시",
+    "artist": "방탄소년단",
+    "itunesQuery": "Boy With Luv BTS",
+    "en": {
+      "title": "Boy With Luv",
+      "artist": "BTS"
+    },
+    "ja": {
+      "artist": "BTS",
+      "title": "Boy With Luv"
+    },
+    "trackId": 1599172208
+  },
+  {
+    "title": "내가 제일 잘 나가",
+    "artist": "2NE1",
+    "itunesQuery": "I Am the Best 2NE1",
+    "en": {
+      "title": "I Am the Best"
+    },
+    "ja": {
+      "title": "I Am the Best"
+    },
+    "trackId": 1445168940
+  },
+  {
+    "title": "Nobody",
+    "artist": "원더걸스",
+    "itunesQuery": "Nobody Wonder Girls",
+    "en": {
+      "artist": "Wonder Girls"
+    },
+    "ja": {
+      "artist": "Wonder Girls"
+    },
+    "trackId": 1699171680
+  },
+  {
+    "title": "다시 만난 세계",
+    "artist": "소녀시대",
+    "itunesQuery": "Into the New World Girls' Generation",
+    "en": {
+      "title": "Into the New World",
+      "artist": "Girls' Generation"
+    },
+    "ja": {
+      "artist": "Girls' Generation",
+      "title": "Into the New World"
+    },
+    "trackId": 854886013
+  },
+  {
+    "title": "BANG BANG BANG",
+    "artist": "빅뱅",
+    "itunesQuery": "BANG BANG BANG BIGBANG",
+    "en": {
+      "artist": "BIGBANG"
+    },
+    "ja": {
+      "artist": "BIGBANG"
+    },
+    "trackId": 1313176083
+  },
+  {
+    "title": "What is Love?",
+    "artist": "트와이스",
+    "itunesQuery": "What is Love TWICE",
+    "en": {
+      "artist": "TWICE"
+    },
+    "ja": {
+      "artist": "TWICE"
+    },
+    "trackId": 1555390083
+  },
+  {
+    "title": "Psycho",
+    "artist": "레드벨벳",
+    "itunesQuery": "Psycho Red Velvet",
+    "en": {
+      "artist": "Red Velvet"
+    },
+    "ja": {
+      "artist": "Red Velvet"
+    },
+    "trackId": 1491888506
+  },
+  {
+    "title": "아주 NICE",
+    "artist": "세븐틴",
+    "itunesQuery": "VERY NICE SEVENTEEN",
+    "en": {
+      "title": "VERY NICE",
+      "artist": "SEVENTEEN"
+    },
+    "ja": {
+      "artist": "SEVENTEEN",
+      "title": "VERY NICE"
+    },
+    "trackId": 1130828898
+  },
+  {
+    "title": "神메뉴",
+    "artist": "스트레이 키즈",
+    "itunesQuery": "God's Menu Stray Kids",
+    "en": {
+      "title": "God's Menu",
+      "artist": "Stray Kids"
+    },
+    "ja": {
+      "artist": "Stray Kids",
+      "title": "God's Menu"
+    },
+    "trackId": 1608251966
+  },
+  {
+    "title": "TOMBOY",
+    "artist": "(여자)아이들",
+    "itunesQuery": "TOMBOY (G)I-DLE",
+    "en": {
+      "artist": "i-dle"
+    },
+    "ja": {
+      "artist": "i-dle"
+    },
+    "trackId": 1802621240
+  },
+  {
+    "title": "Queencard",
+    "artist": "(여자)아이들",
+    "itunesQuery": "Queencard (G)I-DLE",
+    "en": {
+      "artist": "i-dle"
+    },
+    "ja": {
+      "artist": "i-dle"
+    },
+    "trackId": 1802620989
+  },
+  {
+    "title": "달라달라",
+    "artist": "ITZY",
+    "itunesQuery": "DALLA DALLA ITZY",
+    "en": {
+      "title": "DALLA DALLA"
+    },
+    "ja": {
+      "title": "DALLA DALLA"
+    },
+    "trackId": 1608248898
+  },
+  {
+    "title": "Perfect Night",
+    "artist": "르세라핌",
+    "itunesQuery": "Perfect Night LE SSERAFIM",
+    "en": {
+      "artist": "LE SSERAFIM"
+    },
+    "ja": {
+      "artist": "LE SSERAFIM"
+    },
+    "trackId": 1712731159
+  },
+  {
+    "title": "After LIKE",
+    "artist": "아이브",
+    "itunesQuery": "After LIKE IVE",
+    "en": {
+      "artist": "IVE"
+    },
+    "ja": {
+      "artist": "IVE"
+    },
+    "trackId": 1639416903
+  },
+  {
+    "title": "Attention",
+    "artist": "뉴진스",
+    "itunesQuery": "Attention NewJeans",
+    "en": {
+      "artist": "NewJeans"
+    },
+    "ja": {
+      "artist": "NewJeans"
+    },
+    "trackId": 1635469694
+  },
+  {
+    "title": "OMG",
+    "artist": "뉴진스",
+    "itunesQuery": "OMG NewJeans",
+    "en": {
+      "artist": "NewJeans"
+    },
+    "ja": {
+      "artist": "NewJeans"
+    },
+    "trackId": 1659513445
+  },
+  {
+    "title": "맛 (Hot Sauce)",
+    "artist": "NCT DREAM",
+    "itunesQuery": "Hot Sauce NCT DREAM",
+    "en": {
+      "title": "Hot Sauce"
+    },
+    "ja": {
+      "title": "Hot Sauce"
+    },
+    "trackId": 1565510602
+  },
+  {
+    "title": "SOLO",
+    "artist": "제니",
+    "itunesQuery": "SOLO JENNIE",
+    "en": {
+      "artist": "JENNIE (from BLACKPINK)"
+    },
+    "ja": {
+      "artist": "JENNIE (from BLACKPINK)"
+    },
+    "trackId": 1441819350
+  },
+  {
+    "title": "Pink Venom",
+    "artist": "블랙핑크",
+    "itunesQuery": "Pink Venom BLACKPINK",
+    "en": {
+      "artist": "BLACKPINK"
+    },
+    "ja": {
+      "artist": "BLACKPINK"
+    },
+    "trackId": 1639174482
   }
 ]

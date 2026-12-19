@@ -390,5 +390,267 @@
       "hint": "VALORANT Champions 2022"
     },
     "trackId": 1833384526
+  },
+  {
+    "title": "Halo",
+    "artist": "Martin O'Donnell, Michael Salvatori",
+    "hint": "헤일로",
+    "itunesQuery": "Halo Theme Martin O'Donnell",
+    "en": {
+      "hint": "Halo"
+    },
+    "ja": {
+      "hint": "Halo"
+    },
+    "trackId": 1682522054
+  },
+  {
+    "title": "One-Winged Angel",
+    "artist": "Nobuo Uematsu",
+    "hint": "파이널 판타지 7",
+    "itunesQuery": "One-Winged Angel Nobuo Uematsu",
+    "en": {
+      "hint": "Final Fantasy VII"
+    },
+    "ja": {
+      "hint": "ファイナルファンタジーVII"
+    },
+    "trackId": 61018643
+  },
+  {
+    "title": "Dearly Beloved",
+    "artist": "Yoko Shimomura",
+    "hint": "킹덤 하츠",
+    "itunesQuery": "Dearly Beloved Kingdom Hearts Yoko Shimomura",
+    "en": {
+      "hint": "Kingdom Hearts"
+    },
+    "ja": {
+      "hint": "キングダム ハーツ"
+    },
+    "trackId": 1670071084
+  },
+  {
+    "title": "Ignite",
+    "artist": "Zedd",
+    "hint": "리그 오브 레전드 월즈 2016",
+    "itunesQuery": "Ignite Zedd League of Legends",
+    "en": {
+      "hint": "League of Legends Worlds 2016"
+    },
+    "ja": {
+      "hint": "LoL世界大会2016"
+    },
+    "trackId": 1444887240
+  },
+  {
+    "title": "Worlds Collide",
+    "artist": "Nicki Taylor",
+    "hint": "리그 오브 레전드 월즈 2015",
+    "itunesQuery": "Worlds Collide Nicki Taylor",
+    "en": {
+      "hint": "League of Legends Worlds 2015"
+    },
+    "ja": {
+      "hint": "LoL世界大会2015"
+    },
+    "trackId": 1833134840
+  },
+  {
+    "title": "THE BADDEST",
+    "artist": "K/DA",
+    "hint": "리그 오브 레전드",
+    "itunesQuery": "THE BADDEST K/DA",
+    "en": {
+      "hint": "League of Legends"
+    },
+    "ja": {
+      "hint": "リーグ・オブ・レジェンド"
+    },
+    "trackId": 1832012006
+  },
+  {
+    "title": "GIANTS",
+    "artist": "True Damage",
+    "hint": "리그 오브 레전드",
+    "itunesQuery": "GIANTS True Damage",
+    "en": {
+      "hint": "League of Legends"
+    },
+    "ja": {
+      "hint": "リーグ・オブ・レジェンド"
+    },
+    "trackId": 1833384483
+  },
+  {
+    "title": "Ticking Away",
+    "artist": "Grabbitz, bbno$",
+    "hint": "발로란트 챔피언스 2023",
+    "itunesQuery": "Ticking Away VALORANT Grabbitz",
+    "en": {
+      "hint": "VALORANT Champions 2023"
+    },
+    "ja": {
+      "hint": "VALORANT Champions 2023"
+    },
+    "trackId": 1833385238
+  },
+  {
+    "title": "Through the Fire and Flames",
+    "artist": "DragonForce",
+    "hint": "기타 히어로 3",
+    "itunesQuery": "Through the Fire and Flames DragonForce",
+    "en": {
+      "hint": "Guitar Hero III"
+    },
+    "ja": {
+      "hint": "ギターヒーロー3"
+    },
+    "trackId": 1679612971
+  },
+  {
+    "title": "Hopes and Dreams",
+    "artist": "Toby Fox",
+    "hint": "언더테일",
+    "itunesQuery": "Hopes and Dreams Toby Fox Undertale",
+    "en": {
+      "hint": "Undertale"
+    },
+    "ja": {
+      "hint": "Undertale"
+    },
+    "trackId": 6813343173
+  },
+  {
+    "title": "Genshin Impact Main Theme",
+    "artist": "Yu-Peng Chen",
+    "hint": "원신",
+    "itunesQuery": "Genshin Impact Main Theme Yu-Peng Chen",
+    "en": {
+      "hint": "Genshin Impact"
+    },
+    "ja": {
+      "hint": "原神"
+    },
+    "trackId": 1598116869
+  },
+  {
+    "title": "Rip & Tear",
+    "artist": "Mick Gordon",
+    "hint": "둠 (2016)",
+    "itunesQuery": "Rip & Tear Mick Gordon",
+    "en": {
+      "hint": "DOOM (2016)"
+    },
+    "ja": {
+      "hint": "DOOM (2016)"
+    },
+    "trackId": 1885803224
+  },
+  {
+    "title": "Rules of Nature",
+    "artist": "Jason Charles Miller",
+    "hint": "메탈 기어 라이징",
+    "itunesQuery": "Rules of Nature Metal Gear Rising",
+    "en": {
+      "hint": "Metal Gear Rising: Revengeance"
+    },
+    "ja": {
+      "hint": "メタルギア ライジング リベンジェンス"
+    },
+    "trackId": 608755718
+  },
+  {
+    "title": "City of Tears",
+    "artist": "Christopher Larkin",
+    "hint": "할로우 나이트",
+    "itunesQuery": "City of Tears Christopher Larkin",
+    "en": {
+      "hint": "Hollow Knight"
+    },
+    "ja": {
+      "hint": "Hollow Knight"
+    },
+    "trackId": 1263341727
+  },
+  {
+    "title": "Resurrections",
+    "artist": "Lena Raine",
+    "hint": "셀레스트",
+    "itunesQuery": "Resurrections Lena Raine Celeste",
+    "en": {
+      "hint": "Celeste"
+    },
+    "ja": {
+      "hint": "Celeste"
+    },
+    "trackId": 1544899661
+  },
+  {
+    "title": "I Really Want to Stay at Your House",
+    "artist": "Rosa Walton",
+    "hint": "사이버펑크 2077",
+    "itunesQuery": "I Really Want to Stay at Your House Rosa Walton",
+    "en": {
+      "hint": "Cyberpunk 2077"
+    },
+    "ja": {
+      "hint": "サイバーパンク2077"
+    },
+    "trackId": 1540793097
+  },
+  {
+    "title": "Apex Legends Main Theme",
+    "artist": "Stephen Barton",
+    "hint": "에이펙스 레전드",
+    "itunesQuery": "Apex Legends Main Theme Stephen Barton",
+    "en": {
+      "hint": "Apex Legends"
+    },
+    "ja": {
+      "hint": "エーペックスレジェンズ"
+    },
+    "trackId": 1453245620
+  },
+  {
+    "title": "Last Surprise",
+    "artist": "Lyn",
+    "hint": "페르소나 5",
+    "itunesQuery": "Last Surprise Persona 5 Lyn",
+    "en": {
+      "hint": "Persona 5"
+    },
+    "ja": {
+      "hint": "ペルソナ5"
+    },
+    "trackId": 1226946007
+  },
+  {
+    "title": "Sanctuary",
+    "artist": "우타다 히카루",
+    "hint": "킹덤 하츠 2",
+    "itunesQuery": "Sanctuary Utada Hikaru",
+    "en": {
+      "artist": "Hikaru Utada",
+      "hint": "Kingdom Hearts II"
+    },
+    "ja": {
+      "artist": "宇多田ヒカル",
+      "hint": "キングダム ハーツII"
+    },
+    "trackId": 1444982815
+  },
+  {
+    "title": "Aerith's Theme",
+    "artist": "Nobuo Uematsu",
+    "hint": "파이널 판타지 7",
+    "itunesQuery": "Aerith's Theme Nobuo Uematsu",
+    "en": {
+      "hint": "Final Fantasy VII"
+    },
+    "ja": {
+      "hint": "ファイナルファンタジーVII"
+    },
+    "trackId": 61017453
   }
 ]

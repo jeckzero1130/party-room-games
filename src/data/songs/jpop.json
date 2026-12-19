@@ -409,5 +409,276 @@
       "hint": "呪術廻戦"
     },
     "trackId": 1542180247
+  },
+  {
+    "title": "感電",
+    "artist": "요네즈 켄시",
+    "itunesQuery": "感電 米津玄師",
+    "en": {
+      "title": "Kanden",
+      "artist": "Kenshi Yonezu"
+    },
+    "ja": {
+      "artist": "米津玄師"
+    },
+    "trackId": 1538265736
+  },
+  {
+    "title": "怪物",
+    "artist": "요아소비",
+    "hint": "비스타즈",
+    "itunesQuery": "怪物 YOASOBI",
+    "en": {
+      "title": "Monster",
+      "artist": "YOASOBI",
+      "hint": "BEASTARS"
+    },
+    "ja": {
+      "artist": "YOASOBI",
+      "hint": "BEASTARS"
+    },
+    "trackId": 1544083979
+  },
+  {
+    "title": "唱",
+    "artist": "아도",
+    "itunesQuery": "唱 Ado",
+    "en": {
+      "title": "Show",
+      "artist": "ADO"
+    },
+    "ja": {
+      "artist": "Ado"
+    },
+    "trackId": 1704093812
+  },
+  {
+    "title": "Cry Baby",
+    "artist": "오피셜히게단디즘",
+    "hint": "도쿄 리벤저스",
+    "itunesQuery": "Cry Baby Official HIGE DANDism",
+    "en": {
+      "artist": "OFFICIAL HIGE DANDISM",
+      "hint": "Tokyo Revengers"
+    },
+    "ja": {
+      "artist": "Official髭男dism",
+      "hint": "東京リベンジャーズ"
+    },
+    "trackId": 1563683060
+  },
+  {
+    "title": "SPECIALZ",
+    "artist": "킹 누",
+    "hint": "주술회전",
+    "itunesQuery": "SPECIALZ King Gnu",
+    "en": {
+      "artist": "King Gnu",
+      "hint": "Jujutsu Kaisen"
+    },
+    "ja": {
+      "artist": "King Gnu",
+      "hint": "呪術廻戦"
+    },
+    "trackId": 1702823583
+  },
+  {
+    "title": "One Last Kiss",
+    "artist": "우타다 히카루",
+    "hint": "에반게리온 신극장판",
+    "itunesQuery": "One Last Kiss Hikaru Utada",
+    "en": {
+      "artist": "Hikaru Utada",
+      "hint": "Evangelion: 3.0+1.0"
+    },
+    "ja": {
+      "artist": "宇多田ヒカル",
+      "hint": "シン・エヴァンゲリオン劇場版"
+    },
+    "trackId": 1542953977
+  },
+  {
+    "title": "ライラック",
+    "artist": "미세스 그린 애플",
+    "itunesQuery": "ライラック Mrs. GREEN APPLE",
+    "en": {
+      "title": "Lilac",
+      "artist": "Mrs. GREEN APPLE"
+    },
+    "ja": {
+      "artist": "Mrs. GREEN APPLE"
+    },
+    "trackId": 1823814197
+  },
+  {
+    "title": "炎",
+    "artist": "리사",
+    "hint": "귀멸의 칼날 무한열차편",
+    "itunesQuery": "炎 LiSA",
+    "en": {
+      "title": "Homura",
+      "artist": "LiSA",
+      "hint": "Demon Slayer: Mugen Train"
+    },
+    "ja": {
+      "artist": "LiSA",
+      "hint": "劇場版 鬼滅の刃 無限列車編"
+    },
+    "trackId": 1531847485
+  },
+  {
+    "title": "オトノケ",
+    "artist": "크리피 너츠",
+    "hint": "단다단",
+    "itunesQuery": "オトノケ Creepy Nuts",
+    "en": {
+      "title": "Otonoke",
+      "artist": "Creepy Nuts",
+      "hint": "Dan Da Dan"
+    },
+    "ja": {
+      "artist": "Creepy Nuts",
+      "hint": "ダンダダン"
+    },
+    "trackId": 1771603031
+  },
+  {
+    "title": "踊り子",
+    "artist": "바운디",
+    "itunesQuery": "踊り子 Vaundy",
+    "en": {
+      "title": "Odoriko",
+      "artist": "VAUNDY"
+    },
+    "ja": {
+      "artist": "Vaundy"
+    },
+    "trackId": 1714599984
+  },
+  {
+    "title": "すずめ",
+    "artist": "래드윔프스",
+    "hint": "스즈메의 문단속",
+    "itunesQuery": "すずめ RADWIMPS",
+    "en": {
+      "title": "Suzume",
+      "artist": "RADWIMPS",
+      "hint": "Suzume"
+    },
+    "ja": {
+      "artist": "RADWIMPS",
+      "hint": "すずめの戸締まり"
+    },
+    "trackId": 1647112151
+  },
+  {
+    "title": "SUN",
+    "artist": "호시노 겐",
+    "itunesQuery": "SUN 星野源",
+    "en": {
+      "artist": "Gen Hoshino"
+    },
+    "ja": {
+      "artist": "星野源"
+    },
+    "trackId": 1003258781
+  },
+  {
+    "title": "カタオモイ",
+    "artist": "에메",
+    "itunesQuery": "カタオモイ Aimer",
+    "en": {
+      "title": "Kataomoi",
+      "artist": "Aimer"
+    },
+    "ja": {
+      "artist": "Aimer"
+    },
+    "trackId": 1538259004
+  },
+  {
+    "title": "晩餐歌",
+    "artist": "츠키",
+    "itunesQuery": "晩餐歌 tuki.",
+    "en": {
+      "title": "Bansanka",
+      "artist": "TUKI."
+    },
+    "ja": {
+      "artist": "tuki."
+    },
+    "trackId": 1705678978
+  },
+  {
+    "title": "死ぬのがいいわ",
+    "artist": "후지이 카제",
+    "itunesQuery": "死ぬのがいいわ 藤井風",
+    "en": {
+      "title": "Shinunoga E-Wa",
+      "artist": "Fujii Kaze"
+    },
+    "ja": {
+      "artist": "藤井風"
+    },
+    "trackId": 1505498792
+  },
+  {
+    "title": "NIGHT DANCER",
+    "artist": "이마세",
+    "itunesQuery": "NIGHT DANCER imase",
+    "en": {
+      "artist": "IMASE"
+    },
+    "ja": {
+      "artist": "imase"
+    },
+    "trackId": 1639023912
+  },
+  {
+    "title": "TSUNAMI",
+    "artist": "사잔 올 스타즈",
+    "itunesQuery": "TSUNAMI サザンオールスターズ",
+    "en": {
+      "artist": "Southern All Stars"
+    },
+    "ja": {
+      "artist": "サザンオールスターズ"
+    },
+    "trackId": 949250892
+  },
+  {
+    "title": "SEASONS",
+    "artist": "하마사키 아유미",
+    "itunesQuery": "SEASONS 浜崎あゆみ",
+    "ja": {
+      "artist": "浜崎あゆみ"
+    },
+    "trackId": 1001887118
+  },
+  {
+    "title": "ポリリズム",
+    "artist": "퍼퓸",
+    "itunesQuery": "ポリリズム Perfume",
+    "en": {
+      "title": "Polyrhythm",
+      "artist": "Perfume"
+    },
+    "ja": {
+      "artist": "Perfume"
+    },
+    "trackId": 1442861397
+  },
+  {
+    "title": "瞳をとじて",
+    "artist": "히라이 켄",
+    "itunesQuery": "瞳をとじて 平井堅",
+    "en": {
+      "title": "Hitomi wo Tojite",
+      "artist": "Ken Hirai"
+    },
+    "ja": {
+      "artist": "平井堅"
+    },
+    "trackId": 1519722266
   }
 ]

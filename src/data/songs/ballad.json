@@ -284,5 +284,263 @@
       "artist": "Kim Kwang Seok"
     },
     "trackId": 1501134423
+  },
+  {
+    "title": "아름다운 이별",
+    "artist": "김건모",
+    "itunesQuery": "아름다운 이별 김건모",
+    "en": {
+      "title": "A Beautiful Farewell",
+      "artist": "Kim Gun Mo"
+    },
+    "ja": {
+      "artist": "Kim Gun Mo",
+      "title": "A Beautiful Farewell"
+    },
+    "trackId": 1728627496
+  },
+  {
+    "title": "To Heaven",
+    "artist": "조성모",
+    "itunesQuery": "To Heaven 조성모",
+    "en": {
+      "artist": "Jo Sung Mo"
+    },
+    "ja": {
+      "artist": "Jo Sung Mo"
+    },
+    "trackId": 1692523913
+  },
+  {
+    "title": "옛사랑",
+    "artist": "이문세",
+    "itunesQuery": "옛사랑 이문세",
+    "en": {
+      "artist": "Lee Moon Sae"
+    },
+    "ja": {
+      "artist": "Lee Moon Sae"
+    },
+    "trackId": 1823608078
+  },
+  {
+    "title": "광화문 연가",
+    "artist": "이문세",
+    "itunesQuery": "광화문 연가 이문세",
+    "en": {
+      "artist": "Lee Moon Sae"
+    },
+    "ja": {
+      "artist": "Lee Moon Sae"
+    },
+    "trackId": 1461532112
+  },
+  {
+    "title": "사건의 지평선",
+    "artist": "윤하",
+    "itunesQuery": "Event Horizon YOUNHA",
+    "en": {
+      "title": "Event Horizon",
+      "artist": "Younha"
+    },
+    "ja": {
+      "artist": "Younha",
+      "title": "Event Horizon"
+    },
+    "trackId": 1616649362
+  },
+  {
+    "title": "눈의 꽃",
+    "artist": "박효신",
+    "itunesQuery": "눈의 꽃 박효신",
+    "en": {
+      "artist": "Park Hyo Shin"
+    },
+    "ja": {
+      "artist": "Park Hyo Shin"
+    },
+    "trackId": 1449538002
+  },
+  {
+    "title": "안되나요",
+    "artist": "휘성",
+    "itunesQuery": "안되나요 휘성",
+    "en": {
+      "artist": "Wheesung"
+    },
+    "ja": {
+      "artist": "Wheesung"
+    },
+    "trackId": 1335969894
+  },
+  {
+    "title": "벌써 일년",
+    "artist": "브라운 아이즈",
+    "itunesQuery": "벌써 일년 브라운아이즈",
+    "en": {
+      "artist": "Brown Eyes"
+    },
+    "ja": {
+      "artist": "Brown Eyes"
+    },
+    "trackId": 1657368398
+  },
+  {
+    "title": "You Are My Everything",
+    "artist": "거미",
+    "itunesQuery": "You Are My Everything Gummy",
+    "en": {
+      "artist": "GUMMY"
+    },
+    "ja": {
+      "artist": "GUMMY"
+    },
+    "trackId": 1265782595
+  },
+  {
+    "title": "눈물이 뚝뚝",
+    "artist": "케이윌",
+    "itunesQuery": "눈물이 뚝뚝 케이윌",
+    "en": {
+      "title": "Dropping the Tears",
+      "artist": "K.Will"
+    },
+    "ja": {
+      "artist": "K.Will",
+      "title": "Dropping the Tears"
+    },
+    "trackId": 1662103104
+  },
+  {
+    "title": "8282",
+    "artist": "다비치",
+    "itunesQuery": "8282 Davichi",
+    "en": {
+      "artist": "DAVICHI"
+    },
+    "ja": {
+      "artist": "DAVICHI"
+    },
+    "trackId": 1804714937
+  },
+  {
+    "title": "Hello",
+    "artist": "허각",
+    "itunesQuery": "Hello 허각",
+    "en": {
+      "artist": "Huh Gak"
+    },
+    "ja": {
+      "artist": "Huh Gak"
+    },
+    "trackId": 1004836383
+  },
+  {
+    "title": "어디에도",
+    "artist": "엠씨더맥스",
+    "itunesQuery": "어디에도 엠씨더맥스",
+    "en": {
+      "title": "No Matter Where",
+      "artist": "M.C the MAX"
+    },
+    "ja": {
+      "artist": "M.C the MAX",
+      "title": "No Matter Where"
+    },
+    "trackId": 1265732639
+  },
+  {
+    "title": "Beautiful",
+    "artist": "크러쉬",
+    "itunesQuery": "Beautiful Crush Goblin",
+    "en": {
+      "artist": "Crush"
+    },
+    "ja": {
+      "artist": "Crush"
+    },
+    "trackId": 1569280565
+  },
+  {
+    "title": "Stay With Me",
+    "artist": "찬열, 펀치",
+    "itunesQuery": "Stay With Me CHANYEOL Punch",
+    "en": {
+      "artist": "CHANYEOL & Punch"
+    },
+    "ja": {
+      "artist": "CHANYEOL & Punch"
+    },
+    "trackId": 1569279827
+  },
+  {
+    "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+    "artist": "악뮤",
+    "itunesQuery": "How can I love the heartbreak AKMU",
+    "en": {
+      "title": "How can I love the heartbreak, you're the one I love",
+      "artist": "AKMU"
+    },
+    "ja": {
+      "artist": "AKMU",
+      "title": "How can I love the heartbreak, you're the one I love"
+    },
+    "trackId": 1480802550
+  },
+  {
+    "title": "흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야",
+    "artist": "장범준",
+    "itunesQuery": "흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야 장범준",
+    "en": {
+      "title": "Your Shampoo Scent in the Flowers",
+      "artist": "Jang Beom June"
+    },
+    "ja": {
+      "artist": "Jang Beom June",
+      "title": "Your Shampoo Scent in the Flowers"
+    },
+    "trackId": 1569279910
+  },
+  {
+    "title": "안아줘",
+    "artist": "정준일",
+    "itunesQuery": "안아줘 정준일",
+    "en": {
+      "title": "Hug Me",
+      "artist": "Jung Joonil"
+    },
+    "ja": {
+      "artist": "Jung Joonil",
+      "title": "Hug Me"
+    },
+    "trackId": 1358178246
+  },
+  {
+    "title": "사랑에 연습이 있었다면",
+    "artist": "임재현",
+    "itunesQuery": "사랑에 연습이 있었다면 임재현",
+    "en": {
+      "title": "If there was practice in love",
+      "artist": "Jaehyun Lim"
+    },
+    "ja": {
+      "artist": "Jaehyun Lim",
+      "title": "If there was practice in love"
+    },
+    "trackId": 1684467058
+  },
+  {
+    "title": "그런 사람 또 없습니다",
+    "artist": "이승철",
+    "itunesQuery": "그런 사람 또 없습니다 이승철",
+    "en": {
+      "title": "No One Else Like That",
+      "artist": "Lee Seung Chul"
+    },
+    "ja": {
+      "artist": "Lee Seung Chul",
+      "title": "No One Else Like That"
+    },
+    "trackId": 1719210399
   }
 ]
