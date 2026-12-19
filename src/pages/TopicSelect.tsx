@@ -27,7 +27,7 @@ export default function TopicSelect() {
       const u = new Set(usedSongs)
       return SONGS.filter((s) => (topic === 'random' || s.topic === topic) && !u.has(s.id)).length
     }
-    return remainingWords(topic, sub, g.id as WordGame, usedWords)
+    return remainingWords(topic, sub, g.id as WordGame, usedWords[g.id as WordGame])
   }
 
   const choose = (topic: TopicChoice, sub: GameSub | null) => {

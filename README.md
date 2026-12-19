@@ -65,6 +65,7 @@ npm run verify:songs     # 모든 곡이 iTunes 미리듣기를 반환하는지 
 - `topic`: `game | movie | idol | animal | food | sports | job` (파일 이름과 같아야 함)
 - `sub`: 게임 주제만 `apex | overwatch | lol | valorant | general`, 나머지는 `null`
 - `games`: 이 단어를 낼 수 있는 게임 (`charades` 몸으로 말해요, `pose` 포즈, `drawing` 그림)
+- 제시어 데이터는 모든 게임이 공유하지만 사용 기록은 게임별로 따로 관리합니다. 같은 게임 안에서만 중복 출제를 막고, 다른 게임에서는 같은 제시어가 다시 나올 수 있습니다.
 - `word`(한국어) · `en` · `ja`: 각 언어에서 실제로 쓰는 용어로 적습니다 (예: Frag Grenade → 세열 수류탄). 맵 이름은 넣지 않습니다.
 - 기준: 주제당 100개 이상, 게임 세부 분류도 각 100개 이상 (`npm run validate:words`가 검사)
 - 이미지는 쓰지 않고 이모지만 사용합니다 (저작권·링크 깨짐 방지).

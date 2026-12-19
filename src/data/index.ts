@@ -42,8 +42,8 @@ const norm = (t: string) => t.toLowerCase().replace(/[\s·.\-()（）]/g, '')
 const wordKeys = (w: WordItem) => [norm(w.word), norm(w.en), norm(w.ja)]
 
 /**
- * 이미 나온 제시어인지 판단하는 함수.
- * 어떤 게임에서 나왔든 세션 안에서는 다시 내지 않으며, id가 달라도 글자가 같은 제시어(다른 주제의 같은 단어)도 제외.
+ * 이미 나온 제시어인지 판단하는 함수. used에는 '해당 게임'의 사용 기록만 넘긴다 (게임별 독립 관리).
+ * id가 달라도 글자가 같은 제시어(다른 주제의 같은 단어)도 같은 게임 안에서는 제외.
  */
 export function usedChecker(used: readonly string[]) {
   const ids = new Set(used)
@@ -58,7 +58,7 @@ export function remainingWords(topic: TopicChoice, sub: GameSub | null, game: Wo
 }
 
 /**
- * 제시어 뽑기. 이미 나온 단어는 게임 종류와 상관없이 제외.
+ * 제시어 뽑기. used(이 게임에서 이미 나온 단어)는 제외.
  * 주제 단어가 다 떨어지면 전체 주제에서, 그것도 없으면 null.
  */
 export function pickWord(
