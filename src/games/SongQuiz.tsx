@@ -10,7 +10,7 @@ import type { SongItem } from '../types'
 
 export const SONGS_PER_ROUND = 10
 
-type Status = 'intro' | 'loading' | 'ready' | 'playing' | 'paused' | 'answered' | 'empty'
+type Status = 'intro' | 'loading' | 'ready' | 'answered' | 'empty'
 
 // iOS: 사용자 터치로 한 번 재생된 같은 audio 요소는 이후에도 재생 가능 → 하나를 재사용
 let sharedAudio: HTMLAudioElement | null = null
@@ -37,8 +37,10 @@ export default function SongQuiz() {
   const [song, setSong] = useState<SongItem | null>(null)
   const [preview, setPreview] = useState<Preview | null>(null)
   const [peek, setPeek] = useState(false)
+  const [hint, setHint] = useState(false)
   const [winner, setWinner] = useState<string | null>(null)
   const [progress, setProgress] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(false)
   const loadSeq = useRef(0)
   const preloadRef = useRef<HTMLAudioElement | null>(null)
 
@@ -55,6 +57,7 @@ export default function SongQuiz() {
       audio.pause()
       setStatus('loading')
       setPeek(false)
+      setHint(false)
       setWinner(null)
       setProgress(0)
       let p = startPos
@@ -70,14 +73,8 @@ export default function SongQuiz() {
           audio.src = pv.previewUrl
           audio.currentTime = 0
           if (skipped > 0) toast(`재생할 수 없는 곡 ${skipped}개를 건너뛰었어요`)
-          if (autoplay) {
-            try {
-              await audio.play()
-              setStatus('playing')
-            } catch {
-              setStatus('ready')
-            }
-          } else setStatus('ready')
+          setStatus('ready')
+          if (autoplay) await audio.play().catch(() => {})
           // 다음 곡 미리 조회 + 미리 버퍼링
           const nextId = queue[p + 1]
           const ns = nextId ? songById(nextId) : null
@@ -106,12 +103,13 @@ export default function SongQuiz() {
   useEffect(() => {
     const audio = getAudio()
     const onTime = () => setProgress(audio.duration ? audio.currentTime / audio.duration : 0)
-    const onEnded = () => setStatus((s) => (s === 'playing' ? 'paused' : s))
+    const onPlay = () => setIsPlaying(true)
+    const onPause = () => setIsPlaying(false)
     const onError = () => {
       // 미리듣기 URL이 깨진 경우 → 다음 후보로 자동 스킵
       if (!audio.src || audio.src === location.href) return
       setStatus((s) => {
-        if (s === 'playing' || s === 'ready' || s === 'paused') {
+        if (s === 'ready') {
           toast('재생할 수 없는 곡이라 건너뛰어요')
           const cur = useSession.getState().play?.songPos ?? 0
           updatePlay({ songPos: cur + 1 })
@@ -122,11 +120,15 @@ export default function SongQuiz() {
       })
     }
     audio.addEventListener('timeupdate', onTime)
-    audio.addEventListener('ended', onEnded)
+    audio.addEventListener('play', onPlay)
+    audio.addEventListener('pause', onPause)
+    audio.addEventListener('ended', onPause)
     audio.addEventListener('error', onError)
     return () => {
       audio.removeEventListener('timeupdate', onTime)
-      audio.removeEventListener('ended', onEnded)
+      audio.removeEventListener('play', onPlay)
+      audio.removeEventListener('pause', onPause)
+      audio.removeEventListener('ended', onPause)
       audio.removeEventListener('error', onError)
       audio.pause()
     }
@@ -146,13 +148,11 @@ export default function SongQuiz() {
 
   const togglePlay = async () => {
     const audio = getAudio()
-    if (status === 'playing') {
+    if (isPlaying) {
       audio.pause()
-      setStatus('paused')
     } else {
       try {
         await audio.play()
-        setStatus('playing')
       } catch {
         toast('재생이 안 돼요. 다시 눌러 주세요')
       }
@@ -164,7 +164,6 @@ export default function SongQuiz() {
     audio.currentTime = 0
     try {
       await audio.play()
-      if (status !== 'answered') setStatus('playing')
     } catch {
       /* 무시 */
     }
@@ -244,7 +243,16 @@ export default function SongQuiz() {
         <span aria-live="polite">
           🎵 {Math.min(done + 1, SONGS_PER_ROUND)} / {SONGS_PER_ROUND}곡
         </span>
-        {song?.hint && !answered && <span className="text-lg text-muted">힌트: {song.hint}</span>}
+        {song?.hint && !answered && (
+          <button
+            type="button"
+            onClick={() => setHint((v) => !v)}
+            className="min-h-12 rounded-2xl border-2 border-line px-4 text-lg font-bold text-muted"
+            aria-label="힌트 보기/숨기기"
+          >
+            {hint ? `💡 ${song.hint}` : '💡 힌트 보기'}
+          </button>
+        )}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
@@ -267,14 +275,14 @@ export default function SongQuiz() {
             <>
               <div
                 className={`flex h-36 w-36 items-center justify-center rounded-full bg-surface-2 text-7xl sm:h-44 sm:w-44 ${
-                  status === 'playing' ? 'animate-[spin_3s_linear_infinite]' : ''
+                  isPlaying ? 'animate-[spin_3s_linear_infinite]' : ''
                 }`}
                 aria-hidden
               >
                 {status === 'loading' ? '⏳' : '💿'}
               </div>
               <p className="text-2xl font-bold text-muted">
-                {status === 'loading' ? '곡 불러오는 중…' : status === 'playing' ? '재생 중' : '일시정지'}
+                {status === 'loading' ? '곡 불러오는 중…' : isPlaying ? '재생 중' : '일시정지'}
               </p>
             </>
           )}
@@ -282,8 +290,8 @@ export default function SongQuiz() {
             <div className="h-full bg-neon-cyan transition-[width] duration-200" style={{ width: `${progress * 100}%` }} />
           </div>
           <div className="grid w-full grid-cols-2 gap-3">
-            <Btn size="lg" variant="secondary" onClick={togglePlay} disabled={status === 'loading'} aria-label={status === 'playing' ? '일시정지' : '재생'}>
-              {status === 'playing' ? '⏸ 일시정지' : '▶ 재생'}
+            <Btn size="lg" variant="secondary" onClick={togglePlay} disabled={status === 'loading'} aria-label={isPlaying ? '일시정지' : '재생'}>
+              {isPlaying ? '⏸ 일시정지' : '▶ 재생'}
             </Btn>
             <Btn size="lg" variant="secondary" onClick={replay} disabled={status === 'loading'} aria-label="처음부터 다시 듣기">
               ⏮ 다시 듣기

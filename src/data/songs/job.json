@@ -1,0 +1,122 @@
+[
+  {
+    "title": "IDOL",
+    "artist": "방탄소년단",
+    "hint": "아이돌",
+    "itunesQuery": "IDOL BTS"
+  },
+  {
+    "title": "Paperback Writer",
+    "artist": "The Beatles",
+    "hint": "작가",
+    "itunesQuery": "Paperback Writer The Beatles"
+  },
+  {
+    "title": "9 to 5",
+    "artist": "Dolly Parton",
+    "hint": "직장인",
+    "itunesQuery": "9 to 5 Dolly Parton"
+  },
+  {
+    "title": "Please Mr. Postman",
+    "artist": "The Marvelettes",
+    "hint": "우체부",
+    "itunesQuery": "Please Mr. Postman The Marvelettes"
+  },
+  {
+    "title": "Rocket Man",
+    "artist": "Elton John",
+    "hint": "우주비행사",
+    "itunesQuery": "Rocket Man Elton John"
+  },
+  {
+    "title": "Space Oddity",
+    "artist": "David Bowie",
+    "hint": "우주비행사",
+    "itunesQuery": "Space Oddity David Bowie"
+  },
+  {
+    "title": "Video Killed the Radio Star",
+    "artist": "The Buggles",
+    "hint": "라디오 스타",
+    "itunesQuery": "Video Killed the Radio Star The Buggles"
+  },
+  {
+    "title": "Piano Man",
+    "artist": "Billy Joel",
+    "hint": "피아니스트",
+    "itunesQuery": "Piano Man Billy Joel"
+  },
+  {
+    "title": "The Boxer",
+    "artist": "Simon & Garfunkel",
+    "hint": "복서",
+    "itunesQuery": "The Boxer Simon & Garfunkel"
+  },
+  {
+    "title": "Superstar",
+    "artist": "쥬얼리",
+    "hint": "슈퍼스타",
+    "itunesQuery": "Superstar Jewelry"
+  },
+  {
+    "title": "Rockstar",
+    "artist": "Post Malone, 21 Savage",
+    "hint": "록스타",
+    "itunesQuery": "rockstar Post Malone"
+  },
+  {
+    "title": "SPY",
+    "artist": "슈퍼주니어",
+    "hint": "스파이",
+    "itunesQuery": "SPY Super Junior"
+  },
+  {
+    "title": "Soldier",
+    "artist": "Destiny's Child",
+    "hint": "군인",
+    "itunesQuery": "Soldier Destiny's Child"
+  },
+  {
+    "title": "Mr. Tambourine Man",
+    "artist": "Bob Dylan",
+    "hint": "탬버린 연주자",
+    "itunesQuery": "Mr. Tambourine Man Bob Dylan"
+  },
+  {
+    "title": "Dancing Queen",
+    "artist": "ABBA",
+    "hint": "댄서",
+    "itunesQuery": "Dancing Queen ABBA"
+  },
+  {
+    "title": "Sk8er Boi",
+    "artist": "Avril Lavigne",
+    "hint": "스케이트보더",
+    "itunesQuery": "Sk8er Boi Avril Lavigne"
+  },
+  {
+    "title": "Dr. Feelgood",
+    "artist": "Mötley Crüe",
+    "hint": "의사",
+    "itunesQuery": "Dr. Feelgood Mötley Crüe"
+  },
+  {
+    "title": "I Shot the Sheriff",
+    "artist": "Bob Marley & The Wailers",
+    "hint": "보안관",
+    "itunesQuery": "I Shot the Sheriff Bob Marley & The Wailers"
+  },
+  {
+    "title": "Witch Doctor",
+    "artist": "David Seville",
+    "hint": "주술사 의사",
+    "itunesQuery": "Witch Doctor David Seville"
+  },
+  {
+    "title": "Hot for Teacher",
+    "artist": "Van Halen",
+    "hint": "선생님",
+    "itunesQuery": "Hot for Teacher Van Halen"
+  }
+]

@@ -73,12 +73,19 @@ export function pickWord(
  * 재생 불가 곡 자동 스킵에 대비해 넉넉히 반환.
  */
 export function buildSongQueue(topic: TopicChoice, used: readonly string[]): string[] {
-  const u = new Set(used)
-  const fresh = SONGS.filter((s) => !u.has(s.id))
-  if (topic === 'random') return shuffle(fresh).map((s) => s.id)
-  const main = shuffle(fresh.filter((s) => s.topic === topic))
-  const rest = shuffle(fresh.filter((s) => s.topic !== topic))
-  return [...main, ...rest].map((s) => s.id)
+  // 같은 곡이 여러 주제에 있을 수 있으므로 제목+가수 기준으로 중복 제거
+  const usedKeys = new Set(used.map((id) => songById(id)).filter(Boolean).map((s) => songKey(s!)))
+  const fresh = SONGS.filter((s) => !usedKeys.has(songKey(s)))
+  const ordered =
+    topic === 'random'
+      ? shuffle(fresh)
+      : [...shuffle(fresh.filter((s) => s.topic === topic)), ...shuffle(fresh.filter((s) => s.topic !== topic))]
+  const seen = new Set<string>()
+  return ordered.filter((s) => (seen.has(songKey(s)) ? false : (seen.add(songKey(s)), true))).map((s) => s.id)
+}
+
+export function songKey(s: Pick<SongItem, 'title' | 'artist'>): string {
+  return `${s.title}|${s.artist}`.toLowerCase()
 }
 
 export function songById(id: string): SongItem | undefined {
