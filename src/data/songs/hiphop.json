@@ -181,72 +181,6 @@
     "trackId": 1607289319
   },
   {
-    "title": "Lose Yourself",
-    "artist": "Eminem",
-    "itunesQuery": "Lose Yourself Eminem",
-    "trackId": 1440903439
-  },
-  {
-    "title": "In Da Club",
-    "artist": "50 Cent",
-    "itunesQuery": "In Da Club 50 Cent",
-    "trackId": 1440907550
-  },
-  {
-    "title": "HUMBLE.",
-    "artist": "Kendrick Lamar",
-    "itunesQuery": "HUMBLE Kendrick Lamar",
-    "trackId": 1440882165
-  },
-  {
-    "title": "SICKO MODE",
-    "artist": "Travis Scott",
-    "itunesQuery": "SICKO MODE Travis Scott",
-    "trackId": 1421658123
-  },
-  {
-    "title": "Gangsta's Paradise",
-    "artist": "Coolio",
-    "itunesQuery": "Gangsta's Paradise Coolio",
-    "trackId": 1604646670
-  },
-  {
-    "title": "Old Town Road",
-    "artist": "Lil Nas X",
-    "itunesQuery": "Old Town Road Lil Nas X Billy Ray Cyrus",
-    "trackId": 1468166326
-  },
-  {
-    "title": "Empire State of Mind",
-    "artist": "JAY-Z, Alicia Keys",
-    "itunesQuery": "Empire State of Mind JAY-Z Alicia Keys",
-    "trackId": 1440932018
-  },
-  {
-    "title": "Still D.R.E.",
-    "artist": "Dr. Dre, Snoop Dogg",
-    "itunesQuery": "Still D.R.E. Dr. Dre",
-    "trackId": 1444156738
-  },
-  {
-    "title": "Love the Way You Lie",
-    "artist": "Eminem, Rihanna",
-    "itunesQuery": "Love The Way You Lie Eminem Recovery",
-    "trackId": 1440782199
-  },
-  {
-    "title": "Without Me",
-    "artist": "Eminem",
-    "itunesQuery": "Without Me Eminem",
-    "trackId": 1440821643
-  },
-  {
-    "title": "God's Plan",
-    "artist": "Drake",
-    "itunesQuery": "God's Plan Drake",
-    "trackId": 1406109863
-  },
-  {
     "title": "All I Wanna Do",
     "artist": "박재범",
     "itunesQuery": "All I Wanna Do Jay Park",
@@ -283,105 +217,359 @@
     "trackId": 1742019076
   },
   {
-    "title": "Mockingbird",
-    "artist": "Eminem",
-    "itunesQuery": "Mockingbird Eminem",
-    "trackId": 1425131554
+    "title": "One",
+    "artist": "에픽하이",
+    "itunesQuery": "One Epik High 지선",
+    "en": {
+      "artist": "Epik High"
+    },
+    "ja": {
+      "artist": "Epik High"
+    },
+    "trackId": 1610080658
   },
   {
-    "title": "The Real Slim Shady",
-    "artist": "Eminem",
-    "itunesQuery": "The Real Slim Shady Eminem",
-    "trackId": 1440906589
+    "title": "춥다",
+    "artist": "에픽하이",
+    "itunesQuery": "춥다 에픽하이 이하이",
+    "en": {
+      "title": "It’s Cold",
+      "artist": "Epik High"
+    },
+    "ja": {
+      "artist": "Epik High",
+      "title": "It’s Cold"
+    },
+    "trackId": 1330922866
   },
   {
-    "title": "Stronger",
-    "artist": "Kanye West",
-    "itunesQuery": "Stronger Kanye West",
-    "trackId": 1442846328
+    "title": "Artist",
+    "artist": "지코",
+    "itunesQuery": "Artist ZICO",
+    "en": {
+      "artist": "ZICO"
+    },
+    "ja": {
+      "artist": "ZICO"
+    },
+    "trackId": 1804661559
   },
   {
-    "title": "Gold Digger",
-    "artist": "Kanye West, Jamie Foxx",
-    "itunesQuery": "Gold Digger Kanye West",
-    "trackId": 1440763833
+    "title": "너는 나 나는 너",
+    "artist": "지코",
+    "itunesQuery": "너는 나 나는 너 지코",
+    "en": {
+      "title": "I Am You, You Are Me",
+      "artist": "ZICO"
+    },
+    "ja": {
+      "artist": "ZICO",
+      "title": "I Am You, You Are Me"
+    },
+    "trackId": 1804659493
   },
   {
-    "title": "Hotline Bling",
-    "artist": "Drake",
-    "itunesQuery": "Hotline Bling Drake",
-    "trackId": 1440841730
+    "title": "Boys And Girls",
+    "artist": "지코",
+    "itunesQuery": "Boys And Girls ZICO",
+    "en": {
+      "artist": "ZICO"
+    },
+    "ja": {
+      "artist": "ZICO"
+    },
+    "trackId": 1804649055
   },
   {
-    "title": "One Dance",
-    "artist": "Drake, Wizkid, Kyla",
-    "itunesQuery": "One Dance Drake",
-    "trackId": 1440841384
+    "title": "아이스크림",
+    "artist": "MC몽",
+    "itunesQuery": "아이스크림 MC몽",
+    "en": {
+      "artist": "MC MONG"
+    },
+    "ja": {
+      "artist": "MC MONG"
+    },
+    "trackId": 1639267740
   },
   {
-    "title": "Not Like Us",
-    "artist": "Kendrick Lamar",
-    "itunesQuery": "Not Like Us Kendrick Lamar",
-    "trackId": 1781353929
+    "title": "죽을 만큼 아파서",
+    "artist": "MC몽",
+    "itunesQuery": "죽을 만큼 아파서 MC몽",
+    "en": {
+      "title": "Sick Enough to Die",
+      "artist": "MC MONG"
+    },
+    "ja": {
+      "artist": "MC MONG",
+      "title": "Sick Enough to Die"
+    },
+    "trackId": 1651585539
   },
   {
-    "title": "rockstar",
-    "artist": "Post Malone, 21 Savage",
-    "itunesQuery": "rockstar Post Malone 21 Savage",
-    "trackId": 1373506170
+    "title": "광대",
+    "artist": "리쌍",
+    "itunesQuery": "광대 리쌍",
+    "en": {
+      "title": "Clowns",
+      "artist": "Leessang"
+    },
+    "ja": {
+      "artist": "Leessang",
+      "title": "Clowns"
+    },
+    "trackId": 122633146
   },
   {
-    "title": "goosebumps",
-    "artist": "Travis Scott",
-    "itunesQuery": "goosebumps Travis Scott",
-    "trackId": 1151481750
+    "title": "8:45 Heaven",
+    "artist": "드렁큰 타이거",
+    "itunesQuery": "8:45 Heaven Drunken Tiger",
+    "en": {
+      "artist": "Drunken Tiger"
+    },
+    "ja": {
+      "artist": "Drunken Tiger"
+    },
+    "trackId": 1063645624
   },
   {
-    "title": "Lucid Dreams",
-    "artist": "Juice WRLD",
-    "itunesQuery": "Lucid Dreams Juice WRLD",
-    "trackId": 1447177630
+    "title": "검은 행복",
+    "artist": "윤미래",
+    "itunesQuery": "검은 행복 윤미래",
+    "en": {
+      "title": "Black Happiness",
+      "artist": "YOON MIRAE"
+    },
+    "ja": {
+      "artist": "YOON MIRAE",
+      "title": "Black Happiness"
+    },
+    "trackId": 1064314171
   },
   {
-    "title": "Hot in Herre",
-    "artist": "Nelly",
-    "itunesQuery": "Hot in Herre Nelly",
-    "trackId": 1440735156
+    "title": "좋아보여",
+    "artist": "버벌진트",
+    "itunesQuery": "좋아보여 버벌진트",
+    "en": {
+      "artist": "Verbal Jint"
+    },
+    "ja": {
+      "artist": "Verbal Jint"
+    },
+    "trackId": 1454602435
   },
   {
-    "title": "Low",
-    "artist": "Flo Rida, T-Pain",
-    "itunesQuery": "Low Flo Rida T-Pain",
-    "trackId": 272171635
+    "title": "주지마",
+    "artist": "로꼬",
+    "itunesQuery": "주지마 로꼬",
+    "en": {
+      "title": "Don't",
+      "artist": "Loco & HWASA"
+    },
+    "ja": {
+      "artist": "Loco & HWASA",
+      "title": "Don't"
+    },
+    "trackId": 1570384995
   },
   {
-    "title": "Thrift Shop",
-    "artist": "Macklemore & Ryan Lewis",
-    "itunesQuery": "Thrift Shop Macklemore",
-    "trackId": 560097550
+    "title": "니가 모르게",
+    "artist": "로꼬",
+    "itunesQuery": "니가 모르게 로꼬",
+    "en": {
+      "title": "You Don′t Know",
+      "artist": "Loco"
+    },
+    "ja": {
+      "artist": "Loco",
+      "title": "You Don′t Know"
+    },
+    "trackId": 1687689040
   },
   {
-    "title": "Can't Hold Us",
-    "artist": "Macklemore & Ryan Lewis",
-    "itunesQuery": "Can't Hold Us Macklemore",
-    "trackId": 560097549
+    "title": "하기나 해",
+    "artist": "그레이",
+    "itunesQuery": "하기나 해 그레이",
+    "en": {
+      "title": "Just Do It",
+      "artist": "GRAY"
+    },
+    "ja": {
+      "artist": "GRAY",
+      "title": "Just Do It"
+    },
+    "trackId": 1610320389
   },
   {
-    "title": "Black and Yellow",
-    "artist": "Wiz Khalifa",
-    "itunesQuery": "Black and Yellow Wiz Khalifa",
-    "trackId": 410746673
+    "title": "정이라고 하자",
+    "artist": "BIG Naughty",
+    "itunesQuery": "정이라고 하자 BIG Naughty",
+    "en": {
+      "title": "Beyond Love"
+    },
+    "ja": {
+      "title": "Beyond Love"
+    },
+    "trackId": 1619757892
   },
   {
-    "title": "Bodak Yellow",
-    "artist": "Cardi B",
-    "itunesQuery": "Bodak Yellow Cardi B",
-    "trackId": 1368105797
+    "title": "Homebody",
+    "artist": "pH-1",
+    "itunesQuery": "Homebody pH-1",
+    "trackId": 1604309195
   },
   {
-    "title": "Hey Ya!",
-    "artist": "OutKast",
-    "itunesQuery": "Hey Ya! OutKast",
-    "trackId": 1774799818
+    "title": "좋아",
+    "artist": "박재범",
+    "itunesQuery": "좋아 박재범 JOAH",
+    "en": {
+      "title": "Joah",
+      "artist": "Jay Park"
+    },
+    "ja": {
+      "artist": "Jay Park",
+      "title": "Joah"
+    },
+    "trackId": 1656337517
+  },
+  {
+    "title": "Yacht",
+    "artist": "박재범",
+    "itunesQuery": "Yacht Jay Park",
+    "en": {
+      "artist": "Jay Park"
+    },
+    "ja": {
+      "artist": "Jay Park"
+    },
+    "trackId": 1411539880
+  },
+  {
+    "title": "Day Day",
+    "artist": "비와이",
+    "itunesQuery": "Day Day BewhY",
+    "en": {
+      "artist": "Bewhy"
+    },
+    "ja": {
+      "artist": "Bewhy"
+    },
+    "trackId": 1610965570
+  },
+  {
+    "title": "붕붕",
+    "artist": "김하온",
+    "itunesQuery": "붕붕 김하온",
+    "en": {
+      "title": "Boong-Boong",
+      "artist": "HAON"
+    },
+    "ja": {
+      "artist": "HAON",
+      "title": "Boong-Boong"
+    },
+    "trackId": 1590955976
+  },
+  {
+    "title": "그땐 그땐 그땐",
+    "artist": "슈프림팀",
+    "itunesQuery": "그땐 그땐 그땐 슈프림팀",
+    "en": {
+      "title": "Then Then Then",
+      "artist": "Supreme Team & Youngjun"
+    },
+    "ja": {
+      "artist": "Supreme Team & Youngjun",
+      "title": "Then Then Then"
+    },
+    "trackId": 400830188
+  },
+  {
+    "title": "BK Love",
+    "artist": "MC 스나이퍼",
+    "itunesQuery": "BK Love MC Sniper",
+    "en": {
+      "artist": "Mc Sniper"
+    },
+    "ja": {
+      "artist": "Mc Sniper"
+    },
+    "trackId": 1852941636
+  },
+  {
+    "title": "겁",
+    "artist": "송민호",
+    "itunesQuery": "겁 송민호",
+    "en": {
+      "title": "Fear",
+      "artist": "MINO"
+    },
+    "ja": {
+      "artist": "MINO",
+      "title": "Fear"
+    },
+    "trackId": 1570385978
+  },
+  {
+    "title": "HOLUP!",
+    "artist": "바비",
+    "itunesQuery": "HOLUP! BOBBY",
+    "en": {
+      "artist": "BOBBY"
+    },
+    "ja": {
+      "artist": "BOBBY"
+    },
+    "trackId": 1315880670
+  },
+  {
+    "title": "Boogie On & On",
+    "artist": "빈지노",
+    "itunesQuery": "Boogie On & On Beenzino",
+    "en": {
+      "artist": "Beenzino"
+    },
+    "ja": {
+      "artist": "Beenzino"
+    },
+    "trackId": 1585115531
+  },
+  {
+    "title": "DOC와 춤을",
+    "artist": "DJ DOC",
+    "itunesQuery": "DOC와 춤을 DJ DOC",
+    "en": {
+      "title": "Dance with Doc"
+    },
+    "ja": {
+      "title": "Dance with Doc"
+    },
+    "trackId": 1464912284
+  },
+  {
+    "title": "AEAO",
+    "artist": "다이나믹 듀오",
+    "itunesQuery": "AEAO Dynamicduo",
+    "en": {
+      "artist": "Dynamicduo & DJ Premier"
+    },
+    "ja": {
+      "artist": "Dynamicduo & DJ Premier"
+    },
+    "trackId": 1615714663
+  },
+  {
+    "title": "착해 빠졌어",
+    "artist": "소유, 매드클라운",
+    "itunesQuery": "착해 빠졌어 매드클라운",
+    "en": {
+      "title": "Stupid in Love",
+      "artist": "SoYou & Mad Clown"
+    },
+    "ja": {
+      "artist": "SoYou & Mad Clown",
+      "title": "Stupid in Love"
+    },
+    "trackId": 703256756
   }
 ]

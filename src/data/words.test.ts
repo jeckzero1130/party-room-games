@@ -44,10 +44,10 @@ describe('제시어 사용 기록은 게임별로 독립', () => {
   })
 
   it('같은 게임 안에서는 다른 주제에 있는 같은 글자의 제시어도 사용된 것으로 본다', () => {
-    const ashes = WORDS.filter((x) => x.word === '애쉬')
+    const ashes = WORDS.filter((x) => x.word === '헤드샷')
     expect(ashes.length).toBeGreaterThan(1)
     for (let i = 0; i < 50; i++) {
-      expect(pickWord('game', null, 'charades', [ashes[0].id])?.word.word).not.toBe('애쉬')
+      expect(pickWord('game', null, 'charades', [ashes[0].id])?.word.word).not.toBe('헤드샷')
     }
   })
 })
