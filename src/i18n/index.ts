@@ -3,7 +3,7 @@ import { useSettings } from '../store/settings'
 import { ko, type Dict, type StringKey } from './strings'
 import { en } from './en'
 import { ja } from './ja'
-import type { GameSub, ScoreGame, SongItem, TopicChoice, WordItem } from '../types'
+import type { GameSub, PlayTopic, ScoreGame, SongItem, WordItem } from '../types'
 
 export type Lang = 'ko' | 'en' | 'ja'
 export const LANGS: Lang[] = ['ko', 'en', 'ja']
@@ -45,7 +45,7 @@ export function songText(s: SongItem, lang: Lang): { title: string; artist: stri
   return { title: tr?.title ?? s.title, artist: tr?.artist ?? s.artist, hint: s.hint ? (tr?.hint ?? s.hint) : undefined }
 }
 
-export function topicName(t: T, topic: TopicChoice): string {
+export function topicName(t: T, topic: PlayTopic | 'random'): string {
   return t(`t_${topic}` as StringKey)
 }
 
@@ -53,7 +53,7 @@ export function subName(t: T, sub: GameSub): string {
   return t(`s_${sub}` as StringKey)
 }
 
-export function topicLabel(t: T, topic: TopicChoice, sub: GameSub | null): string {
+export function topicLabel(t: T, topic: PlayTopic, sub: GameSub | null): string {
   return sub ? `${topicName(t, topic)} · ${subName(t, sub)}` : topicName(t, topic)
 }
 

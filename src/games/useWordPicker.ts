@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { useSession } from '../store/session'
 import { pickWord, type WordGame } from '../data'
-import type { WordItem } from '../types'
+import type { TopicChoice, WordItem } from '../types'
 import { toast } from '../components/Dialog'
 import { tNow } from '../i18n'
 
@@ -11,7 +11,7 @@ export function useWordPicker(game: WordGame) {
   return useCallback((): WordItem | null => {
     const { play, usedWords } = useSession.getState()
     if (!play) return null
-    const r = pickWord(play.topic, play.sub, game, usedWords[game])
+    const r = pickWord(play.topic as TopicChoice, play.sub, game, usedWords[game])
     if (!r) {
       toast(tNow('wordsExhausted'))
       return null

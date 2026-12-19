@@ -23,7 +23,7 @@ interface Hit {
 }
 
 const DIR = join(import.meta.dirname, '../src/data/songs')
-const MIN_PER_TOPIC = 15
+const MIN_PER_TOPIC = 30
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')))
 const delay = Number(args.delay ?? 3200)
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))

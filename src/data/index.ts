@@ -1,4 +1,4 @@
-import type { GameSub, SongItem, TopicChoice, TopicKey, WordItem } from '../types'
+import type { GameSub, SongItem, SongTopic, SongTopicChoice, TopicChoice, TopicKey, WordItem } from '../types'
 import { shuffle } from '../lib/shuffle'
 
 export const TOPICS: Array<{ key: TopicKey; emoji: string }> = [
@@ -9,6 +9,18 @@ export const TOPICS: Array<{ key: TopicKey; emoji: string }> = [
   { key: 'food', emoji: '🍕' },
   { key: 'sports', emoji: '⚽' },
   { key: 'job', emoji: '👩‍🚒' },
+]
+
+/** 노래 맞추기 주제 (src/data/songs/{key}.json) */
+export const SONG_TOPICS: Array<{ key: SongTopic; emoji: string }> = [
+  { key: 'gameost', emoji: '🎮' },
+  { key: 'idol', emoji: '🎤' },
+  { key: 'ballad', emoji: '🎹' },
+  { key: 'hiphop', emoji: '🎧' },
+  { key: 'trot', emoji: '🎺' },
+  { key: 'pop', emoji: '🌎' },
+  { key: 'jpop', emoji: '🗾' },
+  { key: 'kids', emoji: '🧸' },
 ]
 
 export const GAME_SUBS: Array<{ key: GameSub; emoji: string }> = [
@@ -25,7 +37,7 @@ const songFiles = import.meta.glob<Array<Omit<SongItem, 'id' | 'topic'>>>('./son
 export const WORDS: WordItem[] = Object.values(wordFiles).flat()
 
 export const SONGS: SongItem[] = Object.entries(songFiles).flatMap(([path, list]) => {
-  const topic = path.replace(/^.*\/(\w+)\.json$/, '$1') as TopicKey
+  const topic = path.replace(/^.*\/(\w+)\.json$/, '$1') as SongTopic
   return list.map((s, i) => ({ ...s, topic, id: `${topic}-${String(i + 1).padStart(3, '0')}` }))
 })
 
@@ -79,7 +91,7 @@ export function pickWord(
  * 노래 후보 목록: 주제 곡(미사용) 셔플 → 부족하면 다른 주제 곡으로 채움.
  * 재생 불가 곡 자동 스킵에 대비해 넉넉히 반환.
  */
-export function buildSongQueue(topic: TopicChoice, used: readonly string[]): string[] {
+export function buildSongQueue(topic: SongTopicChoice, used: readonly string[]): string[] {
   // 같은 곡이 여러 주제에 있을 수 있으므로 제목+가수 기준으로 중복 제거
   const usedKeys = new Set(used.map((id) => songById(id)).filter(Boolean).map((s) => songKey(s!)))
   const fresh = SONGS.filter((s) => !usedKeys.has(songKey(s)))

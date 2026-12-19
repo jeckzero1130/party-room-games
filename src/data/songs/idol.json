@@ -236,5 +236,110 @@
       "artist": "ROSÉ, Bruno Mars"
     },
     "trackId": 1773452221
+  },
+  {
+    "title": "Fantastic Baby",
+    "artist": "빅뱅",
+    "itunesQuery": "Fantastic Baby BIGBANG",
+    "en": {
+      "artist": "BIGBANG"
+    },
+    "trackId": 1337452979
+  },
+  {
+    "title": "How You Like That",
+    "artist": "블랙핑크",
+    "itunesQuery": "How You Like That BLACKPINK THE ALBUM",
+    "en": {
+      "artist": "BLACKPINK"
+    },
+    "trackId": 1533894669
+  },
+  {
+    "title": "소원을 말해봐",
+    "artist": "소녀시대",
+    "itunesQuery": "Genie Girls Generation",
+    "en": {
+      "title": "Genie",
+      "artist": "Girls' Generation"
+    },
+    "ja": {
+      "artist": "少女時代",
+      "title": "Genie"
+    },
+    "trackId": 854915055
+  },
+  {
+    "title": "Love Shot",
+    "artist": "엑소",
+    "itunesQuery": "Love Shot EXO",
+    "en": {
+      "artist": "EXO"
+    },
+    "trackId": 1446231541
+  },
+  {
+    "title": "FANCY",
+    "artist": "트와이스",
+    "itunesQuery": "FANCY TWICE",
+    "en": {
+      "artist": "TWICE"
+    },
+    "trackId": 1555390187
+  },
+  {
+    "title": "ANTIFRAGILE",
+    "artist": "르세라핌",
+    "itunesQuery": "ANTIFRAGILE LE SSERAFIM",
+    "en": {
+      "artist": "LE SSERAFIM"
+    },
+    "trackId": 1647830390
+  },
+  {
+    "title": "Magnetic",
+    "artist": "아일릿",
+    "itunesQuery": "Magnetic ILLIT",
+    "en": {
+      "artist": "ILLIT"
+    },
+    "trackId": 1734500896
+  },
+  {
+    "title": "Super Shy",
+    "artist": "뉴진스",
+    "itunesQuery": "Super Shy NewJeans",
+    "en": {
+      "artist": "NewJeans"
+    },
+    "trackId": 1692686518
+  },
+  {
+    "title": "Whiplash",
+    "artist": "에스파",
+    "itunesQuery": "Whiplash aespa",
+    "en": {
+      "artist": "aespa"
+    },
+    "trackId": 1772214981
+  },
+  {
+    "title": "DNA",
+    "artist": "방탄소년단",
+    "itunesQuery": "DNA BTS",
+    "en": {
+      "artist": "BTS"
+    },
+    "trackId": 1598730623
+  },
+  {
+    "title": "사랑을 했다",
+    "artist": "아이콘",
+    "itunesQuery": "LOVE SCENARIO iKON",
+    "en": {
+      "title": "LOVE SCENARIO",
+      "artist": "iKON"
+    },
+    "trackId": 1339623399
   }
 ]

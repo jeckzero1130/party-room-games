@@ -1,0 +1,413 @@
+[
+  {
+    "title": "Lemon",
+    "artist": "요네즈 켄시",
+    "itunesQuery": "Lemon Kenshi Yonezu",
+    "en": {
+      "artist": "Kenshi Yonezu"
+    },
+    "ja": {
+      "artist": "米津玄師"
+    },
+    "trackId": 1537460612
+  },
+  {
+    "title": "KICK BACK",
+    "artist": "요네즈 켄시",
+    "hint": "체인소 맨",
+    "itunesQuery": "KICK BACK Kenshi Yonezu",
+    "en": {
+      "artist": "Kenshi Yonezu",
+      "hint": "Chainsaw Man"
+    },
+    "ja": {
+      "artist": "米津玄師",
+      "hint": "チェンソーマン"
+    },
+    "trackId": 1648272180
+  },
+  {
+    "title": "夜に駆ける",
+    "artist": "요아소비",
+    "itunesQuery": "夜に駆ける YOASOBI",
+    "en": {
+      "title": "Racing into the Night",
+      "artist": "YOASOBI"
+    },
+    "ja": {
+      "artist": "YOASOBI"
+    },
+    "trackId": 1490256995
+  },
+  {
+    "title": "アイドル",
+    "artist": "요아소비",
+    "hint": "최애의 아이",
+    "itunesQuery": "Idol YOASOBI",
+    "en": {
+      "title": "Idol",
+      "artist": "YOASOBI",
+      "hint": "Oshi no Ko"
+    },
+    "ja": {
+      "artist": "YOASOBI",
+      "hint": "【推しの子】"
+    },
+    "trackId": 1679278167
+  },
+  {
+    "title": "群青",
+    "artist": "요아소비",
+    "itunesQuery": "Gunjou YOASOBI",
+    "en": {
+      "title": "Gunjou",
+      "artist": "YOASOBI"
+    },
+    "ja": {
+      "artist": "YOASOBI"
+    },
+    "trackId": 1528119630
+  },
+  {
+    "title": "Pretender",
+    "artist": "오피셜히게단디즘",
+    "itunesQuery": "Pretender Official HIGE DANdism",
+    "en": {
+      "artist": "OFFICIAL HIGE DANDISM"
+    },
+    "ja": {
+      "artist": "Official髭男dism"
+    },
+    "trackId": 1459216694
+  },
+  {
+    "title": "Subtitle",
+    "artist": "오피셜히게단디즘",
+    "itunesQuery": "Subtitle Official HIGE DANdism",
+    "en": {
+      "artist": "OFFICIAL HIGE DANDISM"
+    },
+    "ja": {
+      "artist": "Official髭男dism"
+    },
+    "trackId": 1648108988
+  },
+  {
+    "title": "ミックスナッツ",
+    "artist": "오피셜히게단디즘",
+    "hint": "스파이 패밀리",
+    "itunesQuery": "Mixed Nuts Official HIGE DANdism",
+    "en": {
+      "title": "Mixed Nuts",
+      "artist": "OFFICIAL HIGE DANDISM",
+      "hint": "SPY×FAMILY"
+    },
+    "ja": {
+      "artist": "Official髭男dism",
+      "hint": "SPY×FAMILY"
+    },
+    "trackId": 1616586639
+  },
+  {
+    "title": "白日",
+    "artist": "킹 누",
+    "itunesQuery": "Hakujitsu King Gnu",
+    "en": {
+      "title": "Hakujitsu",
+      "artist": "King Gnu"
+    },
+    "ja": {
+      "artist": "King Gnu"
+    },
+    "trackId": 1536027148
+  },
+  {
+    "title": "うっせぇわ",
+    "artist": "아도",
+    "itunesQuery": "うっせぇわ Ado",
+    "en": {
+      "title": "Usseewa",
+      "artist": "ADO"
+    },
+    "ja": {
+      "artist": "Ado"
+    },
+    "trackId": 1535123742
+  },
+  {
+    "title": "新時代",
+    "artist": "아도",
+    "hint": "원피스 필름 레드",
+    "itunesQuery": "新時代 Ado",
+    "en": {
+      "title": "New Genesis",
+      "artist": "ADO",
+      "hint": "ONE PIECE FILM RED"
+    },
+    "ja": {
+      "artist": "Ado",
+      "hint": "ONE PIECE FILM RED"
+    },
+    "trackId": 1636446946
+  },
+  {
+    "title": "マリーゴールド",
+    "artist": "아이묭",
+    "itunesQuery": "マリーゴールド あいみょん",
+    "en": {
+      "title": "Marigold",
+      "artist": "Aimyon"
+    },
+    "ja": {
+      "artist": "あいみょん"
+    },
+    "trackId": 1446781787
+  },
+  {
+    "title": "First Love",
+    "artist": "우타다 히카루",
+    "itunesQuery": "First Love Utada Hikaru",
+    "en": {
+      "artist": "Hikaru Utada"
+    },
+    "ja": {
+      "artist": "宇多田ヒカル"
+    },
+    "trackId": 1440763358
+  },
+  {
+    "title": "Automatic",
+    "artist": "우타다 히카루",
+    "itunesQuery": "Automatic Utada Hikaru",
+    "en": {
+      "artist": "Hikaru Utada"
+    },
+    "ja": {
+      "artist": "宇多田ヒカル"
+    },
+    "trackId": 1440763351
+  },
+  {
+    "title": "ケセラセラ",
+    "artist": "미세스 그린 애플",
+    "itunesQuery": "Que sera sera Mrs. GREEN APPLE",
+    "en": {
+      "title": "Que Sera Sera",
+      "artist": "Mrs. GREEN APPLE"
+    },
+    "ja": {
+      "artist": "Mrs. GREEN APPLE"
+    },
+    "trackId": 1691229813
+  },
+  {
+    "title": "青と夏",
+    "artist": "미세스 그린 애플",
+    "itunesQuery": "青と夏 Mrs. GREEN APPLE",
+    "en": {
+      "title": "Ao to Natsu",
+      "artist": "Mrs. GREEN APPLE"
+    },
+    "ja": {
+      "artist": "Mrs. GREEN APPLE"
+    },
+    "trackId": 1519905011
+  },
+  {
+    "title": "紅蓮華",
+    "artist": "리사",
+    "hint": "귀멸의 칼날",
+    "itunesQuery": "紅蓮華 LiSA",
+    "en": {
+      "title": "Gurenge",
+      "artist": "LiSA",
+      "hint": "Demon Slayer"
+    },
+    "ja": {
+      "artist": "LiSA",
+      "hint": "鬼滅の刃"
+    },
+    "trackId": 1538286723
+  },
+  {
+    "title": "残響散歌",
+    "artist": "에메",
+    "hint": "귀멸의 칼날 유곽편",
+    "itunesQuery": "残響散歌 Aimer",
+    "en": {
+      "title": "Zankyosanka",
+      "artist": "Aimer",
+      "hint": "Demon Slayer: Entertainment District Arc"
+    },
+    "ja": {
+      "artist": "Aimer",
+      "hint": "鬼滅の刃 遊郭編"
+    },
+    "trackId": 1594814706
+  },
+  {
+    "title": "Bling-Bang-Bang-Born",
+    "artist": "크리피 너츠",
+    "hint": "마슐",
+    "itunesQuery": "Bling-Bang-Bang-Born Creepy Nuts",
+    "en": {
+      "artist": "Creepy Nuts",
+      "hint": "MASHLE"
+    },
+    "ja": {
+      "artist": "Creepy Nuts",
+      "hint": "マッシュル-MASHLE-"
+    },
+    "trackId": 1720332181
+  },
+  {
+    "title": "前前前世",
+    "artist": "래드윔프스",
+    "hint": "너의 이름은.",
+    "itunesQuery": "前前前世 RADWIMPS",
+    "en": {
+      "title": "Zenzenzense",
+      "artist": "RADWIMPS",
+      "hint": "Your Name."
+    },
+    "ja": {
+      "artist": "RADWIMPS",
+      "hint": "君の名は。"
+    },
+    "trackId": 1434005783
+  },
+  {
+    "title": "ドライフラワー",
+    "artist": "유우리",
+    "itunesQuery": "ドライフラワー 優里",
+    "en": {
+      "title": "Dried Flower",
+      "artist": "Yuuri"
+    },
+    "ja": {
+      "artist": "優里"
+    },
+    "trackId": 1534620183
+  },
+  {
+    "title": "怪獣の花唄",
+    "artist": "바운디",
+    "itunesQuery": "怪獣の花唄 Vaundy",
+    "en": {
+      "title": "Kaiju no Hanauta",
+      "artist": "VAUNDY"
+    },
+    "ja": {
+      "artist": "Vaundy"
+    },
+    "trackId": 1714599800
+  },
+  {
+    "title": "上を向いて歩こう",
+    "artist": "사카모토 큐",
+    "itunesQuery": "Sukiyaki Kyu Sakamoto",
+    "en": {
+      "title": "Sukiyaki",
+      "artist": "Kyu Sakamoto"
+    },
+    "ja": {
+      "artist": "坂本九"
+    },
+    "trackId": 704731865
+  },
+  {
+    "title": "真夜中のドア〜stay with me",
+    "artist": "마츠바라 미키",
+    "itunesQuery": "真夜中のドア stay with me 松原みき",
+    "en": {
+      "title": "Mayonaka no Door ~Stay with Me",
+      "artist": "Miki Matsubara"
+    },
+    "ja": {
+      "artist": "松原みき"
+    },
+    "trackId": 1858846444
+  },
+  {
+    "title": "Love so sweet",
+    "artist": "아라시",
+    "itunesQuery": "Love so sweet 嵐",
+    "en": {
+      "artist": "ARASHI"
+    },
+    "ja": {
+      "artist": "嵐"
+    },
+    "trackId": 1485857408
+  },
+  {
+    "title": "天体観測",
+    "artist": "범프 오브 치킨",
+    "itunesQuery": "天体観測 BUMP OF CHICKEN",
+    "en": {
+      "title": "Tentaikansoku",
+      "artist": "BUMP OF CHICKEN"
+    },
+    "ja": {
+      "artist": "BUMP OF CHICKEN"
+    },
+    "trackId": 1614751887
+  },
+  {
+    "title": "残酷な天使のテーゼ",
+    "artist": "타카하시 요코",
+    "hint": "신세기 에반게리온",
+    "itunesQuery": "残酷な天使のテーゼ 高橋洋子",
+    "en": {
+      "title": "A Cruel Angel's Thesis",
+      "artist": "Yoko Takahashi",
+      "hint": "Neon Genesis Evangelion"
+    },
+    "ja": {
+      "artist": "高橋洋子",
+      "hint": "新世紀エヴァンゲリオン"
+    },
+    "trackId": 1500836562
+  },
+  {
+    "title": "恋",
+    "artist": "호시노 겐",
+    "itunesQuery": "恋 星野源",
+    "en": {
+      "title": "Koi",
+      "artist": "Gen Hoshino"
+    },
+    "ja": {
+      "artist": "星野源"
+    },
+    "trackId": 1156375396
+  },
+  {
+    "title": "猫",
+    "artist": "DISH//",
+    "itunesQuery": "Neko DISH//",
+    "en": {
+      "title": "Neko"
+    },
+    "ja": {
+      "artist": "DISH//"
+    },
+    "trackId": 1537750619
+  },
+  {
+    "title": "廻廻奇譚",
+    "artist": "이브",
+    "hint": "주술회전",
+    "itunesQuery": "Kaikai Kitan Eve",
+    "en": {
+      "title": "Kaikai Kitan",
+      "artist": "EVE",
+      "hint": "Jujutsu Kaisen"
+    },
+    "ja": {
+      "artist": "Eve",
+      "hint": "呪術廻戦"
+    },
+    "trackId": 1542180247
+  }
+]

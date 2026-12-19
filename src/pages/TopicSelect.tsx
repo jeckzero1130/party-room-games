@@ -1,9 +1,9 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useSession } from '../store/session'
 import { gameMeta } from '../games/meta'
-import { GAME_SUBS, SONGS, TOPICS, buildSongQueue, remainingWords, type WordGame } from '../data'
+import { GAME_SUBS, SONGS, SONG_TOPICS, TOPICS, buildSongQueue, remainingWords, type WordGame } from '../data'
 import { Btn, Page } from '../components/ui'
-import type { GameId, GameSub, TopicChoice } from '../types'
+import type { GameId, GameSub, PlayTopic, SongTopicChoice, TopicChoice } from '../types'
 import { unlockAudio } from '../lib/audio'
 import { subName, topicName, useT } from '../i18n'
 
@@ -22,25 +22,25 @@ export default function TopicSelect() {
   const g = gameMeta(game as GameId)
   const isSong = g.id === 'song'
 
-  const count = (topic: TopicChoice, sub: GameSub | null) => {
+  const count = (topic: PlayTopic | 'random', sub: GameSub | null) => {
     if (isSong) {
       const u = new Set(usedSongs)
       return SONGS.filter((s) => (topic === 'random' || s.topic === topic) && !u.has(s.id)).length
     }
-    return remainingWords(topic, sub, g.id as WordGame, usedWords[g.id as WordGame])
+    return remainingWords(topic as TopicChoice, sub, g.id as WordGame, usedWords[g.id as WordGame])
   }
 
-  const choose = (topic: TopicChoice, sub: GameSub | null) => {
+  const choose = (topic: PlayTopic | 'random', sub: GameSub | null) => {
     unlockAudio()
     if (isSong) {
-      startPlay('song', topic, null, { songQueue: buildSongQueue(topic, usedSongs), songPos: 0, songDone: 0 })
+      startPlay('song', topic, null, { songQueue: buildSongQueue(topic as SongTopicChoice, usedSongs), songPos: 0, songDone: 0 })
     } else {
       startPlay(g.id, topic, sub)
     }
     nav('/play')
   }
 
-  const tile = (key: string, emoji: string, label: string, topic: TopicChoice, sub: GameSub | null, big = false) => {
+  const tile = (key: string, emoji: string, label: string, topic: PlayTopic | 'random', sub: GameSub | null, big = false) => {
     const n = count(topic, sub)
     return (
       <button
@@ -87,11 +87,11 @@ export default function TopicSelect() {
         </section>
       )}
       <section>
-        <h2 className="mb-3 text-2xl font-black">{t('topicGeneralHeading')}</h2>
+        <h2 className="mb-3 text-2xl font-black">{isSong ? t('songTopicHeading') : t('topicGeneralHeading')}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {TOPICS.filter((tp) => isSong || tp.key !== 'game').map((tp) =>
-            tile(tp.key, tp.emoji, isSong && tp.key === 'game' ? t('gameOst') : topicName(t, tp.key), tp.key, null, true),
-          )}
+          {isSong
+            ? SONG_TOPICS.map((tp) => tile(tp.key, tp.emoji, topicName(t, tp.key), tp.key, null, true))
+            : TOPICS.filter((tp) => tp.key !== 'game').map((tp) => tile(tp.key, tp.emoji, topicName(t, tp.key), tp.key, null, true))}
           {tile('random', '🎲', topicName(t, 'random'), 'random', null, true)}
         </div>
       </section>

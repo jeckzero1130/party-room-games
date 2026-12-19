@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
-import type { GameId, GameSub, PlayState, ScoreEvent, ScoreGame, Team, TopicChoice } from '../types'
+import type { GameId, GameSub, PlayState, PlayTopic, ScoreEvent, ScoreGame, Team } from '../types'
 import type { TeamSize } from '../lib/teams'
 import { uid } from '../lib/shuffle'
 import type { WordGame } from '../data'
@@ -13,7 +13,7 @@ export const emptyUsedWords = (): UsedWords => ({ charades: [], pose: [], drawin
 
 export interface RoundRecord {
   game: GameId
-  topic: TopicChoice
+  topic: PlayTopic
   sub: GameSub | null
   ts: number
 }
@@ -47,7 +47,7 @@ interface SessionActions {
   undo: () => ScoreEvent | null
   markWordUsed: (game: WordGame, id: string) => void
   markSongUsed: (id: string) => void
-  startPlay: (game: GameId, topic: TopicChoice, sub: GameSub | null, extra?: Partial<PlayState>) => void
+  startPlay: (game: GameId, topic: PlayTopic, sub: GameSub | null, extra?: Partial<PlayState>) => void
   updatePlay: (patch: Partial<PlayState>) => void
   endPlay: () => void
   setSavedToHistory: () => void

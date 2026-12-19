@@ -143,19 +143,6 @@
     "trackId": 1867885632
   },
   {
-    "title": "Subwoofer Lullaby",
-    "artist": "C418",
-    "hint": "마인크래프트",
-    "itunesQuery": "Subwoofer Lullaby C418",
-    "en": {
-      "hint": "Minecraft"
-    },
-    "ja": {
-      "hint": "マインクラフト"
-    },
-    "trackId": 1867885418
-  },
-  {
     "title": "Still Alive",
     "artist": "Jonathan Coulton",
     "hint": "포탈",
@@ -232,5 +219,176 @@
       "hint": "VALORANT Champions 2021"
     },
     "trackId": 1833372290
+  },
+  {
+    "title": "Star Walkin'",
+    "artist": "Lil Nas X",
+    "hint": "리그 오브 레전드 월즈 2022",
+    "itunesQuery": "Star Walkin Lil Nas X",
+    "en": {
+      "hint": "League of Legends Worlds 2022"
+    },
+    "ja": {
+      "hint": "LoL世界大会2022"
+    },
+    "trackId": 1645947564
+  },
+  {
+    "title": "Take Over",
+    "artist": "Jeremy McKinnon, MAX, Henry",
+    "hint": "리그 오브 레전드 월즈 2020",
+    "itunesQuery": "Take Over League of Legends Henry",
+    "en": {
+      "hint": "League of Legends Worlds 2020"
+    },
+    "ja": {
+      "hint": "LoL世界大会2020"
+    },
+    "trackId": 1833082575
+  },
+  {
+    "title": "Heavy Is the Crown",
+    "artist": "Linkin Park",
+    "hint": "리그 오브 레전드 월즈 2024",
+    "itunesQuery": "Heavy Is the Crown Linkin Park",
+    "en": {
+      "hint": "League of Legends Worlds 2024"
+    },
+    "ja": {
+      "hint": "LoL世界大会2024"
+    },
+    "trackId": 1766137053
+  },
+  {
+    "title": "Bury the Light",
+    "artist": "Casey Edwards",
+    "hint": "데빌 메이 크라이 5",
+    "itunesQuery": "Bury the Light Casey Edwards",
+    "en": {
+      "hint": "Devil May Cry 5"
+    },
+    "ja": {
+      "hint": "デビル メイ クライ 5"
+    },
+    "trackId": 1545880023
+  },
+  {
+    "title": "Devil Trigger",
+    "artist": "Casey Edwards, Ali Edwards",
+    "hint": "데빌 메이 크라이 5",
+    "itunesQuery": "Devil Trigger Casey Edwards",
+    "en": {
+      "hint": "Devil May Cry 5"
+    },
+    "ja": {
+      "hint": "デビル メイ クライ 5"
+    },
+    "trackId": 1387376930
+  },
+  {
+    "title": "Simple And Clean",
+    "artist": "우타다 히카루",
+    "hint": "킹덤 하츠",
+    "itunesQuery": "Simple And Clean Utada Hikaru",
+    "en": {
+      "artist": "Hikaru Utada",
+      "hint": "Kingdom Hearts"
+    },
+    "ja": {
+      "artist": "宇多田ヒカル",
+      "hint": "キングダム ハーツ"
+    },
+    "trackId": 1440875056
+  },
+  {
+    "title": "Baba Yetu",
+    "artist": "Christopher Tin",
+    "hint": "문명 4",
+    "itunesQuery": "Baba Yetu Christopher Tin Calling All Dawns",
+    "en": {
+      "hint": "Civilization IV"
+    },
+    "ja": {
+      "hint": "シヴィライゼーション4"
+    },
+    "trackId": 1526759929
+  },
+  {
+    "title": "Wet Hands",
+    "artist": "C418",
+    "hint": "마인크래프트",
+    "itunesQuery": "Wet Hands C418",
+    "en": {
+      "hint": "Minecraft"
+    },
+    "ja": {
+      "hint": "マインクラフト"
+    },
+    "trackId": 1867885443
+  },
+  {
+    "title": "Far Away",
+    "artist": "José González",
+    "hint": "레드 데드 리뎀션",
+    "itunesQuery": "Far Away Jose Gonzalez",
+    "en": {
+      "hint": "Red Dead Redemption"
+    },
+    "ja": {
+      "hint": "レッド・デッド・リデンプション"
+    },
+    "trackId": 1655229854
+  },
+  {
+    "title": "Stardew Valley Overture",
+    "artist": "ConcernedApe",
+    "hint": "스타듀 밸리",
+    "itunesQuery": "Stardew Valley Overture ConcernedApe",
+    "en": {
+      "hint": "Stardew Valley"
+    },
+    "ja": {
+      "hint": "スターデューバレー"
+    },
+    "trackId": 1158129392
+  },
+  {
+    "title": "The Last of Us",
+    "artist": "Gustavo Santaolalla",
+    "hint": "더 라스트 오브 어스",
+    "itunesQuery": "The Last of Us Gustavo Santaolalla",
+    "en": {
+      "hint": "The Last of Us"
+    },
+    "ja": {
+      "hint": "ラスト・オブ・アス"
+    },
+    "trackId": 655118443
+  },
+  {
+    "title": "BFG Division",
+    "artist": "Mick Gordon",
+    "hint": "둠 (2016)",
+    "itunesQuery": "BFG Division Mick Gordon",
+    "en": {
+      "hint": "DOOM (2016)"
+    },
+    "ja": {
+      "hint": "DOOM (2016)"
+    },
+    "trackId": 1885803774
+  },
+  {
+    "title": "Fire Again",
+    "artist": "Ashnikko",
+    "hint": "발로란트 챔피언스 2022",
+    "itunesQuery": "Fire Again Ashnikko VALORANT",
+    "en": {
+      "hint": "VALORANT Champions 2022"
+    },
+    "ja": {
+      "hint": "VALORANT Champions 2022"
+    },
+    "trackId": 1833384526
   }
 ]
