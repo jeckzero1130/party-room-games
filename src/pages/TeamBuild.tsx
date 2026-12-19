@@ -4,10 +4,11 @@ import { useSession } from '../store/session'
 import { useHistory } from '../store/history'
 import { Btn, Notice, Page, TeamBadge } from '../components/ui'
 import { confirmDialog } from '../components/Dialog'
-import { TEAM_SIZES, assignTeamNames, checkTeamPlan, makeTeams, type TeamSize } from '../lib/teams'
+import { TEAM_SIZES, assignTeamNames, checkTeamPlan, makeTeams, type PlanMsg, type TeamSize } from '../lib/teams'
 import { teamColor } from '../lib/teamStyle'
 import { playSfx, unlockAudio, vibrate } from '../lib/audio'
 import { uid } from '../lib/shuffle'
+import { DEFAULT_TEAM_NAMES_BY_LANG, useT } from '../i18n'
 
 const SHUFFLE_MS = 1800
 
@@ -21,7 +22,9 @@ export default function TeamBuild() {
   const confirmTeams = useSession((s) => s.confirmTeams)
   const setLastMembers = useHistory((s) => s.setLastMembers)
 
+  const { t, lang } = useT()
   const plan = checkTeamPlan(members.length, teamSize)
+  const msg = (list: PlanMsg[]) => list.map((m) => t(m.key, m.vars)).join(' ')
   const [nameInputs, setNameInputs] = useState<string[]>([])
   const [drawn, setDrawn] = useState<string[][] | null>(null)
   const [frame, setFrame] = useState<string[][] | null>(null)
@@ -31,7 +34,7 @@ export default function TeamBuild() {
 
   if (members.length < 2) return <Navigate to="/members" replace />
 
-  const names = assignTeamNames(nameInputs, plan.count)
+  const names = assignTeamNames(nameInputs, plan.count, DEFAULT_TEAM_NAMES_BY_LANG[lang])
   const shuffling = frame !== null
 
   const changeSize = (s: TeamSize) => {
@@ -66,9 +69,9 @@ export default function TeamBuild() {
     if (!drawn) return
     if (existingTeams.length > 0) {
       const ok = await confirmDialog({
-        title: '이 팀으로 확정할까요?',
-        message: events.length > 0 ? '지금까지의 점수가 모두 초기화돼요.' : '기존 팀 구성이 바뀌어요.',
-        okText: '확정',
+        title: t('confirmTeamsTitle'),
+        message: events.length > 0 ? t('confirmTeamsReset') : t('confirmTeamsChange'),
+        okText: t('confirm'),
         danger: events.length > 0,
       })
       if (!ok) return
@@ -81,8 +84,8 @@ export default function TeamBuild() {
   const shown = frame ?? drawn
 
   return (
-    <Page title="2. 팀 만들기" subtitle={`${members.length}명 · 조 방식을 고르고 랜덤으로 뽑아요`}>
-      <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label="팀 방식">
+    <Page title={t('teamsTitle')} subtitle={t('teamsSub', { n: members.length })}>
+      <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label={t('teamModeAria')}>
         {TEAM_SIZES.map((s) => {
           const p = checkTeamPlan(members.length, s)
           return (
@@ -96,16 +99,16 @@ export default function TeamBuild() {
               disabled={shuffling}
               className="flex-col !gap-0 py-2"
             >
-              <span>{s}인 1조</span>
-              <span className="text-base font-semibold opacity-80">{p.ok ? `${p.count}팀` : '불가'}</span>
+              <span>{t('perTeam', { n: s })}</span>
+              <span className="text-base font-semibold opacity-80">{p.ok ? t('teamsCount', { n: p.count }) : t('impossible')}</span>
             </Btn>
           )
         })}
       </div>
 
       <div className="mt-4 space-y-3">
-        {plan.error && <Notice tone="error">{plan.error}</Notice>}
-        {plan.notice && <Notice tone="warn">{plan.notice}</Notice>}
+        {plan.error && <Notice tone="error">{msg(plan.error)}</Notice>}
+        {plan.notice && <Notice tone="warn">{msg(plan.notice)}</Notice>}
       </div>
 
       {plan.ok && (
@@ -131,7 +134,7 @@ export default function TeamBuild() {
                         next[i] = e.target.value
                         setNameInputs(next)
                       }}
-                      aria-label={`${i + 1}번 팀 이름 (비우면 ${n})`}
+                      aria-label={t('teamNameAria', { i: i + 1, name: n })}
                       className="min-h-12 min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface-2 px-3 text-xl font-black text-ink placeholder:text-ink/70 focus:border-neon-cyan focus:outline-none"
                     />
                   </div>
@@ -152,14 +155,14 @@ export default function TeamBuild() {
               )
             })}
           </div>
-          <p className="mt-3 text-base text-muted">팀 이름을 비워 두면 기본 이름이 순서대로 붙어요.</p>
+          <p className="mt-3 text-base text-muted">{t('teamNameHint')}</p>
 
           <div className="sticky bottom-0 mt-6 grid gap-3 bg-gradient-to-t from-bg via-bg/95 to-transparent pb-[calc(env(safe-area-inset-bottom)+8px)] pt-4 grid-cols-2">
             <Btn size="xl" variant={drawn ? 'secondary' : 'primary'} onClick={draw} disabled={shuffling}>
-              {shuffling ? '섞는 중… 🎲' : drawn ? '🔄 다시 뽑기' : '🎲 랜덤 뽑기'}
+              {shuffling ? t('shuffling') : drawn ? t('redraw') : t('draw')}
             </Btn>
             <Btn size="xl" variant="good" onClick={confirm} disabled={!drawn || shuffling}>
-              팀 확정 ✓
+              {t('confirmTeams')}
             </Btn>
           </div>
         </>

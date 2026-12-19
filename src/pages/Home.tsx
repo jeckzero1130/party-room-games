@@ -6,12 +6,14 @@ import { Btn, Card, Page } from '../components/ui'
 import { confirmDialog } from '../components/Dialog'
 import { unlockAudio } from '../lib/audio'
 import { totals } from '../lib/scoring'
+import { LANGS, langName, useT } from '../i18n'
 
 export default function Home() {
   const nav = useNavigate()
   const session = useSession()
   const records = useHistory((s) => s.records)
-  const { revealMode, setRevealMode, muted, toggleMute } = useSettings()
+  const { muted, toggleMute, lang, setLang } = useSettings()
+  const { t } = useT()
   const active = hasActiveSession(session)
   const tot = totals(session.events, session.teams)
 
@@ -19,9 +21,9 @@ export default function Home() {
     unlockAudio()
     if (active) {
       const ok = await confirmDialog({
-        title: '새 게임을 시작할까요?',
-        message: '진행 중인 게임의 팀과 점수가 사라져요.',
-        okText: '새로 시작',
+        title: t('confirmNewTitle'),
+        message: t('confirmNewMsg'),
+        okText: t('startNew'),
         danger: true,
       })
       if (!ok) return
@@ -42,60 +44,56 @@ export default function Home() {
           🎉
         </div>
         <h1 className="mt-3 bg-gradient-to-r from-neon-pink via-neon-violet to-neon-cyan bg-clip-text text-5xl font-black text-transparent sm:text-7xl">
-          파티룸 게임
+          {t('appName')}
         </h1>
-        <p className="mt-3 text-xl text-muted sm:text-2xl">한 기기를 돌려 가며 팀 대결!</p>
+        <p className="mt-3 text-xl text-muted sm:text-2xl">{t('homeTagline')}</p>
       </section>
 
       {active && (
         <Card className="mx-auto mb-6 max-w-2xl animate-pop border-neon-cyan">
-          <h2 className="text-2xl font-black">▶️ 진행 중인 게임이 있어요</h2>
+          <h2 className="text-2xl font-black">{t('resumeTitle')}</h2>
           <p className="mt-2 text-lg text-muted">
-            {session.teams.map((t) => `${t.name} ${tot[t.id]}점`).join(' · ')}
+            {session.teams.map((tm) => `${tm.name} ${t('points', { n: tot[tm.id] })}`).join(' · ')}
           </p>
           <Btn size="lg" variant="good" className="mt-4 w-full" onClick={resume}>
-            이어하기
+            {t('resume')}
           </Btn>
         </Card>
       )}
 
       <div className="mx-auto grid max-w-2xl gap-4">
         <Btn size="xl" onClick={startNew}>
-          {active ? '새 게임 시작' : '게임 시작 🚀'}
+          {active ? t('newGame') : t('startGame')}
         </Btn>
         <Btn size="lg" variant="secondary" onClick={() => nav('/history')}>
-          📜 기록 보기 {records.length > 0 && <span className="text-muted">({records.length})</span>}
+          {t('viewHistory')} {records.length > 0 && <span className="text-muted">({records.length})</span>}
         </Btn>
       </div>
 
       <Card className="mx-auto mt-8 max-w-2xl">
-        <h2 className="mb-3 text-xl font-black">⚙️ 설정</h2>
+        <h2 className="mb-3 text-xl font-black">{t('settings')}</h2>
         <div className="flex flex-col gap-4">
           <div>
-            <p className="mb-2 text-lg font-bold">몸으로 말해요 제시어 보기</p>
-            <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="제시어 보기 방식">
-              {(
-                [
-                  ['auto', '시작과 동시에 공개'],
-                  ['hold', '누르는 동안만 보기'],
-                ] as const
-              ).map(([k, label]) => (
+            <p className="mb-2 text-lg font-bold">🌐 {t('language')}</p>
+            <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={t('language')}>
+              {LANGS.map((l) => (
                 <Btn
-                  key={k}
+                  key={l}
                   role="radio"
-                  aria-checked={revealMode === k}
-                  variant={revealMode === k ? 'primary' : 'secondary'}
-                  onClick={() => setRevealMode(k)}
+                  lang={l}
+                  aria-checked={lang === l}
+                  variant={lang === l ? 'primary' : 'secondary'}
+                  onClick={() => setLang(l)}
                 >
-                  {label}
+                  {langName(l)}
                 </Btn>
               ))}
             </div>
           </div>
           <div className="flex items-center justify-between">
-            <p className="text-lg font-bold">효과음 · 진동</p>
+            <p className="text-lg font-bold">{t('soundVibration')}</p>
             <Btn variant={muted ? 'secondary' : 'good'} onClick={toggleMute} aria-pressed={!muted}>
-              {muted ? '🔇 꺼짐' : '🔊 켜짐'}
+              {muted ? t('off') : t('on')}
             </Btn>
           </div>
         </div>

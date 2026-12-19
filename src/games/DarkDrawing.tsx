@@ -7,6 +7,8 @@ import { useWordPicker, type TurnProps } from './useWordPicker'
 import { Btn } from '../components/ui'
 import { DarkCanvas, type Stroke } from './DarkCanvas'
 import type { WordItem } from '../types'
+import { useT, wordText } from '../i18n'
+import { toast } from '../components/Dialog'
 
 const CHANCES = 5
 const DRAW_SEC = 10
@@ -15,6 +17,8 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
   const team = useSession((s) => s.teams.find((t) => t.id === teamId))!
   const addScore = useSession((s) => s.addScore)
   const pick = useWordPicker('drawing')
+  const { t, lang } = useT()
+  const [passUsed, setPassUsed] = useState(false)
   const [phase, setPhase] = useState<'intro' | 'peek' | 'draw' | 'reveal' | 'done'>('intro')
   const [word, setWord] = useState<WordItem | null>(null)
   const [peeked, setPeeked] = useState(false)
@@ -53,7 +57,7 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
       addScore(team.id, 'drawing', 1, word.word)
       playSfx('correct')
     } else playSfx('wrong')
-    const l = [...log, { word: word.word, ok }]
+    const l = [...log, { word: wordText(word, lang), ok }]
     setLog(l)
     if (l.length >= CHANCES) {
       playSfx('end')
@@ -69,9 +73,11 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
         onStart={nextWord}
         info={
           <>
-            그리는 사람 한 명이 제시어를 몰래 보고 <b className="text-ink">{DRAW_SEC}초</b> 동안 그려요.
+            {t('drInfo1', { n: DRAW_SEC })}
             <br />
-            어둠 속이라 선이 보이지 않아요! 기회는 {CHANCES}번.
+            {t('drInfo2', { n: CHANCES })}
+            <br />
+            {t('drInfo3')}
           </>
         }
       />
@@ -80,7 +86,7 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
   if (phase === 'done') {
     const score = log.filter((l) => l.ok).length
     return (
-      <TurnDone team={team} score={score} isLast={isLast} onNext={onTurnEnd} detail={`${CHANCES}번 중 ${score}번 정답`}>
+      <TurnDone team={team} score={score} isLast={isLast} onNext={onTurnEnd} detail={t('drDetail', { total: CHANCES, n: score })}>
         <WordChips items={log} />
       </TurnDone>
     )
@@ -89,9 +95,9 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
   const round = log.length + 1
   const header = (
     <div className="flex items-center justify-between gap-3 text-2xl font-bold">
-      <span>{team.name} 팀</span>
+      <span>{t('teamSuffix', { name: team.name })}</span>
       <span>
-        {round} / {CHANCES}번째 · <span className="text-good">정답 {log.filter((l) => l.ok).length}</span>
+        {t('roundOf', { n: round, total: CHANCES })} · <span className="text-good">{t('correctCount', { n: log.filter((l) => l.ok).length })}</span>
       </span>
     </div>
   )
@@ -106,9 +112,9 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
               <span className="text-7xl" aria-hidden>
                 🤫
               </span>
-              <p className="text-3xl font-black sm:text-4xl">그리는 사람만 보세요!</p>
+              <p className="text-3xl font-black sm:text-4xl">{t('drOnlyDrawer')}</p>
               <Btn size="lg" variant="secondary" onClick={() => setPeeked(true)}>
-                👀 탭하여 제시어 보기
+                {t('drTapToSee')}
               </Btn>
             </>
           ) : (
@@ -116,10 +122,28 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
               <span className="text-7xl" aria-hidden>
                 {word?.emoji}
               </span>
-              <p className="break-keep text-6xl font-black sm:text-7xl">{word?.word}</p>
-              <Btn size="lg" variant="secondary" onClick={() => setPeeked(false)}>
-                🙈 다시 가리기
-              </Btn>
+              <p className="break-keep text-6xl font-black sm:text-7xl">{word ? wordText(word, lang) : ''}</p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Btn size="lg" variant="secondary" onClick={() => setPeeked(false)}>
+                  {t('drHideAgain')}
+                </Btn>
+                <Btn
+                  size="lg"
+                  variant="secondary"
+                  disabled={passUsed}
+                  aria-label={t('drPassAria')}
+                  onClick={() => {
+                    const w = pick()
+                    if (!w) return
+                    setPassUsed(true)
+                    setWord(w)
+                    playSfx('pass')
+                    toast(t('drPassToast'))
+                  }}
+                >
+                  {passUsed ? t('drPassUsed') : t('drPass')}
+                </Btn>
+              </div>
             </>
           )}
         </div>
@@ -134,7 +158,7 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
             timer.start()
           }}
         >
-          {peeked ? `불 끄고 그리기 시작 (${DRAW_SEC}초) 🌑` : '먼저 제시어를 확인하세요'}
+          {peeked ? t('drStart', { n: DRAW_SEC }) : t('drCheckFirst')}
         </Btn>
       </div>
     )
@@ -144,21 +168,21 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
       {header}
       {phase === 'draw' ? (
         <div className="flex items-center justify-between rounded-2xl bg-surface-2 px-4 py-2">
-          <span className="text-xl font-bold text-muted">🌑 어둠 속에서 그리는 중…</span>
+          <span className="text-xl font-bold text-muted">{t('drDrawing')}</span>
           <span className={`text-5xl font-black tabular-nums ${timer.secondsLeft <= 3 ? 'text-bad' : ''}`} role="timer">
             {timer.secondsLeft}
           </span>
         </div>
       ) : (
         <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface-2 px-4 py-2">
-          <span className="text-xl font-bold">💡 불이 켜졌어요! 무엇일까요?</span>
+          <span className="text-xl font-bold">{t('drLit')}</span>
           <button
             type="button"
             className="min-h-12 rounded-xl px-3 text-xl font-black underline decoration-dotted"
             onClick={() => setShowAnswer((v) => !v)}
-            aria-label="제시어 보기/숨기기"
+            aria-label={t('drWordToggleAria')}
           >
-            {showAnswer ? `제시어: ${word?.word}` : '제시어 보기 👆'}
+            {showAnswer ? t('drWordIs', { word: word ? wordText(word, lang) : '' }) : t('drShowWord')}
           </button>
         </div>
       )}
@@ -169,11 +193,11 @@ export default function DarkDrawing({ teamId, index, isLast, onTurnEnd }: TurnPr
       </div>
       {phase === 'reveal' && (
         <div className="grid grid-cols-2 gap-4">
-          <Btn size="xl" variant="secondary" onClick={() => judge(false)} disabled={!revealed} aria-label="오답">
-            오답 ✖
+          <Btn size="xl" variant="secondary" onClick={() => judge(false)} disabled={!revealed} aria-label={t('wrongAria')}>
+            {t('wrong')}
           </Btn>
-          <Btn size="xl" variant="good" onClick={() => judge(true)} disabled={!revealed} aria-label="정답, 1점 추가">
-            정답 +1 ⭕
+          <Btn size="xl" variant="good" onClick={() => judge(true)} disabled={!revealed} aria-label={t('correctAria')}>
+            {t('correctPlus')}
           </Btn>
         </div>
       )}

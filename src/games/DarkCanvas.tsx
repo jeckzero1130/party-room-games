@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MutableRefObject } from 'react'
+import { useT } from '../i18n'
 
 export type Pt = [number, number]
 export type Stroke = Pt[]
@@ -17,6 +18,7 @@ export function DarkCanvas({
   strokesRef: MutableRefObject<Stroke[]>
   onRevealDone?: () => void
 }) {
+  const { t } = useT()
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const progressRef = useRef(mode === 'reveal' ? 0 : 1)
@@ -152,7 +154,7 @@ export function DarkCanvas({
         ref={canvasRef}
         className="absolute inset-0 h-full w-full"
         style={{ touchAction: 'none' }}
-        aria-label={mode === 'draw' ? '그림판: 손가락이나 펜으로 그리세요 (선은 보이지 않아요)' : '공개된 그림'}
+        aria-label={mode === 'draw' ? t('canvasDrawAria') : t('canvasRevealAria')}
         role="img"
       />
     </div>

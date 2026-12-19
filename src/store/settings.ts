@@ -1,31 +1,34 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
-
-/** 몸으로 말해요 제시어 공개 방식: 누르는 동안만 보기 / 시작과 동시에 공개 */
-export type RevealMode = 'hold' | 'auto'
+import type { Lang } from '../i18n'
 
 interface SettingsState {
   schemaVersion: number
   muted: boolean
-  revealMode: RevealMode
+  lang: Lang
   toggleMute: () => void
-  setRevealMode: (m: RevealMode) => void
+  setLang: (l: Lang) => void
 }
 
 export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
-      schemaVersion: 1,
+      schemaVersion: 2,
       muted: false,
-      revealMode: 'auto',
+      lang: 'ko',
       toggleMute: () => set((s) => ({ muted: !s.muted })),
-      setRevealMode: (revealMode) => set({ revealMode }),
+      setLang: (lang) => set({ lang }),
     }),
     {
       name: 'prg-settings',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => localStorage),
-      partialize: (s) => ({ schemaVersion: s.schemaVersion, muted: s.muted, revealMode: s.revealMode }),
+      partialize: (s) => ({ schemaVersion: s.schemaVersion, muted: s.muted, lang: s.lang }),
+      // v1 → v2: 제시어 보기 방식(revealMode) 설정 삭제, 언어 추가
+      migrate: (persisted) => {
+        const p = (persisted ?? {}) as { muted?: boolean; lang?: Lang }
+        return { schemaVersion: 2, muted: !!p.muted, lang: p.lang ?? 'ko' } as SettingsState
+      },
     },
   ),
 )

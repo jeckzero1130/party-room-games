@@ -7,6 +7,7 @@ import { Btn, TeamBadge } from '../components/ui'
 import { toast } from '../components/Dialog'
 import { TEAM_INK, teamColor } from '../lib/teamStyle'
 import type { SongItem } from '../types'
+import { songText, tNow, useT } from '../i18n'
 
 export const SONGS_PER_ROUND = 10
 /** 미리듣기 없는 곡을 연속으로 이만큼 건너뛰면 멈추고 재시도 화면 */
@@ -34,6 +35,7 @@ export default function SongQuiz() {
   const queue = play.songQueue ?? []
   const pos = play.songPos ?? 0
   const done = play.songDone ?? 0
+  const { t, lang } = useT()
 
   const [status, setStatus] = useState<Status>('intro')
   const [song, setSong] = useState<SongItem | null>(null)
@@ -95,7 +97,7 @@ export default function SongQuiz() {
           setPreview(pv)
           audio.src = pv.previewUrl
           audio.currentTime = 0
-          if (skipped > 0) toast(`재생할 수 없는 곡 ${skipped}개를 건너뛰었어요`)
+          if (skipped > 0) toast(tNow('songSkipped', { n: skipped }))
           setStatus('ready')
           if (autoplay) await audio.play().catch(() => {})
           // 다음 곡 미리 조회 + 미리 버퍼링
@@ -118,7 +120,7 @@ export default function SongQuiz() {
           lastStart.current = p
           setSong(null)
           setStatus('offline')
-          toast(`재생할 수 없는 곡 ${skipped}개를 건너뛰었어요`)
+          toast(tNow('songSkipped', { n: skipped }))
           return
         }
       }
@@ -140,7 +142,7 @@ export default function SongQuiz() {
       if (!audio.src || audio.src === location.href) return
       setStatus((s) => {
         if (s === 'ready') {
-          toast('재생할 수 없는 곡이라 건너뛰어요')
+          toast(tNow('songSkipOne'))
           const cur = useSession.getState().play?.songPos ?? 0
           updatePlay({ songPos: cur + 1 })
           void load(cur + 1, true)
@@ -184,7 +186,7 @@ export default function SongQuiz() {
       try {
         await audio.play()
       } catch {
-        toast('재생이 안 돼요. 다시 눌러 주세요')
+        toast(tNow('playFailed'))
       }
     }
   }
@@ -229,20 +231,21 @@ export default function SongQuiz() {
         <span className="text-8xl" aria-hidden>
           🎵
         </span>
-        <h2 className="text-5xl font-black sm:text-6xl">모든 팀 준비!</h2>
+        <h2 className="text-5xl font-black sm:text-6xl">{t('songReady')}</h2>
         <p className="max-w-2xl text-2xl text-muted">
-          노래를 듣고 먼저 맞힌 팀이 1점! 정답을 외친 팀의 버튼을 눌러 주세요.
-          <br />총 {SONGS_PER_ROUND}곡 {done > 0 && `(${done}곡 진행됨)`}
+          {t('songIntro1')}
+          <br />
+          {t('songIntro2', { n: SONGS_PER_ROUND })} {done > 0 && t('songIntroDone', { n: done })}
         </p>
         <div className="flex flex-wrap justify-center gap-2">
-          {teams.map((t, i) => (
-            <span key={t.id} className="flex items-center gap-2 rounded-2xl bg-surface px-3 py-2 text-xl font-bold">
-              <TeamBadge team={t} index={i} size={30} /> {t.name}
+          {teams.map((tm, i) => (
+            <span key={tm.id} className="flex items-center gap-2 rounded-2xl bg-surface px-3 py-2 text-xl font-bold">
+              <TeamBadge team={tm} index={i} size={30} /> {tm.name}
             </span>
           ))}
         </div>
         <Btn size="xl" className="mt-2 min-w-72" onClick={begin}>
-          {done > 0 ? '이어서 듣기 ▶' : '시작! ▶'}
+          {done > 0 ? t('songContinue') : t('songStart')}
         </Btn>
       </div>
     )
@@ -251,14 +254,14 @@ export default function SongQuiz() {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-5 py-6 text-center">
         <span className="text-7xl">📡</span>
-        <h2 className="text-4xl font-black">노래 서버에 연결할 수 없어요</h2>
-        <p className="max-w-xl text-xl text-muted">인터넷 연결을 확인하고 잠시 뒤 다시 시도해 주세요. 지금까지 진행한 곡과 점수는 그대로예요.</p>
+        <h2 className="text-4xl font-black">{t('songOfflineTitle')}</h2>
+        <p className="max-w-xl text-xl text-muted">{t('songOfflineMsg')}</p>
         <div className="flex gap-3">
           <Btn size="lg" variant="secondary" onClick={finish}>
-            이번 게임 끝내기
+            {t('songEndRound')}
           </Btn>
           <Btn size="lg" onClick={() => load(lastStart.current, true)}>
-            다시 시도 🔄
+            {t('retry')}
           </Btn>
         </div>
       </div>
@@ -268,33 +271,34 @@ export default function SongQuiz() {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-5 py-6 text-center">
         <span className="text-7xl">📭</span>
-        <h2 className="text-4xl font-black">재생할 수 있는 곡이 더 없어요</h2>
-        <p className="text-xl text-muted">이 세션에서 나올 수 있는 곡을 모두 사용했어요.</p>
+        <h2 className="text-4xl font-black">{t('songEmptyTitle')}</h2>
+        <p className="text-xl text-muted">{t('songEmptyMsg')}</p>
         <div className="flex gap-3">
           <Btn size="lg" onClick={finish}>
-            이번 게임 끝내기
+            {t('songEndRound')}
           </Btn>
         </div>
       </div>
     )
 
   const answered = status === 'answered'
-  const winTeam = winner && winner !== 'pass' ? teams.find((t) => t.id === winner) : null
+  const st = song ? songText(song, lang) : null
+  const winTeam = winner && winner !== 'pass' ? teams.find((tm) => tm.id === winner) : null
 
   return (
     <div className="flex flex-1 flex-col gap-4 py-2">
       <div className="flex items-center justify-between text-2xl font-bold">
         <span aria-live="polite">
-          🎵 {Math.min(done + 1, SONGS_PER_ROUND)} / {SONGS_PER_ROUND}곡
+          {t('songProgress', { n: Math.min(done + 1, SONGS_PER_ROUND), total: SONGS_PER_ROUND })}
         </span>
         {song?.hint && !answered && (
           <button
             type="button"
             onClick={() => setHint((v) => !v)}
             className="min-h-12 rounded-2xl border-2 border-line px-4 text-lg font-bold text-muted"
-            aria-label="힌트 보기/숨기기"
+            aria-label={t('hintAria')}
           >
-            {hint ? `💡 ${song.hint}` : '💡 힌트 보기'}
+            {hint ? `💡 ${st?.hint}` : t('hintShow')}
           </button>
         )}
       </div>
@@ -309,10 +313,10 @@ export default function SongQuiz() {
               ) : (
                 <span className="text-8xl">💿</span>
               )}
-              <p className="break-keep text-4xl font-black sm:text-5xl">{song.title}</p>
-              <p className="text-2xl font-bold text-muted">{song.artist}</p>
+              <p className="break-keep text-4xl font-black sm:text-5xl">{st?.title}</p>
+              <p className="text-2xl font-bold text-muted">{st?.artist}</p>
               <p className="text-2xl font-black" style={{ color: winTeam ? teamColor(winTeam.color).bg : undefined }}>
-                {winTeam ? `🎉 ${winTeam.name} 팀 정답!` : '패스 — 아무도 못 맞혔어요'}
+                {winTeam ? t('songTeamCorrect', { name: winTeam.name }) : t('songNobody')}
               </p>
             </div>
           ) : (
@@ -326,7 +330,7 @@ export default function SongQuiz() {
                 {status === 'loading' ? '⏳' : '💿'}
               </div>
               <p className="text-2xl font-bold text-muted">
-                {status === 'loading' ? '곡 불러오는 중…' : isPlaying ? '재생 중' : '일시정지'}
+                {status === 'loading' ? t('songLoading') : isPlaying ? t('songPlaying') : t('songPaused')}
               </p>
             </>
           )}
@@ -334,11 +338,11 @@ export default function SongQuiz() {
             <div className="h-full bg-neon-cyan transition-[width] duration-200" style={{ width: `${progress * 100}%` }} />
           </div>
           <div className="grid w-full grid-cols-2 gap-3">
-            <Btn size="lg" variant="secondary" onClick={togglePlay} disabled={status === 'loading'} aria-label={isPlaying ? '일시정지' : '재생'}>
-              {isPlaying ? '⏸ 일시정지' : '▶ 재생'}
+            <Btn size="lg" variant="secondary" onClick={togglePlay} disabled={status === 'loading'} aria-label={isPlaying ? t('pauseAria') : t('playAria')}>
+              {isPlaying ? t('pauseBtn') : t('playBtn')}
             </Btn>
-            <Btn size="lg" variant="secondary" onClick={replay} disabled={status === 'loading'} aria-label="처음부터 다시 듣기">
-              ⏮ 다시 듣기
+            <Btn size="lg" variant="secondary" onClick={replay} disabled={status === 'loading'} aria-label={t('replayAria')}>
+              {t('replayBtn')}
             </Btn>
           </div>
           {!answered && (
@@ -346,9 +350,9 @@ export default function SongQuiz() {
               type="button"
               onClick={() => setPeek((v) => !v)}
               className="min-h-12 w-full rounded-2xl border-2 border-dashed border-line px-4 py-2 text-xl font-bold text-muted"
-              aria-label="진행자용 정답 보기/숨기기"
+              aria-label={t('hostAnswerAria')}
             >
-              {peek && song ? `🤫 ${song.title} — ${song.artist}` : '🙈 진행자용 정답 보기 (탭)'}
+              {peek && st ? `🤫 ${st.title} — ${st.artist}` : t('hostAnswer')}
             </button>
           )}
         </div>
@@ -357,20 +361,20 @@ export default function SongQuiz() {
         <div className="flex flex-col gap-3">
           {answered ? (
             <Btn size="xl" className="flex-1" onClick={nextSong}>
-              {done + 1 >= SONGS_PER_ROUND ? '결과 보기 →' : '다음 곡 →'}
+              {done + 1 >= SONGS_PER_ROUND ? t('seeResults') : t('nextSong')}
             </Btn>
           ) : (
             <>
               <div className={`grid flex-1 gap-3 ${teams.length > 4 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                {teams.map((t, i) => {
-                  const c = teamColor(t.color)
+                {teams.map((tm, i) => {
+                  const c = teamColor(tm.color)
                   return (
                     <button
-                      key={t.id}
+                      key={tm.id}
                       type="button"
                       disabled={status === 'loading'}
-                      onClick={() => answer(t.id)}
-                      aria-label={`${t.name} 팀 정답, 1점 추가`}
+                      onClick={() => answer(tm.id)}
+                      aria-label={t('teamCorrectAria', { name: tm.name })}
                       className="flex min-h-20 items-center gap-3 rounded-3xl px-4 text-left text-2xl font-black transition active:scale-95 disabled:opacity-40"
                       style={{ background: c.bg, color: TEAM_INK }}
                     >
@@ -378,14 +382,14 @@ export default function SongQuiz() {
                         {c.symbol}
                         <sub className="text-base">{i + 1}</sub>
                       </span>
-                      <span className="min-w-0 flex-1 truncate">{t.name}</span>
-                      <span>정답 +1</span>
+                      <span className="min-w-0 flex-1 truncate">{tm.name}</span>
+                      <span>{t('teamCorrectBtn')}</span>
                     </button>
                   )
                 })}
               </div>
               <Btn size="lg" variant="secondary" onClick={() => answer(null)} disabled={status === 'loading'}>
-                패스 (정답 공개) ⏭
+                {t('songPass')}
               </Btn>
             </>
           )}

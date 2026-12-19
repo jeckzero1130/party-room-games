@@ -3,120 +3,240 @@
     "title": "My Heart Will Go On",
     "artist": "Celine Dion",
     "hint": "타이타닉",
-    "itunesQuery": "My Heart Will Go On Celine Dion"
+    "itunesQuery": "My Heart Will Go On Celine Dion",
+    "en": {
+      "hint": "Titanic"
+    },
+    "ja": {
+      "hint": "タイタニック"
+    }
   },
   {
     "title": "Let It Go",
     "artist": "Idina Menzel",
     "hint": "겨울왕국",
-    "itunesQuery": "Let It Go Idina Menzel"
+    "itunesQuery": "Let It Go Idina Menzel",
+    "en": {
+      "hint": "Frozen"
+    },
+    "ja": {
+      "hint": "アナと雪の女王"
+    }
   },
   {
     "title": "A Whole New World",
     "artist": "Lea Salonga, Brad Kane",
     "hint": "알라딘",
-    "itunesQuery": "A Whole New World Lea Salonga Brad Kane"
+    "itunesQuery": "A Whole New World Lea Salonga Brad Kane",
+    "en": {
+      "hint": "Aladdin"
+    },
+    "ja": {
+      "hint": "アラジン"
+    }
   },
   {
     "title": "How Far I'll Go",
     "artist": "Auli'i Cravalho",
     "hint": "모아나",
-    "itunesQuery": "How Far I'll Go Auli'i Cravalho"
+    "itunesQuery": "How Far I'll Go Auli'i Cravalho",
+    "en": {
+      "hint": "Moana"
+    },
+    "ja": {
+      "hint": "モアナと伝説の海"
+    }
   },
   {
     "title": "City of Stars",
     "artist": "Ryan Gosling, Emma Stone",
     "hint": "라라랜드",
-    "itunesQuery": "City of Stars Ryan Gosling Emma Stone"
+    "itunesQuery": "City of Stars Ryan Gosling Emma Stone",
+    "en": {
+      "hint": "La La Land"
+    },
+    "ja": {
+      "hint": "ラ・ラ・ランド"
+    }
   },
   {
     "title": "Shallow",
     "artist": "Lady Gaga, Bradley Cooper",
     "hint": "스타 이즈 본",
-    "itunesQuery": "Shallow Lady Gaga Bradley Cooper"
+    "itunesQuery": "Shallow Lady Gaga Bradley Cooper",
+    "en": {
+      "hint": "A Star Is Born"
+    },
+    "ja": {
+      "hint": "アリー/ スター誕生"
+    }
   },
   {
     "title": "I Will Always Love You",
     "artist": "Whitney Houston",
     "hint": "보디가드",
-    "itunesQuery": "I Will Always Love You Whitney Houston"
+    "itunesQuery": "I Will Always Love You Whitney Houston",
+    "en": {
+      "hint": "The Bodyguard"
+    },
+    "ja": {
+      "hint": "ボディガード"
+    }
   },
   {
     "title": "Skyfall",
     "artist": "Adele",
     "hint": "007 스카이폴",
-    "itunesQuery": "Skyfall Adele"
+    "itunesQuery": "Skyfall Adele",
+    "en": {
+      "hint": "Skyfall (007)"
+    },
+    "ja": {
+      "hint": "007 スカイフォール"
+    }
   },
   {
     "title": "Happy",
     "artist": "Pharrell Williams",
     "hint": "슈퍼배드 2",
-    "itunesQuery": "Happy Pharrell Williams"
+    "itunesQuery": "Happy Pharrell Williams",
+    "en": {
+      "hint": "Despicable Me 2"
+    },
+    "ja": {
+      "hint": "怪盗グルーのミニオン危機一発"
+    }
   },
   {
     "title": "Can't Stop the Feeling!",
     "artist": "Justin Timberlake",
     "hint": "트롤",
-    "itunesQuery": "Can't Stop the Feeling Justin Timberlake"
+    "itunesQuery": "Can't Stop the Feeling Justin Timberlake",
+    "en": {
+      "hint": "Trolls"
+    },
+    "ja": {
+      "hint": "トロールズ"
+    }
   },
   {
     "title": "This Is Me",
     "artist": "Keala Settle",
     "hint": "위대한 쇼맨",
-    "itunesQuery": "This Is Me Keala Settle"
+    "itunesQuery": "This Is Me Keala Settle",
+    "en": {
+      "hint": "The Greatest Showman"
+    },
+    "ja": {
+      "hint": "グレイテスト・ショーマン"
+    }
   },
   {
     "title": "Into the Unknown",
     "artist": "Idina Menzel, AURORA",
     "hint": "겨울왕국 2",
-    "itunesQuery": "Into the Unknown Idina Menzel AURORA"
+    "itunesQuery": "Into the Unknown Idina Menzel AURORA",
+    "en": {
+      "hint": "Frozen II"
+    },
+    "ja": {
+      "hint": "アナと雪の女王2"
+    }
   },
   {
     "title": "Remember Me",
     "artist": "Benjamin Bratt",
     "hint": "코코",
-    "itunesQuery": "Remember Me Coco"
+    "itunesQuery": "Remember Me Coco",
+    "en": {
+      "hint": "Coco"
+    },
+    "ja": {
+      "hint": "リメンバー・ミー"
+    }
   },
   {
     "title": "Circle of Life",
     "artist": "Carmen Twillie, Lebo M.",
     "hint": "라이온 킹",
-    "itunesQuery": "Circle of Life Lion King"
+    "itunesQuery": "Circle of Life Lion King",
+    "en": {
+      "hint": "The Lion King"
+    },
+    "ja": {
+      "hint": "ライオン・キング"
+    }
   },
   {
     "title": "Under the Sea",
     "artist": "Samuel E. Wright",
     "hint": "인어공주",
-    "itunesQuery": "Under the Sea Samuel E. Wright"
+    "itunesQuery": "Under the Sea Samuel E. Wright",
+    "en": {
+      "hint": "The Little Mermaid"
+    },
+    "ja": {
+      "hint": "リトル・マーメイド"
+    }
   },
   {
     "title": "Ghostbusters",
     "artist": "Ray Parker Jr.",
     "hint": "고스트버스터즈",
-    "itunesQuery": "Ghostbusters Ray Parker Jr."
+    "itunesQuery": "Ghostbusters Ray Parker Jr.",
+    "en": {
+      "hint": "Ghostbusters"
+    },
+    "ja": {
+      "hint": "ゴーストバスターズ"
+    }
   },
   {
     "title": "Hedwig's Theme",
     "artist": "John Williams",
     "hint": "해리 포터",
-    "itunesQuery": "Hedwig's Theme John Williams"
+    "itunesQuery": "Hedwig's Theme John Williams",
+    "en": {
+      "hint": "Harry Potter"
+    },
+    "ja": {
+      "hint": "ハリー・ポッター"
+    }
   },
   {
     "title": "He's a Pirate",
     "artist": "Klaus Badelt",
     "hint": "캐리비안의 해적",
-    "itunesQuery": "He's a Pirate Klaus Badelt"
+    "itunesQuery": "He's a Pirate Klaus Badelt",
+    "en": {
+      "hint": "Pirates of the Caribbean"
+    },
+    "ja": {
+      "hint": "パイレーツ・オブ・カリビアン"
+    }
   },
   {
     "title": "Speechless",
     "artist": "Naomi Scott",
     "hint": "알라딘 (2019)",
-    "itunesQuery": "Speechless Naomi Scott"
+    "itunesQuery": "Speechless Naomi Scott",
+    "en": {
+      "hint": "Aladdin (2019)"
+    },
+    "ja": {
+      "hint": "アラジン (2019)"
+    }
   },
   {
     "title": "Golden",
     "artist": "HUNTR/X",
     "hint": "케이팝 데몬 헌터스",
-    "itunesQuery": "Golden HUNTR/X KPop Demon Hunters"
+    "itunesQuery": "Golden HUNTR/X KPop Demon Hunters",
+    "en": {
+      "hint": "KPop Demon Hunters"
+    },
+    "ja": {
+      "hint": "KPOPガールズ! デーモン・ハンターズ"
+    }
   }
 ]

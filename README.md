@@ -1,7 +1,8 @@
 # 🎉 파티룸 게임
 
-파티룸에서 친구들과 **한 기기(iPad 권장)를 돌려 보며** 즐기는 팀 대결 게임 모음입니다.
+파티룸에서 친구들과 **한 기기(iPad 권장)로 함께** 즐기는 팀 대결 게임 모음입니다.
 정적 사이트(GitHub Pages)로 동작하며 서버·로그인·AI API 호출이 없습니다.
+화면과 제시어는 **한국어 · English · 日本語** 중에서 고를 수 있습니다 (첫 화면 설정).
 
 ## 게임 흐름
 
@@ -12,8 +13,8 @@
 | 게임 | 방식 |
 | --- | --- |
 | 🙆 몸으로 말해요 | 팀당 60초, 몸짓으로 설명 · `정답(+1)` / `패스` |
-| 🌑 어둠 속 그림 맞추기 | 팀당 5번, 10초 동안 **보이지 않는 선**으로 그리기 → 불이 켜지면 맞히기 |
-| 🧘 텔레파시 포즈 | 팀당 5번, 5초 카운트다운 후 STOP! 다른 팀이 `동일함(+1)` / `다름` 판정 |
+| 🌑 어둠 속 그림 맞추기 | 팀당 5번, 10초 동안 **보이지 않는 선**으로 그리기 → 불이 켜지면 맞히기 · 그리기 전 패스 1회 |
+| 🧘 텔레파시 포즈 | 팀당 5번, 카운트다운 시작과 함께 제시어 공개 → 5초 뒤 STOP! 다른 팀이 `동일함(+1)` / `다름` 판정 |
 | 🎵 노래 맞추기 | 모든 팀 동시 참여, 10곡. iTunes 30초 미리듣기 재생, 먼저 맞힌 팀 +1 |
 
 주제: 게임(에이펙스 · 오버워치 · 롤 · 발로란트 · 일반 게임), 영화, 아이돌, 동물, 음식, 스포츠, 직업, 랜덤
@@ -56,21 +57,26 @@ npm run verify:songs     # 모든 곡이 iTunes 미리듣기를 반환하는지 
 ### 제시어 `src/data/words/{topic}.json`
 
 ```json
-{ "id": "movie-001", "topic": "movie", "sub": null, "word": "타이타닉",
+{ "id": "movie-001", "topic": "movie", "sub": null,
+  "word": "타이타닉", "en": "Titanic", "ja": "タイタニック",
   "emoji": "🚢", "games": ["charades", "pose", "drawing"], "difficulty": 1 }
 ```
 
 - `topic`: `game | movie | idol | animal | food | sports | job` (파일 이름과 같아야 함)
 - `sub`: 게임 주제만 `apex | overwatch | lol | valorant | general`, 나머지는 `null`
 - `games`: 이 단어를 낼 수 있는 게임 (`charades` 몸으로 말해요, `pose` 포즈, `drawing` 그림)
-- 기준: 주제당 60개 이상, 게임 세부 분류는 각 40개 이상 (`npm run validate:words`가 검사)
+- `word`(한국어) · `en` · `ja`: 각 언어에서 실제로 쓰는 용어로 적습니다 (예: Frag Grenade → 세열 수류탄). 맵 이름은 넣지 않습니다.
+- 기준: 주제당 100개 이상, 게임 세부 분류도 각 100개 이상 (`npm run validate:words`가 검사)
 - 이미지는 쓰지 않고 이모지만 사용합니다 (저작권·링크 깨짐 방지).
 
 ### 노래 `src/data/songs/{topic}.json`
 
 ```json
-{ "title": "Let It Go", "artist": "Idina Menzel", "hint": "겨울왕국", "itunesQuery": "Let It Go Idina Menzel" }
+{ "title": "Let It Go", "artist": "Idina Menzel", "hint": "겨울왕국", "itunesQuery": "Let It Go Idina Menzel",
+  "en": { "hint": "Frozen" }, "ja": { "hint": "アナと雪の女王" } }
 ```
+
+- `en` · `ja`(선택): 그 언어로 보여 줄 제목·가수·힌트. 없으면 원래 값을 씁니다.
 
 - 주제당 15곡 이상, 한 판에 10곡을 무작위로 냅니다. 주제 곡이 모자라면 다른 주제 곡으로 채웁니다.
 - 재생 시 `https://itunes.apple.com/search?term=...&media=music&country=US`로 미리듣기 URL을 찾습니다.

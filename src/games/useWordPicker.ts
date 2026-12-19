@@ -3,6 +3,7 @@ import { useSession } from '../store/session'
 import { pickWord, type WordGame } from '../data'
 import type { WordItem } from '../types'
 import { toast } from '../components/Dialog'
+import { tNow } from '../i18n'
 
 /** 세션 내 중복 없이 제시어 뽑기. 뽑는 즉시 '사용됨' 처리. */
 export function useWordPicker(game: WordGame) {
@@ -12,10 +13,10 @@ export function useWordPicker(game: WordGame) {
     if (!play) return null
     const r = pickWord(play.topic, play.sub, game, usedWords)
     if (!r) {
-      toast('제시어를 모두 사용했어요!')
+      toast(tNow('wordsExhausted'))
       return null
     }
-    if (r.fallback) toast('이 주제 제시어를 다 써서 다른 주제에서 출제해요')
+    if (r.fallback) toast(tNow('wordsFallback'))
     markWordUsed(r.word.id)
     return r.word
   }, [game, markWordUsed])

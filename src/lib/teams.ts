@@ -1,4 +1,5 @@
 import { shuffle } from './shuffle'
+import type { StringKey } from '../i18n/strings'
 
 export const MIN_MEMBERS = 2
 export const MAX_MEMBERS = 32
@@ -24,42 +25,42 @@ export function teamSizes(memberCount: number, size: TeamSize): number[] {
   return sizes.sort((a, b) => a - b)
 }
 
+/** 화면 문구 키 + 변수 (언어별 번역은 화면에서) */
+export interface PlanMsg {
+  key: StringKey
+  vars?: Record<string, string | number>
+}
+
 export interface TeamPlanCheck {
   ok: boolean
   count: number
   sizes: number[]
-  /** 화면 안내 문구 */
-  notice: string | null
-  error: string | null
+  /** 화면 안내 문구 (여러 개면 이어 붙임) */
+  notice: PlanMsg[] | null
+  error: PlanMsg[] | null
 }
 
 export function checkTeamPlan(memberCount: number, size: TeamSize): TeamPlanCheck {
   if (memberCount < MIN_MEMBERS) {
-    return { ok: false, count: 0, sizes: [], notice: null, error: `최소 ${MIN_MEMBERS}명이 필요해요.` }
+    return { ok: false, count: 0, sizes: [], notice: null, error: [{ key: 'planMinMembers', vars: { min: MIN_MEMBERS } }] }
   }
   const raw = Math.floor(memberCount / size)
   if (raw > MAX_TEAMS) {
     const better = TEAM_SIZES.find((s) => Math.floor(memberCount / s) <= MAX_TEAMS)
-    return {
-      ok: false,
-      count: raw,
-      sizes: [],
-      notice: null,
-      error: `팀이 ${raw}개가 되어 최대 ${MAX_TEAMS}팀을 넘어요.${better ? ` ${better}인 1조를 선택해 주세요.` : ''}`,
-    }
+    const error: PlanMsg[] = [{ key: 'planTooMany', vars: { n: raw, max: MAX_TEAMS } }]
+    if (better) error.push({ key: 'planTooManyHint', vars: { size: better } })
+    return { ok: false, count: raw, sizes: [], notice: null, error }
   }
   const sizes = teamSizes(memberCount, size)
   const rest = memberCount % size
-  let notice: string | null = null
+  const notice: PlanMsg[] = []
   if (memberCount < size) {
-    notice = `인원이 ${size}명보다 적어서 ${memberCount}명이 한 팀이 돼요.`
+    notice.push({ key: 'planFewer', vars: { size, n: memberCount } })
   } else if (rest > 0) {
-    notice = `${size}명씩 나누고 남는 ${rest}명은 다른 팀에 한 명씩 합류해요. (${sizes.join(' / ')})`
+    notice.push({ key: 'planRest', vars: { size, rest, sizes: sizes.join(' / ') } })
   }
-  if (sizes.length === 1) {
-    notice = (notice ? notice + ' ' : '') + '팀이 1개뿐이에요. 대결하려면 더 작은 조를 골라 보세요.'
-  }
-  return { ok: true, count: sizes.length, sizes, notice, error: null }
+  if (sizes.length === 1) notice.push({ key: 'planOneTeam' })
+  return { ok: true, count: sizes.length, sizes, notice: notice.length ? notice : null, error: null }
 }
 
 /**
@@ -87,10 +88,10 @@ export function makeTeams(members: readonly string[], size: TeamSize, rand: () =
  * 팀 이름 결정: 입력한 이름은 그대로, 빈 칸에는 기본 이름을 순서대로.
  * 이미 쓰인 이름(직접 입력과 겹치는 기본 이름)은 건너뜀.
  */
-export function assignTeamNames(inputs: readonly string[], count: number): string[] {
+export function assignTeamNames(inputs: readonly string[], count: number, defaults: readonly string[] = DEFAULT_TEAM_NAMES): string[] {
   const typed = Array.from({ length: count }, (_, i) => (inputs[i] ?? '').trim())
   const used = new Set(typed.filter(Boolean))
-  const pool = DEFAULT_TEAM_NAMES.filter((n) => !used.has(n))
+  const pool = defaults.filter((n) => !used.has(n))
   let p = 0
   let extra = 1
   return typed.map((name) => {

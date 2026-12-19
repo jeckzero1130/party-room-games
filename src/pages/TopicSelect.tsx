@@ -5,6 +5,7 @@ import { GAME_SUBS, SONGS, TOPICS, buildSongQueue, remainingWords, type WordGame
 import { Btn, Page } from '../components/ui'
 import type { GameId, GameSub, TopicChoice } from '../types'
 import { unlockAudio } from '../lib/audio'
+import { subName, topicName, useT } from '../i18n'
 
 const GAME_IDS: GameId[] = ['charades', 'drawing', 'pose', 'song']
 
@@ -15,6 +16,7 @@ export default function TopicSelect() {
   const usedWords = useSession((s) => s.usedWords)
   const usedSongs = useSession((s) => s.usedSongs)
   const startPlay = useSession((s) => s.startPlay)
+  const { t } = useT()
   if (teams.length === 0) return <Navigate to="/members" replace />
   if (!GAME_IDS.includes(game as GameId)) return <Navigate to="/games" replace />
   const g = gameMeta(game as GameId)
@@ -45,7 +47,7 @@ export default function TopicSelect() {
         key={key}
         type="button"
         onClick={() => choose(topic, sub)}
-        aria-label={`${label} 주제, 남은 ${isSong ? '곡' : '제시어'} ${n}개`}
+        aria-label={t('topicAria', { label, kind: isSong ? t('kindSong') : t('kindWord'), n })}
         className={`flex flex-col items-center justify-center rounded-3xl border-2 border-line bg-surface p-4 transition hover:border-neon-cyan active:scale-95 ${
           big ? 'min-h-36' : 'min-h-28'
         }`}
@@ -55,7 +57,7 @@ export default function TopicSelect() {
         </span>
         <span className="mt-2 text-2xl font-black">{label}</span>
         <span className="text-base text-muted">
-          남은 {isSong ? '곡' : '제시어'} {n}
+          {isSong ? t('remainingSongs', { n }) : t('remainingWords', { n })}
         </span>
       </button>
     )
@@ -65,33 +67,35 @@ export default function TopicSelect() {
     <Page
       title={
         <>
-          {g.emoji} {g.title}
+          {g.emoji} {t(`g_${g.id}`)}
         </>
       }
-      subtitle="4. 주제를 고르세요"
+      subtitle={t('topicSub')}
       actions={
         <Btn variant="secondary" onClick={() => nav('/games')}>
-          ← 게임 선택
+          {t('backToGames')}
         </Btn>
       }
     >
       {!isSong && (
         <section className="mb-6">
-          <h2 className="mb-3 text-2xl font-black">🎮 게임</h2>
+          <h2 className="mb-3 text-2xl font-black">{t('topicGameHeading')}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {tile('game-all', '🎮', '게임 전체', 'game', null)}
-            {GAME_SUBS.map((s) => tile(s.key, s.emoji, s.label, 'game', s.key))}
+            {tile('game-all', '🎮', t('topicAllGames'), 'game', null)}
+            {GAME_SUBS.map((s) => tile(s.key, s.emoji, subName(t, s.key), 'game', s.key))}
           </div>
         </section>
       )}
       <section>
-        <h2 className="mb-3 text-2xl font-black">주제</h2>
+        <h2 className="mb-3 text-2xl font-black">{t('topicGeneralHeading')}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {TOPICS.filter((t) => isSong || t.key !== 'game').map((t) => tile(t.key, t.emoji, isSong && t.key === 'game' ? '게임 OST' : t.label, t.key, null, true))}
-          {tile('random', '🎲', '랜덤', 'random', null, true)}
+          {TOPICS.filter((tp) => isSong || tp.key !== 'game').map((tp) =>
+            tile(tp.key, tp.emoji, isSong && tp.key === 'game' ? t('gameOst') : topicName(t, tp.key), tp.key, null, true),
+          )}
+          {tile('random', '🎲', topicName(t, 'random'), 'random', null, true)}
         </div>
       </section>
-      {isSong && <p className="mt-4 text-lg text-muted">게임 → 게임 OST, 영화 → 영화 OST, 아이돌 → 히트곡, 그 외 → 그 단어가 제목·가사의 핵심인 노래예요.</p>}
+      {isSong && <p className="mt-4 text-lg text-muted">{t('songTopicNote')}</p>}
     </Page>
   )
 }

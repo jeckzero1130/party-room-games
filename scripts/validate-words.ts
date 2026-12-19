@@ -9,8 +9,9 @@ const DIR = join(import.meta.dirname, '../src/data/words')
 const TOPICS = ['game', 'movie', 'idol', 'animal', 'food', 'sports', 'job']
 const SUBS = ['apex', 'overwatch', 'lol', 'valorant', 'general']
 const GAMES = ['charades', 'pose', 'drawing']
-const MIN_PER_TOPIC = 60
-const MIN_PER_SUB = 40
+const MIN_PER_TOPIC = 100
+const MIN_PER_SUB = 100
+const LANGS = ['word', 'en', 'ja'] as const // 한국어 / 영어 / 일본어
 
 const errors: string[] = []
 const ids = new Set<string>()
@@ -46,15 +47,17 @@ for (const file of files) {
     if (topic === 'game') {
       if (!SUBS.includes(w.sub as string)) errors.push(`${where}: game 주제는 sub(${SUBS.join('/')}) 필수`)
     } else if (w.sub !== null) errors.push(`${where}: sub는 null이어야 함`)
-    if (typeof w.word !== 'string' || !w.word.trim()) errors.push(`${where}: word 없음`)
+    for (const f of LANGS) if (typeof w[f] !== 'string' || !(w[f] as string).trim()) errors.push(`${where}: ${f} 없음`)
     if (typeof w.emoji !== 'string' || !w.emoji) errors.push(`${where}: emoji 없음`)
     if (!Array.isArray(w.games) || w.games.length === 0 || !w.games.every((g) => GAMES.includes(g as string)))
       errors.push(`${where}: games 잘못됨`)
     else for (const g of w.games as string[]) gameCount[g]++
     if (![1, 2, 3].includes(w.difficulty as number)) errors.push(`${where}: difficulty는 1~3`)
-    const key = `${String(w.sub)}|${String(w.word)}`
-    if (words.has(key)) errors.push(`${where}: 같은 주제 안에서 단어 중복 '${String(w.word)}' (${words.get(key)})`)
-    else words.set(key, String(w.id))
+    for (const f of LANGS) {
+      const key = `${f}|${String(w.sub)}|${String(w[f])}`
+      if (words.has(key)) errors.push(`${where}: 같은 주제 안에서 ${f} 중복 '${String(w[f])}' (${words.get(key)})`)
+      else words.set(key, String(w.id))
+    }
     if (w.sub) subCount[w.sub as string] = (subCount[w.sub as string] ?? 0) + 1
   }
   total += list.length

@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { useEffect } from 'react'
 import { Btn } from './ui'
+import { tNow } from '../i18n'
 
 interface ConfirmOpts {
   title: string
@@ -63,10 +64,10 @@ export function DialogHost() {
             {current.message && <p className="mt-3 whitespace-pre-line text-lg text-muted">{current.message}</p>}
             <div className="mt-6 flex justify-end gap-3">
               <Btn variant="secondary" onClick={() => close(false)}>
-                {current.cancelText ?? '취소'}
+                {current.cancelText ?? tNow('cancel')}
               </Btn>
               <Btn variant={current.danger ? 'bad' : 'primary'} onClick={() => close(true)} autoFocus>
-                {current.okText ?? '확인'}
+                {current.okText ?? tNow('ok')}
               </Btn>
             </div>
           </div>

@@ -2,14 +2,6 @@ import type { GameId, ScoreEvent, ScoreGame, Team } from '../types'
 
 export const SCORE_GAMES: ScoreGame[] = ['charades', 'drawing', 'pose', 'song', 'manual']
 
-export const GAME_LABEL: Record<ScoreGame, string> = {
-  charades: '몸으로 말해요',
-  drawing: '어둠 속 그림',
-  pose: '텔레파시 포즈',
-  song: '노래 맞추기',
-  manual: '수동 조정',
-}
-
 export type GameBreakdown = Record<ScoreGame, number>
 
 export function emptyBreakdown(): GameBreakdown {

@@ -1,30 +1,23 @@
 import type { GameSub, SongItem, TopicChoice, TopicKey, WordItem } from '../types'
 import { shuffle } from '../lib/shuffle'
 
-export const TOPICS: Array<{ key: TopicKey; label: string; emoji: string }> = [
-  { key: 'game', label: '게임', emoji: '🎮' },
-  { key: 'movie', label: '영화', emoji: '🎬' },
-  { key: 'idol', label: '아이돌', emoji: '🎤' },
-  { key: 'animal', label: '동물', emoji: '🐾' },
-  { key: 'food', label: '음식', emoji: '🍕' },
-  { key: 'sports', label: '스포츠', emoji: '⚽' },
-  { key: 'job', label: '직업', emoji: '👩‍🚒' },
+export const TOPICS: Array<{ key: TopicKey; emoji: string }> = [
+  { key: 'game', emoji: '🎮' },
+  { key: 'movie', emoji: '🎬' },
+  { key: 'idol', emoji: '🎤' },
+  { key: 'animal', emoji: '🐾' },
+  { key: 'food', emoji: '🍕' },
+  { key: 'sports', emoji: '⚽' },
+  { key: 'job', emoji: '👩‍🚒' },
 ]
 
-export const GAME_SUBS: Array<{ key: GameSub; label: string; emoji: string }> = [
-  { key: 'apex', label: '에이펙스', emoji: '🪂' },
-  { key: 'overwatch', label: '오버워치', emoji: '🛡️' },
-  { key: 'lol', label: '롤', emoji: '⚔️' },
-  { key: 'valorant', label: '발로란트', emoji: '🎯' },
-  { key: 'general', label: '일반 게임', emoji: '🕹️' },
+export const GAME_SUBS: Array<{ key: GameSub; emoji: string }> = [
+  { key: 'apex', emoji: '🪂' },
+  { key: 'overwatch', emoji: '🛡️' },
+  { key: 'lol', emoji: '⚔️' },
+  { key: 'valorant', emoji: '🎯' },
+  { key: 'general', emoji: '🕹️' },
 ]
-
-export function topicLabel(topic: TopicChoice, sub: GameSub | null): string {
-  if (topic === 'random') return '랜덤'
-  const t = TOPICS.find((x) => x.key === topic)?.label ?? topic
-  if (sub) return `${t} · ${GAME_SUBS.find((s) => s.key === sub)?.label ?? sub}`
-  return t
-}
 
 const wordFiles = import.meta.glob<WordItem[]>('./words/*.json', { eager: true, import: 'default' })
 const songFiles = import.meta.glob<Array<Omit<SongItem, 'id' | 'topic'>>>('./songs/*.json', { eager: true, import: 'default' })

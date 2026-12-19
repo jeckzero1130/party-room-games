@@ -2,96 +2,220 @@
   {
     "title": "Dynamite",
     "artist": "방탄소년단",
-    "itunesQuery": "Dynamite BTS"
+    "itunesQuery": "Dynamite BTS",
+    "en": {
+      "artist": "BTS"
+    },
+    "ja": {
+      "artist": "BTS"
+    }
   },
   {
     "title": "Butter",
     "artist": "방탄소년단",
-    "itunesQuery": "Butter BTS"
+    "itunesQuery": "Butter BTS",
+    "en": {
+      "artist": "BTS"
+    },
+    "ja": {
+      "artist": "BTS"
+    }
   },
   {
     "title": "거짓말",
     "artist": "빅뱅",
-    "itunesQuery": "Lies BIGBANG"
+    "itunesQuery": "Lies BIGBANG",
+    "en": {
+      "title": "Lies",
+      "artist": "BIGBANG"
+    },
+    "ja": {
+      "title": "Lies (嘘)",
+      "artist": "BIGBANG"
+    }
   },
   {
     "title": "Gee",
     "artist": "소녀시대",
-    "itunesQuery": "Gee Girls' Generation"
+    "itunesQuery": "Gee Girls' Generation",
+    "en": {
+      "artist": "Girls' Generation"
+    },
+    "ja": {
+      "artist": "少女時代"
+    }
   },
   {
     "title": "Tell Me",
     "artist": "원더걸스",
-    "itunesQuery": "Tell Me Wonder Girls"
+    "itunesQuery": "Tell Me Wonder Girls",
+    "en": {
+      "artist": "Wonder Girls"
+    },
+    "ja": {
+      "artist": "Wonder Girls"
+    }
   },
   {
     "title": "Sorry, Sorry",
     "artist": "슈퍼주니어",
-    "itunesQuery": "Sorry Sorry Super Junior"
+    "itunesQuery": "Sorry Sorry Super Junior",
+    "en": {
+      "artist": "SUPER JUNIOR"
+    },
+    "ja": {
+      "artist": "SUPER JUNIOR"
+    }
   },
   {
     "title": "링딩동",
     "artist": "샤이니",
-    "itunesQuery": "Ring Ding Dong SHINee"
+    "itunesQuery": "Ring Ding Dong SHINee",
+    "en": {
+      "title": "Ring Ding Dong",
+      "artist": "SHINee"
+    },
+    "ja": {
+      "title": "Ring Ding Dong",
+      "artist": "SHINee"
+    }
   },
   {
     "title": "으르렁",
     "artist": "엑소",
-    "itunesQuery": "Growl EXO"
+    "itunesQuery": "Growl EXO",
+    "en": {
+      "title": "Growl",
+      "artist": "EXO"
+    },
+    "ja": {
+      "title": "Growl",
+      "artist": "EXO"
+    }
   },
   {
     "title": "CHEER UP",
     "artist": "트와이스",
-    "itunesQuery": "CHEER UP TWICE"
+    "itunesQuery": "CHEER UP TWICE",
+    "en": {
+      "artist": "TWICE"
+    },
+    "ja": {
+      "artist": "TWICE"
+    }
   },
   {
     "title": "TT",
     "artist": "트와이스",
-    "itunesQuery": "TT TWICE"
+    "itunesQuery": "TT TWICE",
+    "en": {
+      "artist": "TWICE"
+    },
+    "ja": {
+      "artist": "TWICE"
+    }
   },
   {
     "title": "뚜두뚜두",
     "artist": "블랙핑크",
-    "itunesQuery": "DDU-DU DDU-DU BLACKPINK SQUARE UP"
+    "itunesQuery": "DDU-DU DDU-DU BLACKPINK SQUARE UP",
+    "en": {
+      "title": "DDU-DU DDU-DU",
+      "artist": "BLACKPINK"
+    },
+    "ja": {
+      "title": "DDU-DU DDU-DU",
+      "artist": "BLACKPINK"
+    }
   },
   {
     "title": "Hype Boy",
     "artist": "뉴진스",
-    "itunesQuery": "Hype Boy NewJeans"
+    "itunesQuery": "Hype Boy NewJeans",
+    "en": {
+      "artist": "NewJeans"
+    },
+    "ja": {
+      "artist": "NewJeans"
+    }
   },
   {
     "title": "Ditto",
     "artist": "뉴진스",
-    "itunesQuery": "Ditto NewJeans"
+    "itunesQuery": "Ditto NewJeans",
+    "en": {
+      "artist": "NewJeans"
+    },
+    "ja": {
+      "artist": "NewJeans"
+    }
   },
   {
     "title": "LOVE DIVE",
     "artist": "아이브",
-    "itunesQuery": "LOVE DIVE IVE"
+    "itunesQuery": "LOVE DIVE IVE",
+    "en": {
+      "artist": "IVE"
+    },
+    "ja": {
+      "artist": "IVE"
+    }
   },
   {
     "title": "I AM",
     "artist": "아이브",
-    "itunesQuery": "I AM IVE"
+    "itunesQuery": "I AM IVE",
+    "en": {
+      "artist": "IVE"
+    },
+    "ja": {
+      "artist": "IVE"
+    }
   },
   {
     "title": "Next Level",
     "artist": "에스파",
-    "itunesQuery": "Next Level aespa"
+    "itunesQuery": "Next Level aespa",
+    "en": {
+      "artist": "aespa"
+    },
+    "ja": {
+      "artist": "aespa"
+    }
   },
   {
     "title": "Supernova",
     "artist": "에스파",
-    "itunesQuery": "Supernova aespa"
+    "itunesQuery": "Supernova aespa",
+    "en": {
+      "artist": "aespa"
+    },
+    "ja": {
+      "artist": "aespa"
+    }
   },
   {
     "title": "빨간 맛",
     "artist": "레드벨벳",
-    "itunesQuery": "Red Flavor Red Velvet"
+    "itunesQuery": "Red Flavor Red Velvet",
+    "en": {
+      "title": "Red Flavor",
+      "artist": "Red Velvet"
+    },
+    "ja": {
+      "title": "Red Flavor",
+      "artist": "Red Velvet"
+    }
   },
   {
     "title": "APT.",
     "artist": "로제, Bruno Mars",
-    "itunesQuery": "APT. ROSE Bruno Mars"
+    "itunesQuery": "APT. ROSE Bruno Mars",
+    "en": {
+      "artist": "ROSÉ, Bruno Mars"
+    },
+    "ja": {
+      "artist": "ROSÉ, Bruno Mars"
+    }
   }
 ]

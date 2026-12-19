@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { Team } from '../types'
 import { Btn, TeamBadge } from '../components/ui'
 import { TEAM_INK, teamColor } from '../lib/teamStyle'
+import { useT } from '../i18n'
 
 /** "○○ 팀 차례!" 큰 안내 */
 export function TurnIntro({
@@ -9,7 +10,7 @@ export function TurnIntro({
   index,
   info,
   onStart,
-  startLabel = '시작!',
+  startLabel,
   children,
 }: {
   team: Team
@@ -20,19 +21,20 @@ export function TurnIntro({
   children?: ReactNode
 }) {
   const c = teamColor(team.color)
+  const { t } = useT()
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 py-6 text-center">
       <div className="animate-pop">
         <TeamBadge team={team} index={index} size={88} />
       </div>
       <h2 className="animate-pop text-5xl font-black sm:text-7xl" style={{ color: c.bg }}>
-        {team.name} 팀 차례!
+        {t('turnTitle', { name: team.name })}
       </h2>
       <p className="text-2xl font-bold text-ink sm:text-3xl">{team.members.join(' · ')}</p>
       {info && <div className="max-w-2xl text-xl text-muted sm:text-2xl">{info}</div>}
       {children}
       <Btn size="xl" className="mt-2 min-w-72" onClick={onStart} style={{ background: c.bg, color: TEAM_INK }}>
-        {startLabel}
+        {startLabel ?? t('start')}
       </Btn>
     </div>
   )
@@ -42,8 +44,9 @@ export function TurnIntro({
 export function BigTimer({ seconds, total, warnAt = 5 }: { seconds: number; total: number; warnAt?: number }) {
   const pct = total > 0 ? Math.max(0, Math.min(1, seconds / total)) : 0
   const warn = seconds <= warnAt
+  const { t } = useT()
   return (
-    <div className="flex items-center gap-4" role="timer" aria-live="off" aria-label={`남은 시간 ${seconds}초`}>
+    <div className="flex items-center gap-4" role="timer" aria-live="off" aria-label={t('timeLeftAria', { n: seconds })}>
       <div className="h-5 flex-1 overflow-hidden rounded-full bg-surface-2">
         <div
           className={`h-full rounded-full transition-[width] duration-200 ${warn ? 'bg-bad' : 'bg-neon-cyan'}`}
@@ -72,17 +75,18 @@ export function TurnDone({
   children?: ReactNode
 }) {
   const c = teamColor(team.color)
+  const { t } = useT()
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 py-6 text-center">
-      <p className="text-3xl font-bold text-muted">⏰ 끝!</p>
+      <p className="text-3xl font-bold text-muted">{t('timeUp')}</p>
       <h2 className="text-4xl font-black sm:text-5xl" style={{ color: c.bg }}>
-        {team.name} 팀
+        {t('teamSuffix', { name: team.name })}
       </h2>
-      <p className="animate-pop text-7xl font-black sm:text-8xl">+{score}점</p>
+      <p className="animate-pop text-7xl font-black sm:text-8xl">{t('plusPoints', { n: score })}</p>
       {detail && <div className="text-xl text-muted">{detail}</div>}
       {children}
       <Btn size="xl" className="mt-2 min-w-72" onClick={onNext}>
-        {isLast ? '결과 보기 →' : '다음 팀 →'}
+        {isLast ? t('seeResults') : t('nextTeam')}
       </Btn>
     </div>
   )

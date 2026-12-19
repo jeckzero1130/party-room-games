@@ -3,108 +3,216 @@
     "title": "Legends Never Die",
     "artist": "Against The Current",
     "hint": "리그 오브 레전드 월즈 2017",
-    "itunesQuery": "Legends Never Die Against The Current"
+    "itunesQuery": "Legends Never Die Against The Current",
+    "en": {
+      "hint": "League of Legends Worlds 2017"
+    },
+    "ja": {
+      "hint": "LoL世界大会2017"
+    }
   },
   {
     "title": "RISE",
     "artist": "The Glitch Mob, Mako, The Word Alive",
     "hint": "리그 오브 레전드 월즈 2018",
-    "itunesQuery": "RISE The Glitch Mob Mako"
+    "itunesQuery": "RISE The Glitch Mob Mako",
+    "en": {
+      "hint": "League of Legends Worlds 2018"
+    },
+    "ja": {
+      "hint": "LoL世界大会2018"
+    }
   },
   {
     "title": "Warriors",
     "artist": "Imagine Dragons",
     "hint": "리그 오브 레전드 월즈 2014",
-    "itunesQuery": "Warriors Imagine Dragons"
+    "itunesQuery": "Warriors Imagine Dragons",
+    "en": {
+      "hint": "League of Legends Worlds 2014"
+    },
+    "ja": {
+      "hint": "LoL世界大会2014"
+    }
   },
   {
     "title": "POP/STARS",
     "artist": "K/DA",
     "hint": "리그 오브 레전드 가상 걸그룹",
-    "itunesQuery": "POP/STARS K/DA"
+    "itunesQuery": "POP/STARS K/DA",
+    "en": {
+      "hint": "League of Legends virtual girl group"
+    },
+    "ja": {
+      "hint": "LoLのバーチャルガールズグループ"
+    }
   },
   {
     "title": "MORE",
     "artist": "K/DA",
     "hint": "리그 오브 레전드 가상 걸그룹",
-    "itunesQuery": "MORE K/DA"
+    "itunesQuery": "MORE K/DA",
+    "en": {
+      "hint": "League of Legends virtual girl group"
+    },
+    "ja": {
+      "hint": "LoLのバーチャルガールズグループ"
+    }
   },
   {
     "title": "Enemy",
     "artist": "Imagine Dragons, JID",
     "hint": "아케인 (리그 오브 레전드)",
-    "itunesQuery": "Enemy Imagine Dragons JID"
+    "itunesQuery": "Enemy Imagine Dragons JID",
+    "en": {
+      "hint": "Arcane (League of Legends)"
+    },
+    "ja": {
+      "hint": "Arcane (リーグ・オブ・レジェンド)"
+    }
   },
   {
     "title": "Phoenix",
     "artist": "Cailin Russo, Chrissy Costanza",
     "hint": "리그 오브 레전드 월즈 2019",
-    "itunesQuery": "Phoenix Cailin Russo Chrissy Costanza"
+    "itunesQuery": "Phoenix Cailin Russo Chrissy Costanza",
+    "en": {
+      "hint": "League of Legends Worlds 2019"
+    },
+    "ja": {
+      "hint": "LoL世界大会2019"
+    }
   },
   {
     "title": "Burn It All Down",
     "artist": "PVRIS",
     "hint": "리그 오브 레전드 월즈 2021",
-    "itunesQuery": "Burn It All Down PVRIS League of Legends"
+    "itunesQuery": "Burn It All Down PVRIS League of Legends",
+    "en": {
+      "hint": "League of Legends Worlds 2021"
+    },
+    "ja": {
+      "hint": "LoL世界大会2021"
+    }
   },
   {
     "title": "GODS",
     "artist": "NewJeans",
     "hint": "리그 오브 레전드 월즈 2023",
-    "itunesQuery": "GODS NewJeans"
+    "itunesQuery": "GODS NewJeans",
+    "en": {
+      "hint": "League of Legends Worlds 2023"
+    },
+    "ja": {
+      "hint": "LoL世界大会2023"
+    }
   },
   {
     "title": "Awaken",
     "artist": "Valerie Broussard",
     "hint": "리그 오브 레전드 시네마틱",
-    "itunesQuery": "Awaken League of Legends Valerie Broussard"
+    "itunesQuery": "Awaken League of Legends Valerie Broussard",
+    "en": {
+      "hint": "League of Legends cinematic"
+    },
+    "ja": {
+      "hint": "LoLシネマティック"
+    }
   },
   {
     "title": "Sweden",
     "artist": "C418",
     "hint": "마인크래프트",
-    "itunesQuery": "Sweden C418"
+    "itunesQuery": "Sweden C418",
+    "en": {
+      "hint": "Minecraft"
+    },
+    "ja": {
+      "hint": "マインクラフト"
+    }
   },
   {
     "title": "Subwoofer Lullaby",
     "artist": "C418",
     "hint": "마인크래프트",
-    "itunesQuery": "Subwoofer Lullaby C418"
+    "itunesQuery": "Subwoofer Lullaby C418",
+    "en": {
+      "hint": "Minecraft"
+    },
+    "ja": {
+      "hint": "マインクラフト"
+    }
   },
   {
     "title": "Still Alive",
     "artist": "Jonathan Coulton",
     "hint": "포탈",
-    "itunesQuery": "Still Alive Jonathan Coulton"
+    "itunesQuery": "Still Alive Jonathan Coulton",
+    "en": {
+      "hint": "Portal"
+    },
+    "ja": {
+      "hint": "ポータル"
+    }
   },
   {
     "title": "Megalovania",
     "artist": "Toby Fox",
     "hint": "언더테일",
-    "itunesQuery": "Megalovania Toby Fox"
+    "itunesQuery": "Megalovania Toby Fox",
+    "en": {
+      "hint": "Undertale"
+    },
+    "ja": {
+      "hint": "アンダーテイル"
+    }
   },
   {
     "title": "Pokémon Theme",
     "artist": "Jason Paige",
     "hint": "포켓몬스터",
-    "itunesQuery": "Pokemon Theme Jason Paige"
+    "itunesQuery": "Pokemon Theme Jason Paige",
+    "en": {
+      "hint": "Pokémon"
+    },
+    "ja": {
+      "hint": "ポケットモンスター"
+    }
   },
   {
     "title": "Snake Eater",
     "artist": "Cynthia Harrell",
     "hint": "메탈기어 솔리드 3",
-    "itunesQuery": "Snake Eater Cynthia Harrell"
+    "itunesQuery": "Snake Eater Cynthia Harrell",
+    "en": {
+      "hint": "Metal Gear Solid 3"
+    },
+    "ja": {
+      "hint": "メタルギア ソリッド3"
+    }
   },
   {
     "title": "Dragonborn",
     "artist": "Jeremy Soule",
     "hint": "스카이림",
-    "itunesQuery": "Dragonborn Jeremy Soule Skyrim"
+    "itunesQuery": "Dragonborn Jeremy Soule Skyrim",
+    "en": {
+      "hint": "Skyrim"
+    },
+    "ja": {
+      "hint": "スカイリム"
+    }
   },
   {
     "title": "Die For You",
     "artist": "Grabbitz",
     "hint": "발로란트 챔피언스 2021",
-    "itunesQuery": "Die For You VALORANT Grabbitz"
+    "itunesQuery": "Die For You VALORANT Grabbitz",
+    "en": {
+      "hint": "VALORANT Champions 2021"
+    },
+    "ja": {
+      "hint": "VALORANT Champions 2021"
+    }
   }
 ]

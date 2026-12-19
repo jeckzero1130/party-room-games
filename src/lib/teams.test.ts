@@ -54,7 +54,10 @@ describe('checkTeamPlan', () => {
   it('8팀 초과는 불가 + 큰 조 권유', () => {
     const r = checkTeamPlan(18, 2)
     expect(r.ok).toBe(false)
-    expect(r.error).toContain('3인 1조')
+    expect(r.error).toEqual([
+      { key: 'planTooMany', vars: { n: 9, max: 8 } },
+      { key: 'planTooManyHint', vars: { size: 3 } },
+    ])
     expect(checkTeamPlan(17, 2).ok).toBe(true)
     expect(checkTeamPlan(32, 4).ok).toBe(true)
   })
@@ -62,7 +65,7 @@ describe('checkTeamPlan', () => {
     const r = checkTeamPlan(7, 2)
     expect(r.ok).toBe(true)
     expect(r.count).toBe(3)
-    expect(r.notice).toContain('2 / 2 / 3')
+    expect(r.notice).toEqual([{ key: 'planRest', vars: { size: 2, rest: 1, sizes: '2 / 2 / 3' } }])
   })
   it('나누어떨어지면 안내 없음', () => {
     expect(checkTeamPlan(8, 2).notice).toBeNull()
@@ -76,6 +79,9 @@ describe('assignTeamNames', () => {
   })
   it('일부만 입력하면 빈 팀에만 기본 이름', () => {
     expect(assignTeamNames(['', '불꽃', ''], 3)).toEqual(['네시', '불꽃', '프라울러'])
+  })
+  it('언어별 기본 이름 목록 사용', () => {
+    expect(assignTeamNames(['', 'Fire'], 2, ['Nessie', 'Prowler'])).toEqual(['Nessie', 'Fire'])
   })
   it('이미 쓰인 기본 이름은 건너뜀', () => {
     expect(assignTeamNames(['', '네시', ''], 3)).toEqual(['프라울러', '네시', '마빈'])

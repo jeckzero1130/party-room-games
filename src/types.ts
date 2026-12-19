@@ -29,10 +29,21 @@ export interface WordItem {
   id: string
   topic: TopicKey
   sub: GameSub | null
+  /** 한국어 */
   word: string
+  /** 영어 */
+  en: string
+  /** 일본어 */
+  ja: string
   emoji: string
   games: Array<'charades' | 'pose' | 'drawing'>
   difficulty: 1 | 2 | 3
+}
+
+export interface SongText {
+  title?: string
+  artist?: string
+  hint?: string
 }
 
 export interface SongItem {
@@ -42,6 +53,9 @@ export interface SongItem {
   artist: string
   hint?: string
   itunesQuery: string
+  /** 영어/일본어 표시용 (없으면 기본값) */
+  en?: SongText
+  ja?: SongText
 }
 
 /** 현재 진행 중인 게임 라운드 */

@@ -6,6 +6,7 @@ import { TurnDone, TurnIntro, WordChips } from './common'
 import { useWordPicker, type TurnProps } from './useWordPicker'
 import { Btn } from '../components/ui'
 import type { WordItem } from '../types'
+import { useT, wordText } from '../i18n'
 
 const CHANCES = 5
 const COUNT = 5
@@ -14,6 +15,7 @@ export default function TelepathyPose({ teamId, index, isLast, onTurnEnd }: Turn
   const team = useSession((s) => s.teams.find((t) => t.id === teamId))!
   const addScore = useSession((s) => s.addScore)
   const pick = useWordPicker('pose')
+  const { t, lang } = useT()
   const [phase, setPhase] = useState<'intro' | 'word' | 'count' | 'stop' | 'done'>('intro')
   const [word, setWord] = useState<WordItem | null>(null)
   const [log, setLog] = useState<Array<{ word: string; ok: boolean }>>([])
@@ -44,7 +46,7 @@ export default function TelepathyPose({ teamId, index, isLast, onTurnEnd }: Turn
       addScore(team.id, 'pose', 1, word.word)
       playSfx('correct')
     } else playSfx('wrong')
-    const l = [...log, { word: word.word, ok }]
+    const l = [...log, { word: wordText(word, lang), ok }]
     setLog(l)
     if (l.length >= CHANCES) {
       playSfx('end')
@@ -60,9 +62,9 @@ export default function TelepathyPose({ teamId, index, isLast, onTurnEnd }: Turn
         onStart={nextWord}
         info={
           <>
-            제시어를 보고 {COUNT}초 뒤 <b className="text-ink">STOP!</b>에 팀원 모두 동시에 포즈!
+            {t('poseInfo1', { n: COUNT })}
             <br />
-            기회는 {CHANCES}번. 같은지는 <b className="text-ink">다른 팀</b>이 심판해요.
+            {t('poseInfo2', { n: CHANCES })}
           </>
         }
       />
@@ -71,7 +73,7 @@ export default function TelepathyPose({ teamId, index, isLast, onTurnEnd }: Turn
   if (phase === 'done') {
     const score = log.filter((l) => l.ok).length
     return (
-      <TurnDone team={team} score={score} isLast={isLast} onNext={onTurnEnd} detail={`${CHANCES}번 중 ${score}번 성공`}>
+      <TurnDone team={team} score={score} isLast={isLast} onNext={onTurnEnd} detail={t('poseDetail', { total: CHANCES, n: score })}>
         <WordChips items={log} />
       </TurnDone>
     )
@@ -81,18 +83,26 @@ export default function TelepathyPose({ teamId, index, isLast, onTurnEnd }: Turn
   return (
     <div className="flex flex-1 flex-col gap-4 py-2">
       <div className="flex items-center justify-between text-2xl font-bold">
-        <span>{team.name} 팀</span>
+        <span>{t('teamSuffix', { name: team.name })}</span>
         <span>
-          {round} / {CHANCES}번째 · <span className="text-good">성공 {log.filter((l) => l.ok).length}</span>
+          {t('roundOf', { n: round, total: CHANCES })} · <span className="text-good">{t('successCount', { n: log.filter((l) => l.ok).length })}</span>
         </span>
       </div>
       <div className="flex min-h-[22dvh] flex-col items-center justify-center rounded-[2.5rem] border-4 border-neon-violet sm:min-h-[30dvh] bg-surface p-6 text-center">
-        {word && (
+        {word && phase === 'word' && (
           <>
             <span className="text-6xl sm:text-7xl" aria-hidden>
+              🙈
+            </span>
+            <span className="mt-3 break-keep text-3xl font-black text-muted sm:text-4xl">{t('poseHidden')}</span>
+          </>
+        )}
+        {word && phase !== 'word' && (
+          <>
+            <span className="animate-pop text-6xl sm:text-7xl" aria-hidden>
               {word.emoji}
             </span>
-            <span className="mt-3 break-keep text-5xl font-black sm:text-7xl">{word.word}</span>
+            <span className="mt-3 break-keep text-5xl font-black sm:text-7xl">{wordText(word, lang)}</span>
           </>
         )}
       </div>
@@ -106,7 +116,7 @@ export default function TelepathyPose({ teamId, index, isLast, onTurnEnd }: Turn
             setPhase('count')
           }}
         >
-          준비됐으면 카운트다운 시작 ⏱
+          {t('poseStart')}
         </Btn>
       )}
       {phase === 'count' && (
@@ -121,13 +131,13 @@ export default function TelepathyPose({ teamId, index, isLast, onTurnEnd }: Turn
           <div className="flex animate-pop items-center justify-center" aria-live="assertive">
             <span className="text-8xl font-black text-bad sm:text-9xl">STOP!</span>
           </div>
-          <p className="text-center text-xl text-muted">다른 팀 심판님, 모두 같은 포즈인가요?</p>
+          <p className="text-center text-xl text-muted">{t('poseJudge')}</p>
           <div className="grid grid-cols-2 gap-4">
-            <Btn size="xl" variant="secondary" onClick={() => judge(false)} aria-label="포즈가 다름">
-              다름 ✖
+            <Btn size="xl" variant="secondary" onClick={() => judge(false)} aria-label={t('differentAria')}>
+              {t('different')}
             </Btn>
-            <Btn size="xl" variant="good" onClick={() => judge(true)} aria-label="포즈가 동일함, 1점 추가">
-              동일함 +1 ⭕
+            <Btn size="xl" variant="good" onClick={() => judge(true)} aria-label={t('sameAria')}>
+              {t('same')}
             </Btn>
           </div>
         </>

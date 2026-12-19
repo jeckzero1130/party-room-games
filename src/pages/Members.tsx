@@ -4,12 +4,14 @@ import { useSession } from '../store/session'
 import { useHistory } from '../store/history'
 import { Btn, Notice, Page } from '../components/ui'
 import { MAX_MEMBERS, MIN_MEMBERS, normalizeName } from '../lib/teams'
+import { useT } from '../i18n'
 
 export default function Members() {
   const nav = useNavigate()
   const members = useSession((s) => s.members)
   const setMembers = useSession((s) => s.setMembers)
   const lastMembers = useHistory((s) => s.lastMembers)
+  const { t } = useT()
   const [name, setName] = useState('')
   const [warn, setWarn] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -18,11 +20,11 @@ export default function Members() {
     const n = normalizeName(name)
     if (!n) return
     if (members.length >= MAX_MEMBERS) {
-      setWarn(`최대 ${MAX_MEMBERS}명까지 추가할 수 있어요.`)
+      setWarn(t('maxMembers', { max: MAX_MEMBERS }))
       return
     }
     if (members.includes(n)) {
-      setWarn(`'${n}'은(는) 이미 있어요. 구분할 수 있게 다른 이름을 써 주세요. (예: ${n}2)`)
+      setWarn(t('dupMember', { name: n }))
       return
     }
     setMembers([...members, n])
@@ -45,7 +47,7 @@ export default function Members() {
   const canNext = members.length >= MIN_MEMBERS
 
   return (
-    <Page title="1. 멤버 입력" subtitle={`이름을 입력하고 추가하세요 (${MIN_MEMBERS}~${MAX_MEMBERS}명)`}>
+    <Page title={t('membersTitle')} subtitle={t('membersSub', { min: MIN_MEMBERS, max: MAX_MEMBERS })}>
       <form
         className="flex gap-3"
         onSubmit={(e) => {
@@ -61,29 +63,29 @@ export default function Members() {
             setWarn(null)
           }}
           maxLength={12}
-          placeholder="이름 입력"
-          aria-label="멤버 이름"
+          placeholder={t('namePlaceholder')}
+          aria-label={t('memberNameAria')}
           enterKeyHint="done"
           autoComplete="off"
           className="min-h-16 min-w-0 flex-1 rounded-3xl border-2 border-line bg-surface px-5 text-2xl font-bold text-ink placeholder:text-muted/60 focus:border-neon-pink focus:outline-none"
         />
         <Btn type="submit" size="lg" disabled={!name.trim() || members.length >= MAX_MEMBERS}>
-          추가
+          {t('add')}
         </Btn>
       </form>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <span className="text-2xl font-black" aria-live="polite">
-          👥 {members.length}명
+          {t('memberCount', { n: members.length })}
         </span>
         {lastMembers.length > 0 && (
           <Btn variant="secondary" onClick={loadLast}>
-            지난 멤버 불러오기 ({lastMembers.length})
+            {t('loadLastMembers', { n: lastMembers.length })}
           </Btn>
         )}
         {members.length > 0 && (
           <Btn variant="ghost" onClick={() => setMembers([])}>
-            모두 지우기
+            {t('clearAll')}
           </Btn>
         )}
       </div>
@@ -102,7 +104,7 @@ export default function Members() {
             <button
               type="button"
               onClick={() => remove(m)}
-              aria-label={`${m} 삭제`}
+              aria-label={t('removeMember', { name: m })}
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-2xl text-muted hover:bg-surface-2 hover:text-bad active:scale-90"
             >
               ✕
@@ -113,7 +115,7 @@ export default function Members() {
 
       <div className="sticky bottom-0 mt-8 bg-gradient-to-t from-bg via-bg/95 to-transparent pb-[calc(env(safe-area-inset-bottom)+8px)] pt-4">
         <Btn size="xl" className="w-full" disabled={!canNext} onClick={() => nav('/teams')}>
-          {canNext ? '다음: 팀 만들기 →' : `${MIN_MEMBERS - members.length}명 더 필요해요`}
+          {canNext ? t('nextTeams') : t('needMore', { n: MIN_MEMBERS - members.length })}
         </Btn>
       </div>
     </Page>
