@@ -53,6 +53,8 @@ export interface SongItem {
   artist: string
   hint?: string
   itunesQuery: string
+  /** iTunes 곡 id (있으면 여러 곡을 한 번의 lookup 요청으로 조회) */
+  trackId?: number
   /** 영어/일본어 표시용 (없으면 기본값) */
   en?: SongText
   ja?: SongText

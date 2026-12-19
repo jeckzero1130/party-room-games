@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSession } from '../store/session'
 import { songById } from '../data'
-import { ItunesUnavailableError, lookupPreview, type Preview } from '../lib/itunes'
+import { ItunesUnavailableError, lookupPreview, prefetchPreviews, type Preview } from '../lib/itunes'
 import { playSfx, unlockAudio, vibrate } from '../lib/audio'
 import { Btn, TeamBadge } from '../components/ui'
 import { toast } from '../components/Dialog'
@@ -74,6 +74,8 @@ export default function SongQuiz() {
       let p = startPos
       let skipped = 0
       while (p < queue.length) {
+        // 앞으로 나올 곡들을 한 번의 요청으로 미리 조회 (이미 조회한 곡은 건너뜀)
+        void prefetchPreviews(queue.slice(p, p + 25).flatMap((id) => songById(id) ?? []))
         const s = songById(queue[p])
         let pv: Preview | null = null
         try {

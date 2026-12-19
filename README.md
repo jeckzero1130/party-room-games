@@ -81,7 +81,10 @@ npm run verify:songs     # 모든 곡이 iTunes 미리듣기를 반환하는지 
 - 주제당 15곡 이상, 한 판에 10곡을 무작위로 냅니다. 주제 곡이 모자라면 다른 주제 곡으로 채웁니다.
 - 재생 시 `https://itunes.apple.com/search?term=...&media=music&country=US`로 미리듣기 URL을 찾습니다.
   찾지 못하면 그 곡은 자동으로 건너뜁니다.
-- 곡을 추가·수정한 뒤에는 `npm run verify:songs`로 확인하고, ❌·⚠️ 곡은 검색어(`itunesQuery`)를 고치거나 교체하세요.
+- `trackId`: iTunes 곡 id. 앱은 다음에 나올 곡들을 `https://itunes.apple.com/lookup?id=...`로 **한 번에** 조회해 요청 수를 줄입니다
+  (iTunes는 짧은 시간에 요청이 많으면 403·429를 돌려줌). `trackId`가 없거나 조회에 실패하면 곡별 검색으로 대신합니다.
+- 연결 오류(403·429·타임아웃)는 간격을 늘려 가며 fetch와 JSONP로 번갈아 다시 시도하고, 그래도 안 되면 재시도 화면을 보여 줍니다.
+- 곡을 추가·수정한 뒤에는 `npm run verify:songs -- --write`로 확인 겸 `trackId`를 기록하고, ❌·⚠️ 곡은 검색어(`itunesQuery`)를 고치거나 교체하세요.
 
 ## 알려진 제한
 

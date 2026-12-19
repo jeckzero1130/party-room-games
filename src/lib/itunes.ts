@@ -1,6 +1,6 @@
 /**
  * iTunes Search API로 30초 미리듣기 URL 조회 (키 불필요).
- * fetch(CORS) 실패 시 JSONP로 재시도. 결과는 메모리 + sessionStorage에 캐시.
+ * 실패하면 fetch(CORS)와 JSONP를 번갈아 여러 번 재시도. 결과는 메모리 + sessionStorage에 캐시.
  */
 export interface Preview {
   previewUrl: string
@@ -40,14 +40,14 @@ function cacheSet(q: string, v: Preview | null) {
 }
 
 interface ItunesResult {
+  trackId?: number
   previewUrl?: string
   artworkUrl100?: string
   trackName?: string
   artistName?: string
 }
 
-function parse(json: { results?: ItunesResult[] }): Preview | null {
-  const r = json.results?.find((x) => x.previewUrl)
+function toPreview(r: ItunesResult | undefined): Preview | null {
   if (!r?.previewUrl) return null
   return {
     previewUrl: r.previewUrl,
@@ -55,6 +55,10 @@ function parse(json: { results?: ItunesResult[] }): Preview | null {
     trackName: r.trackName ?? '',
     artistName: r.artistName ?? '',
   }
+}
+
+function parse(json: { results?: ItunesResult[] }): Preview | null {
+  return toPreview(json.results?.find((x) => x.previewUrl))
 }
 
 function buildUrl(term: string, extra = '') {
@@ -108,6 +112,82 @@ export class ItunesUnavailableError extends Error {
   }
 }
 
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+
+/**
+ * iTunes는 정상 요청에도 가끔 403(요청 제한)을 돌려줌 (2026-12 확인: 약 4건 중 1건, 같은 요청을 다시 보내면 대부분 성공).
+ * 그래서 한 번 실패로 포기하지 않고 간격을 두고 여러 번 재시도한다.
+ */
+const RETRY_DELAYS = [0, 700, 1500, 3000, 5000]
+/** 요청을 몰아서 보내지 않도록 최소 간격 */
+const MIN_GAP_MS = 350
+let nextSlot = 0
+
+async function waitTurn() {
+  const now = Date.now()
+  const at = Math.max(now, nextSlot)
+  nextSlot = at + MIN_GAP_MS
+  if (at > now) await sleep(at - now)
+}
+
+async function fetchOnce(url: string, attempt: number) {
+  await waitTurn()
+  // fetch(CORS)와 JSONP를 번갈아 시도 (한쪽이 막힌 환경 대비)
+  return attempt % 2 === 0 ? fetchWithTimeout(url, 8000) : jsonp(url, 8000)
+}
+
+/** fetch/JSONP를 번갈아 재시도하며 JSON 받기. 모두 실패하면 ItunesUnavailableError */
+async function getJson(url: string): Promise<{ results?: ItunesResult[] }> {
+  for (let i = 0; i < RETRY_DELAYS.length; i++) {
+    if (RETRY_DELAYS[i]) await sleep(RETRY_DELAYS[i])
+    try {
+      return await fetchOnce(url, i)
+    } catch {
+      /* 다음 시도 */
+    }
+  }
+  throw new ItunesUnavailableError()
+}
+
+const LOOKUP_API = 'https://itunes.apple.com/lookup'
+const LOOKUP_BATCH = 25
+/** 이미 lookup으로 조회한 곡 id (결과에 없던 곡을 반복 조회하지 않도록) */
+const lookupTried = new Set<number>()
+const batchPending = new Map<string, Promise<void>>()
+
+/**
+ * 첫 곡이 아직 조회 전이면, trackId가 있는 곡들의 미리듣기를 한 번의 lookup 요청으로 미리 조회해 캐시에 넣는다.
+ * (곡마다 검색하면 요청이 많아져 iTunes 요청 제한(403)에 쉽게 걸림)
+ * 실패하거나 결과에 없는 곡은 캐시하지 않음 → 재생할 때 검색으로 다시 조회.
+ */
+export async function prefetchPreviews(items: Array<{ itunesQuery: string; trackId?: number }>): Promise<void> {
+  // 바로 다음 곡이 이미 준비돼 있으면 새 요청을 보내지 않음 (요청 수 최소화)
+  if (items.length === 0 || cacheGet(items[0].itunesQuery) !== undefined || batchPending.has(items[0].itunesQuery)) return
+  const todo = items
+    .filter((s) => s.trackId && !lookupTried.has(s.trackId) && cacheGet(s.itunesQuery) === undefined && !inflight.has(s.itunesQuery) && !batchPending.has(s.itunesQuery))
+    .slice(0, LOOKUP_BATCH)
+  if (todo.length === 0) return
+  for (const s of todo) lookupTried.add(s.trackId!)
+  const url = `${LOOKUP_API}?id=${todo.map((s) => s.trackId).join(',')}&entity=song&country=${ITUNES_COUNTRY}`
+  const p = getJson(url).then(
+    (json) => {
+      const byId = new Map((json.results ?? []).filter((r) => r.trackId).map((r) => [r.trackId!, r]))
+      for (const s of todo) {
+        const pv = toPreview(byId.get(s.trackId!))
+        if (pv) cacheSet(s.itunesQuery, pv)
+      }
+    },
+    () => {
+      // 실패: 다음에 다시 lookup 할 수 있게 표시 해제, 이번에는 곡별 검색으로 대체
+      for (const s of todo) lookupTried.delete(s.trackId!)
+    },
+  )
+  // 조회 중에는 같은 곡을 따로 검색하지 않고 이 요청이 끝나길 기다림 (lookupPreview 참고)
+  for (const s of todo) batchPending.set(s.itunesQuery, p)
+  await p
+  for (const s of todo) batchPending.delete(s.itunesQuery)
+}
+
 /** 미리듣기 조회. 곡이 없으면 null, 연결 실패면 ItunesUnavailableError. */
 export function lookupPreview(query: string): Promise<Preview | null> {
   const cached = cacheGet(query)
@@ -115,22 +195,20 @@ export function lookupPreview(query: string): Promise<Preview | null> {
   const running = inflight.get(query)
   if (running) return running
   const p = (async () => {
-    const url = buildUrl(query)
-    let result: Preview | null = null
     try {
-      result = parse(await fetchWithTimeout(url, 8000))
-    } catch {
-      try {
-        result = parse(await jsonp(url, 8000))
-      } catch {
-        // 네트워크 오류·요청 제한은 '미리듣기 없음'과 구분해 예외로 던짐 (캐시하지 않음)
-        inflight.delete(query)
-        throw new ItunesUnavailableError()
+      const batch = batchPending.get(query)
+      if (batch) {
+        await batch
+        const c = cacheGet(query)
+        if (c !== undefined) return c
       }
+      // 모든 재시도 실패 시 getJson이 ItunesUnavailableError를 던짐 ('미리듣기 없음'과 구분, 캐시하지 않음)
+      const result = parse(await getJson(buildUrl(query)))
+      cacheSet(query, result)
+      return result
+    } finally {
+      inflight.delete(query)
     }
-    cacheSet(query, result)
-    inflight.delete(query)
-    return result
   })()
   inflight.set(query, p)
   return p

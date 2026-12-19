@@ -38,13 +38,27 @@ function matches(w: WordItem, topic: TopicChoice, sub: GameSub | null, game: Wor
   return !sub || w.sub === sub
 }
 
+const norm = (t: string) => t.toLowerCase().replace(/[\s·.\-()（）]/g, '')
+const wordKeys = (w: WordItem) => [norm(w.word), norm(w.en), norm(w.ja)]
+
+/**
+ * 이미 나온 제시어인지 판단하는 함수.
+ * 어떤 게임에서 나왔든 세션 안에서는 다시 내지 않으며, id가 달라도 글자가 같은 제시어(다른 주제의 같은 단어)도 제외.
+ */
+export function usedChecker(used: readonly string[]) {
+  const ids = new Set(used)
+  const keys = new Set<string>()
+  for (const w of WORDS) if (ids.has(w.id)) for (const k of wordKeys(w)) keys.add(k)
+  return (w: WordItem) => ids.has(w.id) || wordKeys(w).some((k) => keys.has(k))
+}
+
 export function remainingWords(topic: TopicChoice, sub: GameSub | null, game: WordGame, used: readonly string[]) {
-  const u = new Set(used)
-  return WORDS.filter((w) => matches(w, topic, sub, game) && !u.has(w.id)).length
+  const isUsed = usedChecker(used)
+  return WORDS.filter((w) => matches(w, topic, sub, game) && !isUsed(w)).length
 }
 
 /**
- * 제시어 뽑기. 이미 나온 단어는 제외.
+ * 제시어 뽑기. 이미 나온 단어는 게임 종류와 상관없이 제외.
  * 주제 단어가 다 떨어지면 전체 주제에서, 그것도 없으면 null.
  */
 export function pickWord(
@@ -53,10 +67,10 @@ export function pickWord(
   game: WordGame,
   used: readonly string[],
 ): { word: WordItem; fallback: boolean } | null {
-  const u = new Set(used)
-  const pool = WORDS.filter((w) => matches(w, topic, sub, game) && !u.has(w.id))
+  const isUsed = usedChecker(used)
+  const pool = WORDS.filter((w) => matches(w, topic, sub, game) && !isUsed(w))
   if (pool.length > 0) return { word: pool[Math.floor(Math.random() * pool.length)], fallback: false }
-  const any = WORDS.filter((w) => w.games.includes(game) && !u.has(w.id))
+  const any = WORDS.filter((w) => w.games.includes(game) && !isUsed(w))
   if (any.length > 0) return { word: any[Math.floor(Math.random() * any.length)], fallback: true }
   return null
 }

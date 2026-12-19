@@ -37,7 +37,8 @@ export default defineConfig({
         runtimeCaching: [
           {
             // iTunes 검색 결과(미리듣기 URL) 캐시 — 같은 곡 재조회 줄이기
-            urlPattern: /^https:\/\/itunes\.apple\.com\/search/,
+            // JSONP 요청(callback=)은 매번 주소가 달라 캐시해도 쓸모없고 불투명 응답이 저장 공간만 차지하므로 제외
+            urlPattern: ({ url }) => url.origin === 'https://itunes.apple.com' && url.pathname === '/search' && !url.searchParams.has('callback'),
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'itunes-search', expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 7 } },
           },

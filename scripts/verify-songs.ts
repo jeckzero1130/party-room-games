@@ -2,9 +2,10 @@
  * 노래 데이터 검증: 모든 곡이 iTunes에서 미리듣기(previewUrl)를 반환하는지 확인.
  * 실행: npm run verify:songs   (네트워크 필요, iTunes 요청 제한 때문에 몇 분 걸림)
  * 옵션: --topic=movie  특정 주제만 / --delay=3000  요청 간격(ms)
+ *       --write  찾은 곡의 trackId를 데이터에 기록 (앱이 한 번의 lookup 요청으로 여러 곡을 조회하는 데 사용)
  * 실패 곡과 제목이 다르게 잡힌 곡(의심)을 리포트 → 데이터에서 교체하세요.
  */
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 interface Song {
@@ -12,11 +13,13 @@ interface Song {
   artist: string
   hint?: string
   itunesQuery: string
+  trackId?: number
 }
 interface Hit {
   trackName?: string
   artistName?: string
   previewUrl?: string
+  trackId?: number
 }
 
 const DIR = join(import.meta.dirname, '../src/data/songs')
@@ -65,6 +68,7 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.json'))) {
         const ok = norm(hit.trackName ?? '').includes(norm(s.title).slice(0, 6)) || norm(s.title).includes(norm(hit.trackName ?? '').slice(0, 6))
         if (!ok) suspicious.push(`${topic}: ${s.title} → 실제 '${hit.trackName}' / ${hit.artistName}`)
         console.log(`  ${ok ? '✅' : '⚠️ '} ${s.title} → ${hit.trackName} / ${hit.artistName}`)
+        if ('write' in args && hit.trackId) s.trackId = hit.trackId
       }
     } catch (e) {
       failed.push(`${topic}: ${s.title} (${(e as Error).message})`)
@@ -72,6 +76,7 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.json'))) {
     }
     await sleep(delay)
   }
+  if ('write' in args) writeFileSync(join(DIR, file), JSON.stringify(songs, null, 2) + '\n')
 }
 
 console.log(`\n검사 ${checked}곡`)
