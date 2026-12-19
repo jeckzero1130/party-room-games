@@ -43,6 +43,7 @@ export default function SongQuiz() {
   const [isPlaying, setIsPlaying] = useState(false)
   const loadSeq = useRef(0)
   const preloadRef = useRef<HTMLAudioElement | null>(null)
+  const lastStart = useRef(pos)
 
   const finish = useCallback(() => {
     getAudio().pause()
@@ -53,6 +54,7 @@ export default function SongQuiz() {
   const load = useCallback(
     async (startPos: number, autoplay: boolean) => {
       const seq = ++loadSeq.current
+      lastStart.current = startPos
       const audio = getAudio()
       audio.pause()
       setStatus('loading')
@@ -60,6 +62,11 @@ export default function SongQuiz() {
       setHint(false)
       setWinner(null)
       setProgress(0)
+      if (!navigator.onLine) {
+        setSong(null)
+        setStatus('empty')
+        return
+      }
       let p = startPos
       let skipped = 0
       while (p < queue.length) {
@@ -91,10 +98,9 @@ export default function SongQuiz() {
         skipped++
         p++
       }
-      // 후보가 바닥남
+      // 후보가 바닥남 (다시 시도는 처음 시작 위치부터)
       setSong(null)
       setStatus('empty')
-      updatePlay({ songPos: p })
     },
     [queue, updatePlay],
   )
@@ -222,9 +228,9 @@ export default function SongQuiz() {
       <div className="flex flex-1 flex-col items-center justify-center gap-5 py-6 text-center">
         <span className="text-7xl">📭</span>
         <h2 className="text-4xl font-black">재생할 수 있는 곡이 더 없어요</h2>
-        <p className="text-xl text-muted">인터넷 연결을 확인하거나 다른 주제를 골라 보세요.</p>
+        <p className="text-xl text-muted">노래 맞추기는 인터넷 연결이 필요해요. 연결을 확인하고 다시 시도해 주세요.</p>
         <div className="flex gap-3">
-          <Btn size="lg" variant="secondary" onClick={() => load(0, true)}>
+          <Btn size="lg" variant="secondary" onClick={() => load(lastStart.current, true)}>
             다시 시도
           </Btn>
           <Btn size="lg" onClick={finish}>
