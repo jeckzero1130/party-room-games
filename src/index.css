@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* 학교안심 지우개 (KERIS, OFL) — 메인 화면 타이틀 전용 */
+@font-face {
+  font-family: "Hakgyoansim Jiugae";
+  src: url("./assets/fonts/HakgyoansimJiugaeR.ttf") format("truetype");
+  font-weight: 100 900; /* 단일 굵기 폰트: 가짜 굵게(faux bold) 방지 */
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-bg: #0b0a1a;
   --color-surface: #17152e;
@@ -118,3 +127,7 @@ button:disabled {
   45% { transform: scale(1.08); }
 }
 .heartbeat { animation: heartbeat 1.2s ease-in-out infinite; }
+
+.font-title {
+  font-family: "Hakgyoansim Jiugae", var(--font-sans);
+}

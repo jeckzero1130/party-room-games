@@ -43,7 +43,7 @@ export default function Home() {
         <div className="text-7xl sm:text-8xl" aria-hidden>
           🎉
         </div>
-        <h1 className="mt-3 bg-gradient-to-r from-neon-pink via-neon-violet to-neon-cyan bg-clip-text text-5xl font-black text-transparent sm:text-7xl">
+        <h1 className="font-title mt-3 bg-gradient-to-r from-neon-pink via-neon-violet to-neon-cyan bg-clip-text text-5xl font-black text-transparent sm:text-7xl">
           {t('appName')}
         </h1>
         <p className="mt-3 text-xl text-muted sm:text-2xl">{t('homeTagline')}</p>
@@ -71,7 +71,6 @@ export default function Home() {
       </div>
 
       <Card className="mx-auto mt-8 max-w-2xl">
-        <h2 className="mb-3 text-xl font-black">{t('settings')}</h2>
         <div className="flex flex-col gap-4">
           <div>
             <p className="mb-2 text-lg font-bold">🌐 {t('language')}</p>
