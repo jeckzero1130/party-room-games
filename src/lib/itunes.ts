@@ -101,6 +101,14 @@ async function fetchWithTimeout(url: string, ms: number) {
   }
 }
 
+/** iTunes에 연결할 수 없음(오프라인·요청 제한 등). 곡을 건너뛰지 말고 재시도해야 함. */
+export class ItunesUnavailableError extends Error {
+  constructor() {
+    super('itunes unavailable')
+  }
+}
+
+/** 미리듣기 조회. 곡이 없으면 null, 연결 실패면 ItunesUnavailableError. */
 export function lookupPreview(query: string): Promise<Preview | null> {
   const cached = cacheGet(query)
   if (cached !== undefined) return Promise.resolve(cached)
@@ -115,9 +123,9 @@ export function lookupPreview(query: string): Promise<Preview | null> {
       try {
         result = parse(await jsonp(url, 8000))
       } catch {
-        // 네트워크 오류는 캐시하지 않음 (다음에 재시도)
+        // 네트워크 오류·요청 제한은 '미리듣기 없음'과 구분해 예외로 던짐 (캐시하지 않음)
         inflight.delete(query)
-        return null
+        throw new ItunesUnavailableError()
       }
     }
     cacheSet(query, result)

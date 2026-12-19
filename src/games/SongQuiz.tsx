@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSession } from '../store/session'
 import { songById } from '../data'
-import { lookupPreview, type Preview } from '../lib/itunes'
+import { ItunesUnavailableError, lookupPreview, type Preview } from '../lib/itunes'
 import { playSfx, unlockAudio, vibrate } from '../lib/audio'
 import { Btn, TeamBadge } from '../components/ui'
 import { toast } from '../components/Dialog'
@@ -9,8 +9,10 @@ import { TEAM_INK, teamColor } from '../lib/teamStyle'
 import type { SongItem } from '../types'
 
 export const SONGS_PER_ROUND = 10
+/** 미리듣기 없는 곡을 연속으로 이만큼 건너뛰면 멈추고 재시도 화면 */
+const MAX_SKIPS = 5
 
-type Status = 'intro' | 'loading' | 'ready' | 'answered' | 'empty'
+type Status = 'intro' | 'loading' | 'ready' | 'answered' | 'empty' | 'offline'
 
 // iOS: 사용자 터치로 한 번 재생된 같은 audio 요소는 이후에도 재생 가능 → 하나를 재사용
 let sharedAudio: HTMLAudioElement | null = null
@@ -64,14 +66,28 @@ export default function SongQuiz() {
       setProgress(0)
       if (!navigator.onLine) {
         setSong(null)
-        setStatus('empty')
+        setStatus('offline')
         return
       }
       let p = startPos
       let skipped = 0
       while (p < queue.length) {
         const s = songById(queue[p])
-        const pv = s ? await lookupPreview(s.itunesQuery) : null
+        let pv: Preview | null = null
+        try {
+          pv = s ? await lookupPreview(s.itunesQuery) : null
+        } catch (e) {
+          if (seq !== loadSeq.current) return
+          // 연결 실패: 곡을 건너뛰지 않고 이 위치에서 멈춤 → 재시도
+          if (e instanceof ItunesUnavailableError) {
+            if (p !== startPos) updatePlay({ songPos: p })
+            lastStart.current = p
+            setSong(null)
+            setStatus('offline')
+            return
+          }
+          throw e
+        }
         if (seq !== loadSeq.current) return
         if (s && pv) {
           if (p !== startPos) updatePlay({ songPos: p })
@@ -86,7 +102,7 @@ export default function SongQuiz() {
           const nextId = queue[p + 1]
           const ns = nextId ? songById(nextId) : null
           if (ns)
-            void lookupPreview(ns.itunesQuery).then((npv) => {
+            void lookupPreview(ns.itunesQuery).catch(() => null).then((npv) => {
               if (!npv) return
               const pre = preloadRef.current ?? new Audio()
               pre.preload = 'auto'
@@ -97,6 +113,14 @@ export default function SongQuiz() {
         }
         skipped++
         p++
+        if (skipped >= MAX_SKIPS) {
+          updatePlay({ songPos: p })
+          lastStart.current = p
+          setSong(null)
+          setStatus('offline')
+          toast(`재생할 수 없는 곡 ${skipped}개를 건너뛰었어요`)
+          return
+        }
       }
       // 후보가 바닥남 (다시 시도는 처음 시작 위치부터)
       setSong(null)
@@ -223,16 +247,30 @@ export default function SongQuiz() {
       </div>
     )
 
+  if (status === 'offline')
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-5 py-6 text-center">
+        <span className="text-7xl">📡</span>
+        <h2 className="text-4xl font-black">노래 서버에 연결할 수 없어요</h2>
+        <p className="max-w-xl text-xl text-muted">인터넷 연결을 확인하고 잠시 뒤 다시 시도해 주세요. 지금까지 진행한 곡과 점수는 그대로예요.</p>
+        <div className="flex gap-3">
+          <Btn size="lg" variant="secondary" onClick={finish}>
+            이번 게임 끝내기
+          </Btn>
+          <Btn size="lg" onClick={() => load(lastStart.current, true)}>
+            다시 시도 🔄
+          </Btn>
+        </div>
+      </div>
+    )
+
   if (status === 'empty')
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-5 py-6 text-center">
         <span className="text-7xl">📭</span>
         <h2 className="text-4xl font-black">재생할 수 있는 곡이 더 없어요</h2>
-        <p className="text-xl text-muted">노래 맞추기는 인터넷 연결이 필요해요. 연결을 확인하고 다시 시도해 주세요.</p>
+        <p className="text-xl text-muted">이 세션에서 나올 수 있는 곡을 모두 사용했어요.</p>
         <div className="flex gap-3">
-          <Btn size="lg" variant="secondary" onClick={() => load(lastStart.current, true)}>
-            다시 시도
-          </Btn>
           <Btn size="lg" onClick={finish}>
             이번 게임 끝내기
           </Btn>
