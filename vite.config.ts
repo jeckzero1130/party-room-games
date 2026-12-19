@@ -1,0 +1,52 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { VitePWA } from 'vite-plugin-pwa'
+
+// GitHub Pages 저장소 이름. 저장소 이름을 바꾸면 여기도 바꿔야 합니다.
+const REPO_NAME = 'party-room-games'
+
+export default defineConfig({
+  base: `/${REPO_NAME}/`,
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      manifest: {
+        name: '파티룸 게임',
+        short_name: '파티룸 게임',
+        description: '한 기기로 친구들과 즐기는 파티 게임 모음',
+        lang: 'ko',
+        theme_color: '#0b0a1a',
+        background_color: '#0b0a1a',
+        display: 'standalone',
+        orientation: 'any',
+        start_url: '.',
+        scope: '.',
+        icons: [
+          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        navigateFallback: 'index.html',
+        runtimeCaching: [
+          {
+            // iTunes 검색 결과(미리듣기 URL) 캐시 — 같은 곡 재조회 줄이기
+            urlPattern: /^https:\/\/itunes\.apple\.com\/search/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'itunes-search', expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 7 } },
+          },
+        ],
+      },
+    }),
+  ],
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.ts'],
+  },
+})
