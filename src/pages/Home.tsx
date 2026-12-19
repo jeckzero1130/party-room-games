@@ -25,8 +25,8 @@ export default function Home() {
         danger: true,
       })
       if (!ok) return
-      session.resetAll()
     }
+    session.resetAll()
     nav('/members')
   }
 
