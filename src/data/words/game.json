@@ -130,7 +130,7 @@
   {"id": "game-apex-134", "topic": "game", "sub": "apex", "word": "피니셔", "en": "Finisher", "ja": "フィニッシャー", "emoji": "💀", "games": ["charades", "pose", "drawing"], "difficulty": 2},
   {"id": "game-apex-135", "topic": "game", "sub": "apex", "word": "맨틀 점프", "en": "Mantle Jump", "ja": "マントルジャンプ", "emoji": "🧗", "games": ["charades", "pose"], "difficulty": 3},
   {"id": "game-apex-136", "topic": "game", "sub": "apex", "word": "슬라이드 점프", "en": "Slide Jump", "ja": "スライドジャンプ", "emoji": "🛝", "games": ["charades", "pose"], "difficulty": 2},
-  {"id": "game-apex-137", "topic": "game", "sub": "apex", "word": "진지", "en": "Defensive Position", "ja": "陣地", "emoji": "🏰", "games": ["charades", "pose", "drawing"], "difficulty": 2},
+  {"id": "game-apex-137", "topic": "game", "sub": "apex", "word": "진지", "en": "Stronghold", "ja": "ストロングホールド", "emoji": "🏰", "games": ["charades", "pose", "drawing"], "difficulty": 2},
   {"id": "game-apex-138", "topic": "game", "sub": "apex", "word": "블러드하운드 은신", "en": "Bloodhound's Allfather's Cloak", "ja": "ブラッドハウンドのステルス", "emoji": "🫥", "games": ["charades", "pose"], "difficulty": 3},
   {"id": "game-apex-139", "topic": "game", "sub": "apex", "word": "밴티지 저격수의 징표", "en": "Vantage's Sniper's Mark", "ja": "ヴァンテージのスナイパーズマーク", "emoji": "🎯", "games": ["charades", "pose"], "difficulty": 3},
   {"id": "game-apex-140", "topic": "game", "sub": "apex", "word": "발리스틱 휘슬러", "en": "Ballistic's Whistler", "ja": "バリスティックのウィスラー", "emoji": "📯", "games": ["charades", "pose"], "difficulty": 3},
