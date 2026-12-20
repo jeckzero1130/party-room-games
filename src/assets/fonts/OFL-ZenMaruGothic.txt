@@ -1,6 +1,8 @@
-Hakgyoansim Jiugae (학교안심 지우개)
-Copyright (c) KERIS. Downloaded from the official distributor:
-KERIS 교육저작권지원센터 학교 안심폰트 https://copyright.keris.or.kr/wft/fntDwnld
+Copyright 2021 The Zen Maru Gothic Project Authors (https://github.com/googlefonts/zen-marugothic)
+
+ZenMaruGothic-Bold-title.woff2: subset of ZenMaruGothic-Bold.ttf from the official
+Google Fonts repository (https://github.com/google/fonts/tree/main/ofl/zenmarugothic),
+reduced to the characters of the Japanese title.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

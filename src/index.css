@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
-/* 학교안심 지우개 (KERIS, OFL) — 메인 화면 타이틀 전용 */
+/* 메인 화면 타이틀 전용 폰트 (OFL) */
+/* 학교안심 둥근미소 B (KERIS) */
 @font-face {
-  font-family: "Hakgyoansim Jiugae";
-  src: url("./assets/fonts/HakgyoansimJiugaeR.ttf") format("truetype");
-  font-weight: 100 900; /* 단일 굵기 폰트: 가짜 굵게(faux bold) 방지 */
+  font-family: "Hakgyoansim Dunggeunmiso";
+  src: url("./assets/fonts/HakgyoansimDunggeunmisoB.otf") format("opentype");
+  font-weight: 100 900; /* 단일 굵기 파일: 가짜 굵게(faux bold) 방지 */
+  font-style: normal;
+  font-display: swap;
+}
+/* Zen Maru Gothic Bold — 일본어 타이틀 글자만 담은 서브셋 */
+@font-face {
+  font-family: "Zen Maru Gothic Title";
+  src: url("./assets/fonts/ZenMaruGothic-Bold-title.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -129,5 +138,8 @@ button:disabled {
 .heartbeat { animation: heartbeat 1.2s ease-in-out infinite; }
 
 .font-title {
-  font-family: "Hakgyoansim Jiugae", var(--font-sans);
+  font-family: "Hakgyoansim Dunggeunmiso", var(--font-sans);
+}
+:lang(ja) .font-title {
+  font-family: "Zen Maru Gothic Title", var(--font-sans);
 }
