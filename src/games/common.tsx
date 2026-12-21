@@ -1,8 +1,11 @@
-import type { ReactNode } from 'react'
-import type { Team } from '../types'
+import { useEffect, useState, type ReactNode } from 'react'
+import type { GameSub, PlayTopic, Team } from '../types'
 import { Btn, TeamBadge } from '../components/ui'
 import { TEAM_INK, teamColor } from '../lib/teamStyle'
-import { useT } from '../i18n'
+import { topicLabel, useT } from '../i18n'
+import { useSession } from '../store/session'
+import { TopicGrid } from '../components/TopicGrid'
+import { toast } from '../components/Dialog'
 
 /** "○○ 팀 차례!" 큰 안내 */
 export function TurnIntro({
@@ -33,10 +36,68 @@ export function TurnIntro({
       <p className="text-2xl font-bold text-ink sm:text-3xl">{team.members.join(' · ')}</p>
       {info && <div className="max-w-2xl text-xl text-muted sm:text-2xl">{info}</div>}
       {children}
+      {index > 0 && <TopicSwitch />}
       <Btn size="xl" className="mt-2 min-w-72" onClick={onStart} style={{ background: c.bg, color: TEAM_INK }}>
         {startLabel ?? t('start')}
       </Btn>
     </div>
+  )
+}
+
+/** 팀 교대 시: 이전 팀 주제를 그대로 보여 주고, 원하면 시작 전에 바꿀 수 있게 */
+function TopicSwitch() {
+  const play = useSession((s) => s.play)
+  const changeTopic = useSession((s) => s.changeTopic)
+  const [open, setOpen] = useState(false)
+  const { t } = useT()
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+  if (!play) return null
+
+  const choose = (topic: PlayTopic | 'random', sub: GameSub | null) => {
+    setOpen(false)
+    if (topic === play.topic && sub === play.sub) return
+    changeTopic(topic as PlayTopic, sub)
+    toast(t('topicChanged', { topic: topicLabel(t, topic as PlayTopic, sub) }))
+  }
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <span className="rounded-2xl bg-surface-2 px-4 py-2 text-xl font-bold">{t('turnTopic', { topic: topicLabel(t, play.topic, play.sub) })}</span>
+        <Btn variant="secondary" onClick={() => setOpen(true)}>
+          {t('changeTopicBtn')}
+        </Btn>
+      </div>
+      {open && (
+        <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-black/80 p-4 sm:p-8" onClick={() => setOpen(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="topic-switch-title"
+            className="w-full max-w-5xl animate-pop rounded-3xl border-2 border-line bg-bg p-5 text-left shadow-2xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 id="topic-switch-title" className="text-3xl font-black">
+                  {t('changeTopicTitle')}
+                </h2>
+                <p className="mt-1 text-lg text-muted">{t('changeTopicNote')}</p>
+              </div>
+              <Btn variant="secondary" onClick={() => setOpen(false)}>
+                {t('cancel')}
+              </Btn>
+            </div>
+            <TopicGrid game={play.game} onChoose={choose} current={{ topic: play.topic, sub: play.sub }} />
+          </div>
+        </div>
+      )}
+    </>
   )
 }
 

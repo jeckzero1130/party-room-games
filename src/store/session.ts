@@ -49,6 +49,8 @@ interface SessionActions {
   markSongUsed: (id: string) => void
   startPlay: (game: GameId, topic: PlayTopic, sub: GameSub | null, extra?: Partial<PlayState>) => void
   updatePlay: (patch: Partial<PlayState>) => void
+  /** 팀 교대 시 주제만 바꾸기 (점수·사용 기록·차례·판 수는 그대로) */
+  changeTopic: (topic: PlayTopic, sub: GameSub | null) => void
   endPlay: () => void
   setSavedToHistory: () => void
   /** 같은 팀으로 새 게임 */
@@ -110,6 +112,7 @@ export const useSession = create<SessionData & SessionActions>()(
           rounds: [...s.rounds, { game, topic, sub, ts: Date.now() }],
         })),
       updatePlay: (patch) => set((s) => (s.play ? { play: { ...s.play, ...patch } } : s)),
+      changeTopic: (topic, sub) => set((s) => (s.play ? { play: { ...s.play, topic, sub } } : s)),
       endPlay: () => set({ play: null }),
       setSavedToHistory: () => set({ savedToHistory: true }),
       restartSameTeams: () =>
