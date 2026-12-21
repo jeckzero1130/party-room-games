@@ -9,7 +9,8 @@
     "capture": "node scripts/capture.cjs",
     "studio": "remotion studio",
     "render": "remotion render src/index.ts PartyRoomPromo out/party-room-games-promo.mp4",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:shorts": "remotion render src/index.ts PartyRoomPromoShorts out/party-room-games-promo-shorts.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.551",

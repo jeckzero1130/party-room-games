@@ -4,7 +4,7 @@ import { TransitionSeries, springTiming } from '@remotion/transitions'
 import { fade } from '@remotion/transitions/fade'
 import { slide } from '@remotion/transitions/slide'
 import { wipe } from '@remotion/transitions/wipe'
-import { Backdrop, Caption, Cue, Key, Pop, Pops, Screen, Sfx, ShotItem, SplitText } from './kit'
+import { Backdrop, Caption, Cue, fitKeys, Key, LANDSCAPE, OrientCtx, Pop, Pops, PORTRAIT, Screen, Sfx, ShotItem, SplitText, useOrient, ShortsFooter } from './kit'
 import { C, H, SANS, TITLE, W } from './theme'
 
 const SHIFT = 340
@@ -14,6 +14,7 @@ const TITLE_COLORS = [C.pink, '#e765c9', C.violet, C.violet, '#7fb4f2', C.cyan] 
 const GAMES = ['🙆', '🌑', '🧘', '🎵']
 const Intro: React.FC = () => {
   const f = useCurrentFrame()
+  const o = useOrient()
   const { fps } = useVideoConfig()
   const bgS = interpolate(f, [0, 180], [0.62, 0.76])
   const sub = interpolate(f, [52, 72], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
@@ -27,8 +28,8 @@ const Intro: React.FC = () => {
           src={staticFile('shots/home.jpg')}
           style={{
             position: 'absolute',
-            left: (W - W * bgS) / 2,
-            top: (H - H * bgS) / 2 + 60,
+            left: (o.cw - W * bgS) / 2,
+            top: (o.ch - H * bgS) / 2 + 60,
             width: W * bgS,
             height: H * bgS,
             borderRadius: 30,
@@ -69,7 +70,7 @@ const Intro: React.FC = () => {
         <div
           style={{
             fontFamily: TITLE,
-            fontSize: 210,
+            fontSize: o.vertical ? 156 : 210,
             lineHeight: 1.1,
             filter: `drop-shadow(0 0 ${30 * glow}px ${C.pink}88)`,
             paddingBottom: 10,
@@ -77,8 +78,8 @@ const Intro: React.FC = () => {
         >
           <SplitText text="파티룸 게임" colors={TITLE_COLORS} delay={20} stagger={4} from={90} />
         </div>
-        <div style={{ marginTop: 18, fontSize: 50, fontWeight: 800, color: C.ink, opacity: sub, transform: `translateY(${(1 - sub) * 30}px)` }}>
-          한 화면으로 다 함께 즐기는 <span style={{ color: C.amber }}>파티 게임</span>
+        <div style={{ marginTop: 18, fontSize: o.vertical ? 46 : 50, maxWidth: 900, textAlign: 'center', lineHeight: 1.4, fontWeight: 800, color: C.ink, opacity: sub, transform: `translateY(${(1 - sub) * 30}px)` }}>
+          한 화면으로 다 함께 즐기는{o.vertical ? <br /> : ' '}<span style={{ color: C.amber }}>파티 게임</span>
         </div>
       </AbsoluteFill>
       <Sfx cues={[[6, 'pop', 0.5], [11, 'pop', 0.5], [16, 'pop', 0.5], [21, 'pop', 0.5], [24, 'shimmer', 0.7]]} />
@@ -95,22 +96,32 @@ const Scene: React.FC<{
   sfx?: Cue[]
   caption: React.ComponentProps<typeof Caption>
   extra?: React.ReactNode
-}> = ({ hue, shots, keys, pops = [], sfx = [], caption, extra }) => (
-  <AbsoluteFill>
-    <Backdrop hue={hue} />
-    <Screen shots={shots} keys={keys} shiftX={SHIFT} tilt={[-7, 0]} fadeFrames={7} />
-    {extra}
-    <Pops pops={pops} keys={keys} shiftX={SHIFT} />
-    <Caption {...caption} />
-    <Sfx cues={sfx} />
-  </AbsoluteFill>
-)
+  centerX?: boolean
+  vMax?: number
+}> = ({ hue, shots, keys, pops = [], sfx = [], caption, extra, centerX, vMax }) => {
+  const o = useOrient()
+  const k = fitKeys(keys, o, centerX, vMax)
+  const shift = o.vertical ? 0 : SHIFT
+  return (
+    <AbsoluteFill>
+      <Backdrop hue={hue} />
+      <Screen shots={shots} keys={k} shiftX={shift} tilt={[-7, 0]} fadeFrames={7} />
+      {extra}
+      <Pops pops={pops} keys={k} shiftX={shift} />
+      <Caption {...caption} />
+      {o.vertical && <AbsoluteFill style={{ background: `linear-gradient(0deg, ${C.bg}f2 0%, ${C.bg}cc 9%, transparent 16%)` }} />}
+      {o.vertical && <ShortsFooter active={caption.index.startsWith('GAME') ? Number(caption.index.slice(5)) - 1 : -1} />}
+      <Sfx cues={sfx} />
+    </AbsoluteFill>
+  )
+}
 
 const seq = (names: string[], start: number, step: number): ShotItem[] => names.map((name, i) => ({ name, at: start + i * step }))
 
 /* ───────────── 2. 준비: 홈 → 멤버 → 팀 → 게임 선택 ───────────── */
 const Setup: React.FC = () => (
   <Scene
+    centerX
     hue="violet"
     shots={[
       { name: 'home', at: 0 },
@@ -163,7 +174,7 @@ const Charades: React.FC = () => (
       { at: 100, dur: 24, text: '⭕ 정답 +1', color: C.good, x: 0.74, y: 0.94, dx: -120, dy: -110, dark: true },
       { at: 156, dur: 24, text: '⏭ 패스', color: C.surface2, x: 0.35, y: 0.94, dy: -110 },
       { at: 212, dur: 24, text: '⭕ 정답 +1', color: C.good, x: 0.74, y: 0.94, dx: -120, dy: -110, dark: true },
-      { at: 292, dur: 50, text: '⏰ 5초 남음!', color: C.bad, x: 0.77, y: 0.22, dx: -40, dy: 150, dark: true },
+      { at: 292, dur: 44, text: '⏰ 5초 남음!', color: C.bad, x: 0.77, y: 0.22, dx: -40, dy: 150, dark: true },
     ]}
     sfx={[
       [40, 'click', 0.6],
@@ -290,6 +301,7 @@ const Song: React.FC = () => (
 /* ───────────── 7. 최종 결과 ───────────── */
 const Result: React.FC = () => (
   <Scene
+    vMax={1.0}
     hue="pink"
     shots={[
       { name: 're-0', at: 0 },
@@ -323,6 +335,7 @@ const Result: React.FC = () => (
 const URL = 'jeckzero1130.github.io/party-room-games'
 const Outro: React.FC = () => {
   const f = useCurrentFrame()
+  const o = useOrient()
   const { fps } = useVideoConfig()
   const typed = Math.round(interpolate(f, [50, 110], [0, URL.length], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }))
   const pill = spring({ frame: f - 40, fps, config: { damping: 15 } })
@@ -338,14 +351,14 @@ const Outro: React.FC = () => {
         <div
           style={{
             fontFamily: TITLE,
-            fontSize: 190,
+            fontSize: o.vertical ? 150 : 190,
             lineHeight: 1.15,
             filter: `drop-shadow(0 0 30px ${C.violet}88)`,
           }}
         >
           <SplitText text="파티룸 게임" colors={TITLE_COLORS} delay={4} stagger={3} from={70} />
         </div>
-        <div style={{ display: 'flex', gap: 18, marginTop: 18 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18, marginTop: 18, maxWidth: o.vertical ? 820 : undefined }}>
           {chips.map((c, i) => {
             const p = spring({ frame: f - 14 - i * 4, fps, config: { damping: 14 } })
             return (
@@ -372,22 +385,23 @@ const Outro: React.FC = () => {
           style={{
             marginTop: 56,
             transform: `scale(${pill})`,
-            fontSize: 48,
+            fontSize: o.vertical ? 34 : 48,
             fontWeight: 900,
             color: C.bg,
             background: C.pink,
             borderRadius: 999,
-            padding: '20px 54px',
             boxShadow: `0 0 60px ${C.pink}99`,
-            minWidth: 960,
+            minWidth: o.vertical ? 0 : 960,
+            width: o.vertical ? 960 : undefined,
+            padding: o.vertical ? '20px 0' : '20px 54px',
             textAlign: 'center',
           }}
         >
           🌐 {URL.slice(0, typed)}
           <span style={{ opacity: Math.floor(f / 15) % 2 && typed < URL.length ? 0 : 1 }}>{typed < URL.length ? '|' : ''}</span>
         </div>
-        <div style={{ marginTop: 26, fontSize: 32, fontWeight: 700, color: C.muted, opacity: interpolate(f, [116, 132], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>
-          설치 없이 브라우저에서 바로 · 한국어 · English · 日本語
+        <div style={{ marginTop: 26, fontSize: 32, maxWidth: 900, textAlign: 'center', lineHeight: 1.5, fontWeight: 700, color: C.muted, opacity: interpolate(f, [116, 132], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>
+          설치 없이 브라우저에서 바로{o.vertical ? <br /> : ' · '}한국어 · English · 日本語
         </div>
       </AbsoluteFill>
       <Sfx cues={[[4, 'shimmer', 0.6], [40, 'pop', 0.6], [50, 'typing', 0.5], [110, 'correct', 0.6]]} />
@@ -420,7 +434,8 @@ const PRES = [
   fade(),
 ]
 
-export const Promo: React.FC = () => (
+export const Promo: React.FC<{ vertical?: boolean }> = ({ vertical = false }) => (
+  <OrientCtx.Provider value={vertical ? PORTRAIT : LANDSCAPE}>
   <AbsoluteFill style={{ background: C.bg }}>
     <TransitionSeries>
       {SCENES.flatMap(([Comp, d], i) => {
@@ -446,4 +461,5 @@ export const Promo: React.FC = () => (
       )
     })}
   </AbsoluteFill>
+  </OrientCtx.Provider>
 )

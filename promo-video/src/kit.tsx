@@ -51,10 +51,24 @@ export function camAt(keys: Key[], f: number) {
   return { x: k[1], y: k[2], s: k[3] }
 }
 
-export function project(keys: Key[], f: number, shiftX: number, px: number, py: number) {
+/* 가로(1920×1080) / 세로 쇼츠(1080×1920) 공용 레이아웃 */
+export type Orient = { vertical: boolean; cw: number; ch: number; cy: number }
+export const LANDSCAPE: Orient = { vertical: false, cw: W, ch: H, cy: H / 2 }
+export const PORTRAIT: Orient = { vertical: true, cw: H, ch: W, cy: W * 0.6 }
+export const OrientCtx = React.createContext<Orient>(LANDSCAPE)
+export const useOrient = () => React.useContext(OrientCtx)
+
+/** 세로 화면에서는 콘텐츠 열(가로 약 58%)이 폭에 맞도록 배율을 줄임 */
+const COLUMN_FIT = H / (0.58 * W) // 사이트 콘텐츠 열(가로 58%)이 세로 화면 폭에 꼭 맞는 배율
+export const fitKeys = (keys: Key[], o: Orient, centerX = false, maxScale = Infinity): Key[] =>
+  o.vertical
+    ? keys.map(([f, x, y, s]) => [f, centerX ? 0.5 : x, y, Math.min(maxScale, s <= 1.12 ? COLUMN_FIT : s)] as Key)
+    : keys
+
+export function project(keys: Key[], f: number, shiftX: number, px: number, py: number, o: Orient = LANDSCAPE) {
   const { x, y, s } = camAt(keys, f)
-  const tx = W / 2 + shiftX - x * W * s
-  const ty = H / 2 - y * H * s
+  const tx = o.cw / 2 + shiftX - x * W * s
+  const ty = o.cy - y * H * s
   return { sx: tx + px * W * s, sy: ty + py * H * s, s, tx, ty }
 }
 
@@ -69,7 +83,8 @@ export const Screen: React.FC<{ shots: ShotItem[]; keys: Key[]; shiftX?: number;
   fadeFrames = 5,
 }) => {
   const f = useCurrentFrame()
-  const { s, tx, ty } = project(keys, f, shiftX, 0, 0)
+  const o = useOrient()
+  const { s, tx, ty } = project(keys, f, shiftX, 0, 0, o)
   const rot = interpolate(f, [0, 40], tilt, { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
   const visible = shots.filter((sh, i) => sh.at <= f && (i === shots.length - 1 || f < shots[i + 1].at + fadeFrames))
   return (
@@ -153,6 +168,7 @@ export const Caption: React.FC<{ index: string; emoji: string; title: string; su
 }) => {
   const f = useCurrentFrame()
   const { fps } = useVideoConfig()
+  const o = useOrient()
   const chip = spring({ frame: f - delay, fps, config: { damping: 16 } })
   const line = interpolate(f - delay, [0, 24], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
   const subP = interpolate(f - delay - 18, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
@@ -160,10 +176,18 @@ export const Caption: React.FC<{ index: string; emoji: string; title: string; su
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       <AbsoluteFill
         style={{
-          background: `linear-gradient(90deg, ${C.bg}f7 0%, ${C.bg}ee 28%, ${C.bg}aa 38%, transparent 50%)`,
+          background: o.vertical
+            ? `linear-gradient(180deg, ${C.bg}f7 0%, ${C.bg}ee 24%, ${C.bg}99 33%, transparent 40%)`
+            : `linear-gradient(90deg, ${C.bg}f7 0%, ${C.bg}ee 28%, ${C.bg}aa 38%, transparent 50%)`,
         }}
       />
-      <div style={{ position: 'absolute', left: 110, top: 0, bottom: 0, width: 600, display: 'flex', flexDirection: 'column', justifyContent: 'center', fontFamily: SANS }}>
+      <div
+        style={
+          o.vertical
+            ? { position: 'absolute', left: 80, right: 80, top: 150, display: 'flex', flexDirection: 'column', fontFamily: SANS }
+            : { position: 'absolute', left: 110, top: 0, bottom: 0, width: 600, display: 'flex', flexDirection: 'column', justifyContent: 'center', fontFamily: SANS }
+        }
+      >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, transform: `translateX(${(1 - chip) * -40}px)`, opacity: chip }}>
           <span
             style={{
@@ -181,15 +205,15 @@ export const Caption: React.FC<{ index: string; emoji: string; title: string; su
           </span>
           <span style={{ height: 4, width: 160 * line, background: `linear-gradient(90deg, ${accent}, transparent)`, borderRadius: 4 }} />
         </div>
-        <div style={{ marginTop: 26, fontSize: 84, lineHeight: 1.12, fontWeight: 900, color: C.ink, letterSpacing: -2 }}>
+        <div style={{ marginTop: 26, fontSize: o.vertical ? 96 : 84, lineHeight: 1.12, fontWeight: 900, color: C.ink, letterSpacing: -2 }}>
           <SplitText text={emoji} delay={delay + 2} style={{ marginRight: 18 }} />
-          <br />
+          {o.vertical ? null : <br />}
           <SplitText text={title} delay={delay + 6} stagger={2} />
         </div>
         <div
           style={{
             marginTop: 28,
-            fontSize: 38,
+            fontSize: o.vertical ? 42 : 38,
             lineHeight: 1.45,
             fontWeight: 700,
             color: C.muted,
@@ -209,12 +233,15 @@ export const Caption: React.FC<{ index: string; emoji: string; title: string; su
 export type Pop = { at: number; dur: number; text: string; color: string; x: number; y: number; dx?: number; dy?: number; dark?: boolean }
 export const Pops: React.FC<{ pops: Pop[]; keys: Key[]; shiftX?: number }> = ({ pops, keys, shiftX = 0 }) => {
   const f = useCurrentFrame()
+  const o = useOrient()
   const { fps } = useVideoConfig()
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       {pops.map((p, i) => {
         if (f < p.at || f > p.at + p.dur + 12) return null
-        const { sx, sy } = project(keys, f, shiftX, p.x, p.y)
+        const pr = project(keys, f, shiftX, p.x, p.y, o)
+        const sx = Math.min(Math.max(pr.sx + (p.dx ?? 0), 250), o.cw - 250) - (p.dx ?? 0)
+        const sy = pr.sy
         const inP = spring({ frame: f - p.at, fps, config: { damping: 11, stiffness: 180 } })
         const out = interpolate(f, [p.at + p.dur, p.at + p.dur + 12], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
         const rise = interpolate(f, [p.at, p.at + p.dur + 12], [0, -40])
@@ -259,3 +286,60 @@ export const Sfx: React.FC<{ cues: Cue[] }> = ({ cues }) => (
     ))}
   </>
 )
+
+/** 세로 쇼츠 하단: 4가지 게임 진행 표시 + 주소 */
+const FOOT = [
+  ['🙆', '몸으로 말해요'],
+  ['🌑', '어둠 속 그림'],
+  ['🧘', '텔레파시 포즈'],
+  ['🎵', '노래 맞추기'],
+]
+export const ShortsFooter: React.FC<{ active: number }> = ({ active }) => {
+  const f = useCurrentFrame()
+  const p = interpolate(f, [8, 26], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        bottom: 70,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 22,
+        fontFamily: SANS,
+        opacity: p,
+        transform: `translateY(${(1 - p) * 30}px)`,
+      }}
+    >
+      <div style={{ display: 'flex', gap: 14 }}>
+        {FOOT.map(([e, name], i) => {
+          const on = i === active
+          return (
+            <div
+              key={name}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: on ? '12px 24px' : '12px 16px',
+                borderRadius: 999,
+                fontSize: 30,
+                fontWeight: 800,
+                color: on ? C.bg : C.muted,
+                background: on ? C.amber : `${C.surface}dd`,
+                border: `2px solid ${on ? C.amber : C.line}`,
+                boxShadow: on ? `0 0 30px ${C.amber}88` : 'none',
+              }}
+            >
+              <span>{e}</span>
+              {on && <span>{name}</span>}
+            </div>
+          )
+        })}
+      </div>
+      <div style={{ fontSize: 28, fontWeight: 700, color: C.muted, letterSpacing: 0.5 }}>🌐 jeckzero1130.github.io/party-room-games</div>
+    </div>
+  )
+}
