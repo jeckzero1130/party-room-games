@@ -2,7 +2,7 @@
 
 웹사이트와 **별개**의 영상 프로젝트입니다. 사이트 코드(`../src`)는 건드리지 않습니다.
 
-- 출력: `out/party-room-games-promo.mp4` — 1920×1080, 60fps, 20초(1200프레임), H.264
+- 출력: `out/party-room-games-promo.mp4` — 1920×1080, 60fps, 30초(1800프레임), H.264 + AAC 스테레오
 - 화면은 모두 **실제 배포 사이트**를 Playwright로 플레이하며 찍은 2배 해상도 스크린샷입니다.
   - 시계를 가짜로 제어해 타이머·카운트다운·그림 공개 애니메이션을 원하는 순간에 촬영
   - 노래 미리듣기는 무음 파일로 대체, 앨범 아트(mzstatic) 요청은 차단
@@ -12,6 +12,7 @@
 
 ```bash
 npm install
+npm run audio     # public/audio/*.wav 합성 (배경음 + 효과음, numpy 필요)
 npm run capture   # 배포 사이트에서 public/shots/*.jpg 다시 촬영 (약 3분)
 npm run studio    # 미리보기
 npm run render    # out/party-room-games-promo.mp4
@@ -31,6 +32,14 @@ Chrome 다운로드가 막힌 환경에서는 `--browser-executable=<chrome-head
 | GAME 4 노래 맞추기 | 장르 선택 → 진행자용 정답 → 팀 +1 |
 | FINAL | 3등부터 순위 공개, 우승 |
 | 아웃트로 | 사이트 주소 |
+
+## 오디오
+
+외부 음원 없이 `scripts/make-audio.py`로 직접 합성합니다.
+
+- 배경음: 120 BPM 오리지널 일렉트로 팝 30초 (C–G–Am–F, 킥·클랩·하이햇·베이스·아르페지오·리드)
+- 효과음: 웹사이트 `src/lib/audio.ts`의 효과음 레시피(정답·패스·틱·시작·종료·공개·드럼롤·팡파르)를 그대로 옮겨 합성
+  + 영상 전용(전환 휙, 팝, 클릭, 불 끄기/켜기, 반짝, 타이핑)
 
 ## 폰트·라이선스
 

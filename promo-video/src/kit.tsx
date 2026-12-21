@@ -1,5 +1,5 @@
 import React from 'react'
-import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
+import { AbsoluteFill, Audio, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
 import { C, H, SANS, W } from './theme'
 
 /* ───────────── 배경 ───────────── */
@@ -246,3 +246,16 @@ export const Pops: React.FC<{ pops: Pop[]; keys: Key[]; shiftX?: number }> = ({ 
     </AbsoluteFill>
   )
 }
+
+/* ───────────── 효과음 ───────────── */
+/** [장면 내 프레임, public/audio/{이름}.wav, 볼륨] */
+export type Cue = [number, string, number?]
+export const Sfx: React.FC<{ cues: Cue[] }> = ({ cues }) => (
+  <>
+    {cues.map(([at, name, vol = 1], i) => (
+      <Sequence key={i} from={at} layout="none">
+        <Audio src={staticFile(`audio/${name}.wav`)} volume={vol * 0.55} />
+      </Sequence>
+    ))}
+  </>
+)

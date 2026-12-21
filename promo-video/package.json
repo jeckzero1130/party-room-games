@@ -5,6 +5,7 @@
   "description": "파티룸 게임 20초 홍보 영상 (Remotion) — 웹사이트와 별개 프로젝트",
   "type": "module",
   "scripts": {
+    "audio": "python3 scripts/make-audio.py",
     "capture": "node scripts/capture.cjs",
     "studio": "remotion studio",
     "render": "remotion render src/index.ts PartyRoomPromo out/party-room-games-promo.mp4",
