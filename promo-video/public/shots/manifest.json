@@ -1,0 +1,270 @@
+[
+  {
+    "name": "home",
+    "note": "메인 화면"
+  },
+  {
+    "name": "members",
+    "note": "멤버 입력"
+  },
+  {
+    "name": "teams",
+    "note": "랜덤 팀 구성"
+  },
+  {
+    "name": "games",
+    "note": "게임 선택"
+  },
+  {
+    "name": "topics",
+    "note": "주제 선택"
+  },
+  {
+    "name": "ch-intro",
+    "note": "몸으로 말해요 팀 차례"
+  },
+  {
+    "name": "ch-0",
+    "note": "제시어 1, 60초"
+  },
+  {
+    "name": "ch-1",
+    "note": "59초"
+  },
+  {
+    "name": "ch-ok1",
+    "note": "정답! 다음 제시어 (초록 플래시)"
+  },
+  {
+    "name": "ch-2",
+    "note": "58초 새 제시어"
+  },
+  {
+    "name": "ch-pass",
+    "note": "패스 (회색 플래시)"
+  },
+  {
+    "name": "ch-3",
+    "note": "57초"
+  },
+  {
+    "name": "ch-ok2",
+    "note": "정답 2"
+  },
+  {
+    "name": "ch-4",
+    "note": "56초"
+  },
+  {
+    "name": "ch-6s",
+    "note": "6초 남음"
+  },
+  {
+    "name": "ch-5s",
+    "note": "5초 남음 경고(빨강)"
+  },
+  {
+    "name": "ch-4s",
+    "note": "4초"
+  },
+  {
+    "name": "ch-3s",
+    "note": "3초"
+  },
+  {
+    "name": "ch-done",
+    "note": "시간 종료 +점수"
+  },
+  {
+    "name": "ch-intro2",
+    "note": "2팀 차례 — 이전 주제 유지 + 주제 변경 버튼"
+  },
+  {
+    "name": "ch-final",
+    "note": "몸으로 말해요 라운드 결과"
+  },
+  {
+    "name": "dr-intro",
+    "note": "그림 맞추기 팀 차례"
+  },
+  {
+    "name": "dr-peek",
+    "note": "그리는 사람만 보세요"
+  },
+  {
+    "name": "dr-word",
+    "note": "제시어 확인"
+  },
+  {
+    "name": "dr-dark",
+    "note": "불 끄고 그리기 (선이 안 보임)"
+  },
+  {
+    "name": "dr-dark2",
+    "note": "어둠 속에서 그리는 중"
+  },
+  {
+    "name": "dr-rv01",
+    "note": "그림 공개 1"
+  },
+  {
+    "name": "dr-rv02",
+    "note": "그림 공개 2"
+  },
+  {
+    "name": "dr-rv03",
+    "note": "그림 공개 3"
+  },
+  {
+    "name": "dr-rv04",
+    "note": "그림 공개 4"
+  },
+  {
+    "name": "dr-rv05",
+    "note": "그림 공개 5"
+  },
+  {
+    "name": "dr-rv06",
+    "note": "그림 공개 6"
+  },
+  {
+    "name": "dr-rv07",
+    "note": "그림 공개 7"
+  },
+  {
+    "name": "dr-rv08",
+    "note": "그림 공개 8"
+  },
+  {
+    "name": "dr-rv09",
+    "note": "그림 공개 9"
+  },
+  {
+    "name": "dr-rv10",
+    "note": "그림 공개 10"
+  },
+  {
+    "name": "dr-rv11",
+    "note": "그림 공개 11"
+  },
+  {
+    "name": "dr-rv12",
+    "note": "그림 공개 12"
+  },
+  {
+    "name": "dr-rv13",
+    "note": "그림 공개 13"
+  },
+  {
+    "name": "dr-rv14",
+    "note": "그림 공개 14"
+  },
+  {
+    "name": "dr-rv15",
+    "note": "그림 공개 15"
+  },
+  {
+    "name": "dr-rv16",
+    "note": "그림 공개 16"
+  },
+  {
+    "name": "dr-answer",
+    "note": "제시어 공개"
+  },
+  {
+    "name": "dr-next",
+    "note": "정답 +1 후"
+  },
+  {
+    "name": "po-hidden",
+    "note": "포즈 제시어 가림"
+  },
+  {
+    "name": "po-5",
+    "note": "카운트다운 5"
+  },
+  {
+    "name": "po-4",
+    "note": "카운트다운 4"
+  },
+  {
+    "name": "po-3",
+    "note": "카운트다운 3"
+  },
+  {
+    "name": "po-2",
+    "note": "카운트다운 2"
+  },
+  {
+    "name": "po-1",
+    "note": "카운트다운 1"
+  },
+  {
+    "name": "po-stop",
+    "note": "STOP!"
+  },
+  {
+    "name": "po-judge",
+    "note": "심판"
+  },
+  {
+    "name": "po-next",
+    "note": "포즈 성공 후"
+  },
+  {
+    "name": "so-topics",
+    "note": "노래 장르 선택"
+  },
+  {
+    "name": "so-intro",
+    "note": "모든 팀 준비"
+  },
+  {
+    "name": "so-play",
+    "note": "노래 재생 중"
+  },
+  {
+    "name": "so-answer",
+    "note": "진행자용 정답 공개"
+  },
+  {
+    "name": "so-correct",
+    "note": "프라울러 팀 정답 +1"
+  },
+  {
+    "name": "so-correct2",
+    "note": "정답 후"
+  },
+  {
+    "name": "so-final",
+    "note": "노래 라운드 결과"
+  },
+  {
+    "name": "re-0",
+    "note": "최종 결과 시작"
+  },
+  {
+    "name": "re-1a",
+    "note": "순위 공개 1"
+  },
+  {
+    "name": "re-1b",
+    "note": "순위 공개 1 후"
+  },
+  {
+    "name": "re-2a",
+    "note": "순위 공개 2"
+  },
+  {
+    "name": "re-2b",
+    "note": "순위 공개 2 후"
+  },
+  {
+    "name": "re-3a",
+    "note": "순위 공개 3"
+  },
+  {
+    "name": "re-3b",
+    "note": "순위 공개 3 후"
+  }
+]
