@@ -294,7 +294,7 @@ const Song: React.FC = () => (
       [132, 'pop', 0.6],
       [178, 'correct'],
     ]}
-    caption={{ index: 'GAME 4', emoji: '🎵', title: '노래 맞추기', sub: '8개 장르, 모든 팀 동시 참여\n먼저 맞힌 팀이 +1', accent: C.cyan }}
+    caption={{ index: 'GAME 4', emoji: '🎵', title: '노래 맞추기', sub: '9개 장르, 모든 팀 동시 참여\n먼저 맞힌 팀이 +1', accent: C.cyan }}
   />
 )
 
