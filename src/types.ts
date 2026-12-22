@@ -8,7 +8,7 @@ export type GameSub = 'apex' | 'overwatch' | 'lol' | 'valorant' | 'general'
 /** 사용자가 고르는 주제: 고정 주제 또는 랜덤 */
 export type TopicChoice = TopicKey | 'random'
 /** 노래 맞추기 주제 (노래 데이터 파일 이름과 같음) */
-export type SongTopic = 'gameost' | 'idol' | 'ballad' | 'hiphop' | 'trot' | 'pop' | 'jpop' | 'kids'
+export type SongTopic = 'gameost' | 'idol' | 'ballad' | 'hiphop' | 'trot' | 'pop' | 'jpop' | 'anime' | 'kids'
 export type SongTopicChoice = SongTopic | 'random'
 /** 진행 중 라운드의 주제: 제시어 게임은 TopicChoice, 노래 맞추기는 SongTopicChoice */
 export type PlayTopic = TopicChoice | SongTopic

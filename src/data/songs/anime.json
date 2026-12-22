@@ -1,0 +1,789 @@
+[
+  {
+    "title": "魂のルフラン",
+    "artist": "타카하시 요코",
+    "hint": "에반게리온 극장판",
+    "itunesQuery": "Soul's Refrain Yoko Takahashi Evangelion Finally",
+    "en": {
+      "title": "Soul's Refrain",
+      "artist": "Yoko Takahashi",
+      "hint": "Evangelion (film)"
+    },
+    "ja": {
+      "artist": "高橋洋子",
+      "hint": "エヴァンゲリオン 劇場版"
+    },
+    "trackId": 1540549385
+  },
+  {
+    "title": "unravel",
+    "artist": "TK from 링 토시테 시구레",
+    "hint": "도쿄 구울",
+    "itunesQuery": "unravel TK from Ling tosite sigure",
+    "en": {
+      "artist": "TK from Ling tosite sigure",
+      "hint": "Tokyo Ghoul"
+    },
+    "ja": {
+      "artist": "TK from 凛として時雨",
+      "hint": "東京喰種トーキョーグール"
+    },
+    "trackId": 1538098094
+  },
+  {
+    "title": "紅蓮の弓矢",
+    "artist": "링크드 호라이즌",
+    "hint": "진격의 거인",
+    "itunesQuery": "Guren No Yumiya Linked Horizon Jiyuu E No Shingeki",
+    "en": {
+      "title": "Guren no Yumiya",
+      "artist": "Linked Horizon",
+      "hint": "Attack on Titan"
+    },
+    "ja": {
+      "artist": "Linked Horizon",
+      "hint": "進撃の巨人"
+    },
+    "trackId": 666788983
+  },
+  {
+    "title": "心臓を捧げよ!",
+    "artist": "링크드 호라이즌",
+    "hint": "진격의 거인 Season 2",
+    "itunesQuery": "Shinzo wo Sasageyo! Shingeki no Kiseki",
+    "en": {
+      "title": "Shinzou wo Sasageyo!",
+      "artist": "Linked Horizon",
+      "hint": "Attack on Titan Season 2"
+    },
+    "ja": {
+      "artist": "Linked Horizon",
+      "hint": "進撃の巨人 Season 2"
+    },
+    "trackId": 1229977150
+  },
+  {
+    "title": "The Rumbling",
+    "artist": "SiM",
+    "hint": "진격의 거인 The Final Season",
+    "itunesQuery": "The Rumbling SiM",
+    "en": {
+      "artist": "SiM",
+      "hint": "Attack on Titan: The Final Season"
+    },
+    "ja": {
+      "artist": "SiM",
+      "hint": "進撃の巨人 The Final Season"
+    },
+    "trackId": 1606345338
+  },
+  {
+    "title": "青のすみか",
+    "artist": "키타니 타츠야",
+    "hint": "주술회전 2기",
+    "itunesQuery": "Where Our Blue Is Tatsuya Kitani",
+    "en": {
+      "title": "Where Our Blue Is",
+      "artist": "Tatsuya Kitani",
+      "hint": "Jujutsu Kaisen Season 2"
+    },
+    "ja": {
+      "artist": "キタニタツヤ",
+      "hint": "呪術廻戦 第2期"
+    },
+    "trackId": 1692289314
+  },
+  {
+    "title": "勇者",
+    "artist": "요아소비",
+    "hint": "장송의 프리렌",
+    "itunesQuery": "Yuusha YOASOBI single",
+    "en": {
+      "title": "The Brave",
+      "artist": "YOASOBI",
+      "hint": "Frieren: Beyond Journey's End"
+    },
+    "ja": {
+      "artist": "YOASOBI",
+      "hint": "葬送のフリーレン"
+    },
+    "trackId": 1707001466
+  },
+  {
+    "title": "祝福",
+    "artist": "요아소비",
+    "hint": "기동전사 건담 수성의 마녀",
+    "itunesQuery": "The Blessing YOASOBI single",
+    "en": {
+      "title": "The Blessing",
+      "artist": "YOASOBI",
+      "hint": "Mobile Suit Gundam: The Witch from Mercury"
+    },
+    "ja": {
+      "artist": "YOASOBI",
+      "hint": "機動戦士ガンダム 水星の魔女"
+    },
+    "trackId": 1645308331
+  },
+  {
+    "title": "ウィーアー!",
+    "artist": "키타다니 히로시",
+    "hint": "원피스",
+    "itunesQuery": "We Are! ONE PIECE Opening Theme Kitadani Hiroshi",
+    "en": {
+      "title": "We Are!",
+      "artist": "Hiroshi Kitadani",
+      "hint": "One Piece"
+    },
+    "ja": {
+      "artist": "きただにひろし",
+      "hint": "ONE PIECE"
+    },
+    "trackId": 1772211459
+  },
+  {
+    "title": "遥か彼方",
+    "artist": "아시안 쿵푸 제너레이션",
+    "hint": "나루토",
+    "itunesQuery": "Haruka Kanata Asian Kung-Fu Generation BEST HIT AKG",
+    "en": {
+      "title": "Haruka Kanata",
+      "artist": "ASIAN KUNG-FU GENERATION",
+      "hint": "Naruto"
+    },
+    "ja": {
+      "artist": "ASIAN KUNG-FU GENERATION",
+      "hint": "NARUTO -ナルト-"
+    },
+    "trackId": 1536394884
+  },
+  {
+    "title": "GO!!!",
+    "artist": "플로우",
+    "hint": "나루토",
+    "itunesQuery": "Go!!! FLOW THE BEST Anime Shibari",
+    "en": {
+      "artist": "FLOW",
+      "hint": "Naruto"
+    },
+    "ja": {
+      "artist": "FLOW",
+      "hint": "NARUTO -ナルト-"
+    },
+    "trackId": 1538160317
+  },
+  {
+    "title": "ブルーバード",
+    "artist": "이키모노가카리",
+    "hint": "나루토 질풍전",
+    "itunesQuery": "Blue Bird Ikimonogakari",
+    "en": {
+      "title": "Blue Bird",
+      "artist": "Ikimonogakari",
+      "hint": "Naruto Shippuden"
+    },
+    "ja": {
+      "artist": "いきものがかり",
+      "hint": "NARUTO -ナルト- 疾風伝"
+    },
+    "trackId": 1089186523
+  },
+  {
+    "title": "シルエット",
+    "artist": "카나분",
+    "hint": "나루토 질풍전",
+    "itunesQuery": "Silhouette KANA-BOON TIME",
+    "en": {
+      "title": "Silhouette",
+      "artist": "KANA-BOON",
+      "hint": "Naruto Shippuden"
+    },
+    "ja": {
+      "artist": "KANA-BOON",
+      "hint": "NARUTO -ナルト- 疾風伝"
+    },
+    "trackId": 1538157315
+  },
+  {
+    "title": "明け星",
+    "artist": "리사",
+    "hint": "귀멸의 칼날 무한열차편",
+    "itunesQuery": "Akeboshi LiSA Akeboshi - Single",
+    "en": {
+      "title": "Akeboshi",
+      "artist": "LiSA",
+      "hint": "Demon Slayer: Mugen Train Arc"
+    },
+    "ja": {
+      "artist": "LiSA",
+      "hint": "鬼滅の刃 無限列車編"
+    },
+    "trackId": 1589411366
+  },
+  {
+    "title": "絆ノ奇跡",
+    "artist": "맨 위드 어 미션 × 밀레",
+    "hint": "귀멸의 칼날 도공 마을편",
+    "itunesQuery": "Kizuna No Kiseki MAN WITH A MISSION milet",
+    "en": {
+      "title": "Kizuna no Kiseki",
+      "artist": "MAN WITH A MISSION × milet",
+      "hint": "Demon Slayer: Swordsmith Village Arc"
+    },
+    "ja": {
+      "artist": "MAN WITH A MISSION × milet",
+      "hint": "鬼滅の刃 刀鍛冶の里編"
+    },
+    "trackId": 1678949889
+  },
+  {
+    "title": "竈門炭治郎のうた",
+    "artist": "시이나 고 (feat. 나카가와 나미)",
+    "hint": "귀멸의 칼날",
+    "itunesQuery": "Tanjiro Kamado's Song OST version Go Shiina Nami Nakagawa",
+    "en": {
+      "title": "Tanjiro Kamado's Song",
+      "artist": "Go Shiina feat. Nami Nakagawa",
+      "hint": "Demon Slayer"
+    },
+    "ja": {
+      "artist": "椎名豪 featuring 中川奈美",
+      "hint": "鬼滅の刃"
+    },
+    "trackId": 1568442751
+  },
+  {
+    "title": "ピースサイン",
+    "artist": "요네즈 켄시",
+    "hint": "나의 히어로 아카데미아",
+    "itunesQuery": "Peace Sign Kenshi Yonezu bootleg",
+    "en": {
+      "title": "Peace Sign",
+      "artist": "Kenshi Yonezu",
+      "hint": "My Hero Academia"
+    },
+    "ja": {
+      "artist": "米津玄師",
+      "hint": "僕のヒーローアカデミア"
+    },
+    "trackId": 1538275660
+  },
+  {
+    "title": "again",
+    "artist": "유이",
+    "hint": "강철의 연금술사 BROTHERHOOD",
+    "itunesQuery": "Again YUI Green Garden Pop",
+    "en": {
+      "artist": "YUI",
+      "hint": "Fullmetal Alchemist: Brotherhood"
+    },
+    "ja": {
+      "artist": "YUI",
+      "hint": "鋼の錬金術師 FULLMETAL ALCHEMIST"
+    },
+    "trackId": 1537445612
+  },
+  {
+    "title": "メリッサ",
+    "artist": "포르노 그래피티",
+    "hint": "강철의 연금술사",
+    "itunesQuery": "Melissa Porno Graffitti single",
+    "en": {
+      "title": "Melissa",
+      "artist": "Porno Graffitti",
+      "hint": "Fullmetal Alchemist"
+    },
+    "ja": {
+      "artist": "ポルノグラフィティ",
+      "hint": "鋼の錬金術師"
+    },
+    "trackId": 1434040776
+  },
+  {
+    "title": "打上花火",
+    "artist": "DAOKO × 요네즈 켄시",
+    "hint": "쏘아올린 불꽃, 밑에서 볼까? 옆에서 볼까?",
+    "itunesQuery": "Uchiagehanabi DAOKO 米津玄師 single",
+    "en": {
+      "title": "Uchiagehanabi",
+      "artist": "DAOKO × Kenshi Yonezu",
+      "hint": "Fireworks"
+    },
+    "ja": {
+      "artist": "DAOKO×米津玄師",
+      "hint": "打ち上げ花火、下から見るか? 横から見るか?"
+    },
+    "trackId": 1263790415
+  },
+  {
+    "title": "なんでもないや",
+    "artist": "래드윔프스",
+    "hint": "너의 이름은.",
+    "itunesQuery": "Nandemonaiya Movie Ver. RADWIMPS",
+    "en": {
+      "title": "Nandemonaiya",
+      "artist": "RADWIMPS",
+      "hint": "Your Name."
+    },
+    "ja": {
+      "artist": "RADWIMPS",
+      "hint": "君の名は。"
+    },
+    "trackId": 1434005934
+  },
+  {
+    "title": "スパークル",
+    "artist": "래드윔프스",
+    "hint": "너의 이름은.",
+    "itunesQuery": "Sparkle Movie Ver. RADWIMPS",
+    "en": {
+      "title": "Sparkle",
+      "artist": "RADWIMPS",
+      "hint": "Your Name."
+    },
+    "ja": {
+      "artist": "RADWIMPS",
+      "hint": "君の名は。"
+    },
+    "trackId": 1434005924
+  },
+  {
+    "title": "グランドエスケープ",
+    "artist": "래드윔프스 (feat. 미우라 토코)",
+    "hint": "날씨의 아이",
+    "itunesQuery": "Grand Escape Movie Edit feat. Toko Miura RADWIMPS",
+    "en": {
+      "title": "Grand Escape",
+      "artist": "RADWIMPS feat. Toko Miura",
+      "hint": "Weathering with You"
+    },
+    "ja": {
+      "artist": "RADWIMPS feat. 三浦透子",
+      "hint": "天気の子"
+    },
+    "trackId": 1472727596
+  },
+  {
+    "title": "君をのせて",
+    "artist": "이노우에 아즈미",
+    "hint": "천공의 성 라퓨타",
+    "itunesQuery": "Carrying You Joe Hisaishi Azumi Inoue Castle in the Sky",
+    "en": {
+      "title": "Carrying You",
+      "artist": "Azumi Inoue",
+      "hint": "Castle in the Sky"
+    },
+    "ja": {
+      "artist": "井上あずみ",
+      "hint": "天空の城ラピュタ"
+    },
+    "trackId": 882407940
+  },
+  {
+    "title": "さんぽ",
+    "artist": "이노우에 아즈미",
+    "hint": "이웃집 토토로",
+    "itunesQuery": "Hey Let's Go With Chorus Joe Hisaishi Azumi Inoue",
+    "en": {
+      "title": "Hey Let's Go",
+      "artist": "Azumi Inoue",
+      "hint": "My Neighbor Totoro"
+    },
+    "ja": {
+      "artist": "井上あずみ",
+      "hint": "となりのトトロ"
+    },
+    "trackId": 882410543
+  },
+  {
+    "title": "いつも何度でも",
+    "artist": "키무라 유미",
+    "hint": "센과 치히로의 행방불명",
+    "itunesQuery": "Always With Me 木村弓 Spirited Away",
+    "en": {
+      "title": "Always With Me",
+      "artist": "Youmi Kimura",
+      "hint": "Spirited Away"
+    },
+    "ja": {
+      "artist": "木村弓",
+      "hint": "千と千尋の神隠し"
+    },
+    "trackId": 883501747
+  },
+  {
+    "title": "ムーンライト伝説",
+    "artist": "DALI",
+    "hint": "미소녀 전사 세일러문",
+    "itunesQuery": "Moonlight Legend DALI Sailor Moon Best",
+    "en": {
+      "title": "Moonlight Densetsu",
+      "artist": "DALI",
+      "hint": "Sailor Moon"
+    },
+    "ja": {
+      "artist": "DALI",
+      "hint": "美少女戦士セーラームーン"
+    },
+    "trackId": 1689408288
+  },
+  {
+    "title": "君が好きだと叫びたい",
+    "artist": "BAAD",
+    "hint": "슬램덩크",
+    "itunesQuery": "君が好きだと叫びたい BAAD",
+    "en": {
+      "title": "Kimi ga Suki da to Sakebitai",
+      "artist": "BAAD",
+      "hint": "Slam Dunk"
+    },
+    "ja": {
+      "artist": "BAAD",
+      "hint": "SLAM DUNK"
+    },
+    "trackId": 1693743422
+  },
+  {
+    "title": "1/3の純情な感情",
+    "artist": "샴 쉐이드",
+    "hint": "바람의 검심",
+    "itunesQuery": "1/3 Pure Heart Emotion SIAM SHADE",
+    "en": {
+      "title": "1/3 no Junjou na Kanjou",
+      "artist": "SIAM SHADE",
+      "hint": "Rurouni Kenshin"
+    },
+    "ja": {
+      "artist": "SIAM SHADE",
+      "hint": "るろうに剣心"
+    },
+    "trackId": 1537377308
+  },
+  {
+    "title": "the WORLD",
+    "artist": "나이트메어",
+    "hint": "데스노트",
+    "itunesQuery": "the WORLD NIGHTMARE Alumina",
+    "en": {
+      "artist": "NIGHTMARE",
+      "hint": "Death Note"
+    },
+    "ja": {
+      "artist": "ナイトメア",
+      "hint": "DEATH NOTE"
+    },
+    "trackId": 385239211
+  },
+  {
+    "title": "*～アスタリスク～",
+    "artist": "오렌지 레인지",
+    "hint": "블리치",
+    "itunesQuery": "Asterisk Orange Range EP",
+    "en": {
+      "title": "*~Asterisk~",
+      "artist": "ORANGE RANGE",
+      "hint": "Bleach"
+    },
+    "ja": {
+      "artist": "ORANGE RANGE",
+      "hint": "BLEACH"
+    },
+    "trackId": 1537381402
+  },
+  {
+    "title": "crossing field",
+    "artist": "리사",
+    "hint": "소드 아트 온라인",
+    "itunesQuery": "crossing field LiSA EP",
+    "en": {
+      "artist": "LiSA",
+      "hint": "Sword Art Online"
+    },
+    "ja": {
+      "artist": "LiSA",
+      "hint": "ソードアート・オンライン"
+    },
+    "trackId": 1537785962
+  },
+  {
+    "title": "コネクト",
+    "artist": "클라리스",
+    "hint": "마법소녀 마도카☆마기카",
+    "itunesQuery": "Connect ClariS Single Best 1st",
+    "en": {
+      "title": "Connect",
+      "artist": "ClariS",
+      "hint": "Puella Magi Madoka Magica"
+    },
+    "ja": {
+      "artist": "ClariS",
+      "hint": "魔法少女まどか☆マギカ"
+    },
+    "trackId": 1011123384
+  },
+  {
+    "title": "Hacking to the Gate",
+    "artist": "이토 카나코",
+    "hint": "슈타인즈 게이트",
+    "itunesQuery": "Hacking to the Gate ITO KANAKO",
+    "en": {
+      "artist": "Kanako Itou",
+      "hint": "Steins;Gate"
+    },
+    "ja": {
+      "artist": "いとうかなこ",
+      "hint": "シュタインズ・ゲート"
+    },
+    "trackId": 1843786357
+  },
+  {
+    "title": "THE HERO!! ～怒れる拳に火をつけろ～",
+    "artist": "JAM Project",
+    "hint": "원펀맨",
+    "itunesQuery": "THE HERO!! Ikareru Kobushi ni Hi o Tsukero JAM Project",
+    "en": {
+      "title": "THE HERO!! ~Set Fire to the Furious Fist~",
+      "artist": "JAM Project",
+      "hint": "One-Punch Man"
+    },
+    "ja": {
+      "artist": "JAM Project",
+      "hint": "ワンパンマン"
+    },
+    "trackId": 6817668471
+  },
+  {
+    "title": "Tank!",
+    "artist": "시트벨츠",
+    "hint": "카우보이 비밥",
+    "itunesQuery": "Tank! SEATBELTS Cowboy Bebop",
+    "en": {
+      "artist": "SEATBELTS",
+      "hint": "Cowboy Bebop"
+    },
+    "ja": {
+      "artist": "SEATBELTS",
+      "hint": "カウボーイビバップ"
+    },
+    "trackId": 1521453384
+  },
+  {
+    "title": "光るなら",
+    "artist": "구스 하우스",
+    "hint": "4월은 너의 거짓말",
+    "itunesQuery": "Hikarunara Goose house",
+    "en": {
+      "title": "Hikaru Nara",
+      "artist": "Goose house",
+      "hint": "Your Lie in April"
+    },
+    "ja": {
+      "artist": "Goose house",
+      "hint": "四月は君の嘘"
+    },
+    "trackId": 973881955
+  },
+  {
+    "title": "secret base ～君がくれたもの～ (10 years after Ver.)",
+    "artist": "카야노 아이, 토마츠 하루카, 하야미 사오리",
+    "hint": "그날 본 꽃의 이름을 우리는 아직 모른다",
+    "itunesQuery": "Secret Base Kimigakuretamono 10 Years After Version Meiko Honma",
+    "en": {
+      "artist": "Ai Kayano, Haruka Tomatsu, Saori Hayami",
+      "hint": "Anohana: The Flower We Saw That Day"
+    },
+    "ja": {
+      "artist": "茅野愛衣・戸松遥・早見沙織",
+      "hint": "あの日見た花の名前を僕達はまだ知らない。"
+    },
+    "trackId": 1557831633
+  },
+  {
+    "title": "喜劇",
+    "artist": "호시노 겐",
+    "hint": "스파이 패밀리",
+    "itunesQuery": "Comedy Gen Hoshino single",
+    "en": {
+      "title": "Comedy",
+      "artist": "Gen Hoshino",
+      "hint": "SPY×FAMILY"
+    },
+    "ja": {
+      "artist": "星野源",
+      "hint": "SPY×FAMILY"
+    },
+    "trackId": 1617909669
+  },
+  {
+    "title": "青春コンプレックス",
+    "artist": "결속밴드",
+    "hint": "봇치 더 록!",
+    "itunesQuery": "seisyun complex kessoku band",
+    "en": {
+      "title": "Seishun Complex",
+      "artist": "Kessoku Band",
+      "hint": "Bocchi the Rock!"
+    },
+    "ja": {
+      "artist": "結束バンド",
+      "hint": "ぼっち・ざ・ろっく!"
+    },
+    "trackId": 1657318551
+  },
+  {
+    "title": "メフィスト",
+    "artist": "여왕벌",
+    "hint": "최애의 아이",
+    "itunesQuery": "Mephisto QUEEN BEE single",
+    "en": {
+      "title": "Mephisto",
+      "artist": "QUEEN BEE",
+      "hint": "Oshi no Ko"
+    },
+    "ja": {
+      "artist": "女王蜂",
+      "hint": "【推しの子】"
+    },
+    "trackId": 1681043393
+  },
+  {
+    "title": "LEveL",
+    "artist": "사와노 히로유키 [nZk]:TOMORROW X TOGETHER",
+    "hint": "나 혼자만 레벨업",
+    "itunesQuery": "LEveL feat. TOMORROW X TOGETHER SawanoHiroyuki",
+    "en": {
+      "artist": "SawanoHiroyuki[nZk]:TOMORROW X TOGETHER",
+      "hint": "Solo Leveling"
+    },
+    "ja": {
+      "artist": "SawanoHiroyuki[nZk]:TOMORROW X TOGETHER",
+      "hint": "俺だけレベルアップな件"
+    },
+    "trackId": 1718526128
+  },
+  {
+    "title": "イマジネーション",
+    "artist": "스파이에어",
+    "hint": "하이큐!!",
+    "itunesQuery": "Imagination SPYAIR EP",
+    "en": {
+      "title": "Imagination",
+      "artist": "SPYAIR",
+      "hint": "Haikyu!!"
+    },
+    "ja": {
+      "artist": "SPYAIR",
+      "hint": "ハイキュー!!"
+    },
+    "trackId": 1535535212
+  },
+  {
+    "title": "departure!",
+    "artist": "오노 마사토시",
+    "hint": "헌터×헌터",
+    "itunesQuery": "departure! Masatoshi Ono HUNTER×HUNTER",
+    "en": {
+      "artist": "Masatoshi Ono",
+      "hint": "Hunter x Hunter"
+    },
+    "ja": {
+      "artist": "小野正利",
+      "hint": "HUNTER×HUNTER"
+    },
+    "trackId": 551273032
+  },
+  {
+    "title": "名探偵コナン メイン・テーマ",
+    "artist": "오노 카츠오",
+    "hint": "명탐정 코난",
+    "itunesQuery": "名探偵コナン メイン・テーマ から紅ヴァージョン 大野克夫",
+    "en": {
+      "title": "Detective Conan Main Theme",
+      "artist": "Katsuo Ono",
+      "hint": "Detective Conan"
+    },
+    "ja": {
+      "artist": "大野克夫",
+      "hint": "名探偵コナン"
+    },
+    "trackId": 1505485274
+  },
+  {
+    "title": "COLORS",
+    "artist": "플로우",
+    "hint": "코드 기어스 반역의 를르슈",
+    "itunesQuery": "Colors FLOW Anime Shibari",
+    "en": {
+      "artist": "FLOW",
+      "hint": "Code Geass: Lelouch of the Rebellion"
+    },
+    "ja": {
+      "artist": "FLOW",
+      "hint": "コードギアス 反逆のルルーシュ"
+    },
+    "trackId": 1538160322
+  },
+  {
+    "title": "カオスが極まる",
+    "artist": "유니즌 스퀘어 가든",
+    "hint": "블루 록",
+    "itunesQuery": "Chaos Ga Kiwamaru UNISON SQUARE GARDEN",
+    "en": {
+      "title": "Chaos ga Kiwamaru",
+      "artist": "UNISON SQUARE GARDEN",
+      "hint": "Blue Lock"
+    },
+    "ja": {
+      "artist": "UNISON SQUARE GARDEN",
+      "hint": "ブルーロック"
+    },
+    "trackId": 1679774049
+  },
+  {
+    "title": "曇天",
+    "artist": "DOES",
+    "hint": "은혼",
+    "itunesQuery": "A Cloudy Sky DOES single",
+    "en": {
+      "title": "Donten",
+      "artist": "DOES",
+      "hint": "Gintama"
+    },
+    "ja": {
+      "artist": "DOES",
+      "hint": "銀魂"
+    },
+    "trackId": 1536371431
+  },
+  {
+    "title": "君の知らない物語",
+    "artist": "슈퍼셀",
+    "hint": "바케모노가타리",
+    "itunesQuery": "Kimino Shiranai Monogatari supercell EP",
+    "en": {
+      "title": "Kimi no Shiranai Monogatari",
+      "artist": "supercell",
+      "hint": "Bakemonogatari"
+    },
+    "ja": {
+      "artist": "supercell",
+      "hint": "化物語"
+    },
+    "trackId": 1537405915
+  },
+  {
+    "title": "God knows...",
+    "artist": "히라노 아야",
+    "hint": "스즈미야 하루히의 우울",
+    "itunesQuery": "God knows Haruhi Suzumiya Aya Hirano Tsumeawase",
+    "en": {
+      "artist": "Aya Hirano",
+      "hint": "The Melancholy of Haruhi Suzumiya"
+    },
+    "ja": {
+      "artist": "平野綾",
+      "hint": "涼宮ハルヒの憂鬱"
+    },
+    "trackId": 1880591395
+  }
+]

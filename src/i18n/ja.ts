@@ -102,6 +102,7 @@ export const ja: Dict = {
   t_trot: 'トロット',
   t_pop: '洋楽ポップ',
   t_jpop: 'J-POP',
+  t_anime: 'アニメOST',
   t_kids: '童謡',
   s_apex: 'エーペックス',
   s_overwatch: 'オーバーウォッチ',

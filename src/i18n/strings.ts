@@ -109,6 +109,7 @@ export const ko = {
   t_trot: '트로트',
   t_pop: '팝송',
   t_jpop: 'J-POP',
+  t_anime: '애니 OST',
   t_kids: '동요',
   s_apex: '에이펙스',
   s_overwatch: '오버워치',

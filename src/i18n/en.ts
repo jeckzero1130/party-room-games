@@ -102,6 +102,7 @@ export const en: Dict = {
   t_trot: 'Trot',
   t_pop: 'Pop',
   t_jpop: 'J-POP',
+  t_anime: 'Anime OST',
   t_kids: "Kids' songs",
   s_apex: 'Apex Legends',
   s_overwatch: 'Overwatch',
