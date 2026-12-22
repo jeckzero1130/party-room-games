@@ -6,6 +6,7 @@ import { topicLabel, useT } from '../i18n'
 import { useSession } from '../store/session'
 import { TopicGrid } from '../components/TopicGrid'
 import { toast } from '../components/Dialog'
+import { trackTopicChange } from '../lib/analytics'
 
 /** "○○ 팀 차례!" 큰 안내 */
 export function TurnIntro({
@@ -62,6 +63,7 @@ function TopicSwitch() {
     setOpen(false)
     if (topic === play.topic && sub === play.sub) return
     changeTopic(topic as PlayTopic, sub)
+    trackTopicChange(play.game, topic, sub)
     toast(t('topicChanged', { topic: topicLabel(t, topic as PlayTopic, sub) }))
   }
 

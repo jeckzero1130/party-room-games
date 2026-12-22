@@ -7,6 +7,7 @@ import type { GameId, GameSub, PlayTopic, SongTopicChoice } from '../types'
 import { unlockAudio } from '../lib/audio'
 import { useT } from '../i18n'
 import { TopicGrid } from '../components/TopicGrid'
+import { trackGameStart } from '../lib/analytics'
 
 const GAME_IDS: GameId[] = ['charades', 'drawing', 'pose', 'song']
 
@@ -29,6 +30,7 @@ export default function TopicSelect() {
     } else {
       startPlay(g.id, topic, sub)
     }
+    trackGameStart(g.id, topic, isSong ? null : sub)
     nav('/play')
   }
 

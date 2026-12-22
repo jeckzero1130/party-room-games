@@ -32,6 +32,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          # GA4 측정 ID (저장소 Settings → Secrets and variables → Actions → Variables). 없으면 통계 비활성
+          VITE_GA_ID: ${{ vars.GA_MEASUREMENT_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
