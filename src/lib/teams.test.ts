@@ -36,7 +36,8 @@ describe('makeTeams', () => {
   })
   it('모든 경우에 중복/누락 없음', () => {
     for (let n = 2; n <= 32; n++) {
-      for (const s of [2, 3, 4] as const) {
+      for (const s of [1, 2, 3, 4] as const) {
+        if (s === 1 && n > 8) continue
         const teams = makeTeams(names(n), s)
         expect(teams.flat().sort()).toEqual(names(n).sort())
         const sizes = teams.map((t) => t.length)
@@ -44,6 +45,18 @@ describe('makeTeams', () => {
         expect(teamSizes(n, s)).toEqual([...sizes].sort((a, b) => a - b))
       }
     }
+  })
+})
+
+describe('1인 1조 (개인전)', () => {
+  it('한 명씩 각자 팀, 8명까지 가능', () => {
+    expect(makeTeams(names(5), 1).map((t) => t.length)).toEqual([1, 1, 1, 1, 1])
+    expect(checkTeamPlan(8, 1)).toMatchObject({ ok: true, count: 8, notice: null })
+  })
+  it('9명 이상이면 불가 + 2인조 권유', () => {
+    const r = checkTeamPlan(9, 1)
+    expect(r.ok).toBe(false)
+    expect(r.error?.[1]).toEqual({ key: 'planTooManyHint', vars: { size: 2 } })
   })
 })
 

@@ -4,8 +4,8 @@ import type { StringKey } from '../i18n/strings'
 export const MIN_MEMBERS = 2
 export const MAX_MEMBERS = 32
 export const MAX_TEAMS = 8
-export type TeamSize = 2 | 3 | 4
-export const TEAM_SIZES: TeamSize[] = [2, 3, 4]
+export type TeamSize = 1 | 2 | 3 | 4
+export const TEAM_SIZES: TeamSize[] = [1, 2, 3, 4]
 
 export const DEFAULT_TEAM_NAMES = ['네시', '프라울러', '마빈', '에코', '뉴트', '플라이어', '틱', '아르투르']
 

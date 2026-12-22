@@ -85,7 +85,7 @@ export default function TeamBuild() {
 
   return (
     <Page title={t('teamsTitle')} subtitle={t('teamsSub', { n: members.length })}>
-      <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label={t('teamModeAria')}>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" role="radiogroup" aria-label={t('teamModeAria')}>
         {TEAM_SIZES.map((s) => {
           const p = checkTeamPlan(members.length, s)
           return (
