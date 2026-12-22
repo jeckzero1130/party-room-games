@@ -339,7 +339,7 @@ export const ShortsFooter: React.FC<{ active: number }> = ({ active }) => {
           )
         })}
       </div>
-      <div style={{ fontSize: 28, fontWeight: 700, color: C.muted, letterSpacing: 0.5 }}>🌐 jeckzero1130.github.io/party-room-games</div>
+      <div style={{ fontSize: 28, fontWeight: 700, color: C.muted, letterSpacing: 0.5 }}>🌐 partyroomgames.github.io/party-room-games</div>
     </div>
   )
 }

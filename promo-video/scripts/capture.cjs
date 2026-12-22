@@ -11,7 +11,7 @@ const { chromium } = require('playwright')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const BASE = process.argv[2] || 'https://jeckzero1130.github.io/party-room-games/'
+const BASE = process.argv[2] || 'https://partyroomgames.github.io/party-room-games/'
 const OUT = path.join(__dirname, '..', 'public', 'shots')
 fs.mkdirSync(OUT, { recursive: true })
 

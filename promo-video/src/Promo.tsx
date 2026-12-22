@@ -332,7 +332,7 @@ const Result: React.FC = () => (
 )
 
 /* ───────────── 8. 아웃트로 ───────────── */
-const URL = 'jeckzero1130.github.io/party-room-games'
+const URL = 'partyroomgames.github.io/party-room-games'
 const Outro: React.FC = () => {
   const f = useCurrentFrame()
   const o = useOrient()

@@ -4,6 +4,8 @@
 정적 사이트(GitHub Pages)로 동작하며 서버·로그인·AI API 호출이 없습니다.
 화면과 제시어는 **한국어 · English · 日本語** 중에서 고를 수 있습니다 (첫 화면 설정).
 
+👉 **플레이: https://partyroomgames.github.io/party-room-games/**
+
 ## 게임 흐름
 
 ```
