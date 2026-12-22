@@ -30,7 +30,7 @@
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173/party-room-games/
+npm run dev          # http://localhost:5173/
 npm test             # 팀 배정·점수 계산 단위 테스트 (Vitest)
 npm run build        # 타입 검사 + 프로덕션 빌드 (dist/)
 npm run validate:words   # 제시어 데이터 스키마·중복·개수 검사
@@ -44,7 +44,7 @@ npm run verify:songs     # 모든 곡이 iTunes 미리듣기를 반환하는지 
 1. GitHub에 저장소를 만들고 이 코드를 `main` 브랜치에 푸시합니다.
 2. 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 바꿉니다.
 3. `main`에 푸시할 때마다 `.github/workflows/deploy.yml`이 테스트 → 데이터 검사 → 빌드 → 배포합니다.
-4. 저장소 이름이 `party-room-games`가 아니면 `vite.config.ts`의 `REPO_NAME`을 저장소 이름으로 바꿔 주세요.
+4. 사이트 기본 경로는 배포할 때 Pages 설정에서 자동으로 정해집니다(`<이름>.github.io` 저장소면 `/`, 그 밖에는 `/<저장소 이름>/`). 저장소 이름이나 소유자를 바꿔도 코드를 고칠 필요가 없습니다.
 
 ## iPad에서 쓰기
 
