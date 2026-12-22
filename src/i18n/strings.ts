@@ -105,6 +105,7 @@ export const ko = {
   t_random: '랜덤',
   t_gameost: '게임 OST',
   t_ballad: '발라드',
+  t_ballad7080: '7080 발라드',
   t_hiphop: '힙합',
   t_trot: '트로트',
   t_pop: '팝송',

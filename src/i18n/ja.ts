@@ -98,6 +98,7 @@ export const ja: Dict = {
   t_random: 'ランダム',
   t_gameost: 'ゲームOST',
   t_ballad: 'バラード',
+  t_ballad7080: '7080バラード',
   t_hiphop: 'ヒップホップ',
   t_trot: 'トロット',
   t_pop: '洋楽ポップ',

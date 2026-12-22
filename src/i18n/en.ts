@@ -98,6 +98,7 @@ export const en: Dict = {
   t_random: 'Random',
   t_gameost: 'Game OST',
   t_ballad: 'Ballads',
+  t_ballad7080: "'70s–'80s Ballads",
   t_hiphop: 'Hip-hop',
   t_trot: 'Trot',
   t_pop: 'Pop',

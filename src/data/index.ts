@@ -16,6 +16,7 @@ export const SONG_TOPICS: Array<{ key: SongTopic; emoji: string }> = [
   { key: 'gameost', emoji: '🎮' },
   { key: 'idol', emoji: '🎤' },
   { key: 'ballad', emoji: '🎹' },
+  { key: 'ballad7080', emoji: '📻' },
   { key: 'hiphop', emoji: '🎧' },
   { key: 'trot', emoji: '🎺' },
   { key: 'pop', emoji: '🌎' },
