@@ -60,6 +60,8 @@ export interface SongItem {
   itunesQuery: string
   /** iTunes 곡 id (있으면 여러 곡을 한 번의 lookup 요청으로 조회) */
   trackId?: number
+  /** 한국어 화면에서 일본어 제목 옆 괄호에 붙일 한국어 발음 — 예: 紅蓮華 (구렌게) */
+  ko?: Pick<SongText, 'title'>
   /** 영어/일본어 표시용 (없으면 기본값) */
   en?: SongText
   ja?: SongText

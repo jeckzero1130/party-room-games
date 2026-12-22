@@ -30,6 +30,9 @@
     "title": "夜に駆ける",
     "artist": "요아소비",
     "itunesQuery": "夜に駆ける YOASOBI",
+    "ko": {
+      "title": "요루니 카케루"
+    },
     "en": {
       "title": "Racing into the Night",
       "artist": "YOASOBI"
@@ -44,6 +47,9 @@
     "artist": "요아소비",
     "hint": "최애의 아이",
     "itunesQuery": "Idol YOASOBI",
+    "ko": {
+      "title": "아이돌"
+    },
     "en": {
       "title": "Idol",
       "artist": "YOASOBI",
@@ -59,6 +65,9 @@
     "title": "群青",
     "artist": "요아소비",
     "itunesQuery": "Gunjou YOASOBI",
+    "ko": {
+      "title": "군조"
+    },
     "en": {
       "title": "Gunjou",
       "artist": "YOASOBI"
@@ -97,6 +106,9 @@
     "artist": "오피셜히게단디즘",
     "hint": "스파이 패밀리",
     "itunesQuery": "Mixed Nuts Official HIGE DANdism",
+    "ko": {
+      "title": "믹스넛츠"
+    },
     "en": {
       "title": "Mixed Nuts",
       "artist": "OFFICIAL HIGE DANDISM",
@@ -112,6 +124,9 @@
     "title": "白日",
     "artist": "킹 누",
     "itunesQuery": "Hakujitsu King Gnu",
+    "ko": {
+      "title": "하쿠지츠"
+    },
     "en": {
       "title": "Hakujitsu",
       "artist": "King Gnu"
@@ -125,6 +140,9 @@
     "title": "うっせぇわ",
     "artist": "아도",
     "itunesQuery": "うっせぇわ Ado",
+    "ko": {
+      "title": "웃세에와"
+    },
     "en": {
       "title": "Usseewa",
       "artist": "ADO"
@@ -139,6 +157,9 @@
     "artist": "아도",
     "hint": "원피스 필름 레드",
     "itunesQuery": "新時代 Ado",
+    "ko": {
+      "title": "신지다이"
+    },
     "en": {
       "title": "New Genesis",
       "artist": "ADO",
@@ -154,6 +175,9 @@
     "title": "マリーゴールド",
     "artist": "아이묭",
     "itunesQuery": "マリーゴールド あいみょん",
+    "ko": {
+      "title": "마리골드"
+    },
     "en": {
       "title": "Marigold",
       "artist": "Aimyon"
@@ -191,6 +215,9 @@
     "title": "ケセラセラ",
     "artist": "미세스 그린 애플",
     "itunesQuery": "Que sera sera Mrs. GREEN APPLE",
+    "ko": {
+      "title": "케세라세라"
+    },
     "en": {
       "title": "Que Sera Sera",
       "artist": "Mrs. GREEN APPLE"
@@ -204,6 +231,9 @@
     "title": "青と夏",
     "artist": "미세스 그린 애플",
     "itunesQuery": "青と夏 Mrs. GREEN APPLE",
+    "ko": {
+      "title": "아오토 나츠"
+    },
     "en": {
       "title": "Ao to Natsu",
       "artist": "Mrs. GREEN APPLE"
@@ -218,6 +248,9 @@
     "artist": "리사",
     "hint": "귀멸의 칼날",
     "itunesQuery": "紅蓮華 LiSA",
+    "ko": {
+      "title": "구렌게"
+    },
     "en": {
       "title": "Gurenge",
       "artist": "LiSA",
@@ -234,6 +267,9 @@
     "artist": "에메",
     "hint": "귀멸의 칼날 유곽편",
     "itunesQuery": "残響散歌 Aimer",
+    "ko": {
+      "title": "잔쿄산카"
+    },
     "en": {
       "title": "Zankyosanka",
       "artist": "Aimer",
@@ -265,6 +301,9 @@
     "artist": "래드윔프스",
     "hint": "너의 이름은.",
     "itunesQuery": "前前前世 RADWIMPS",
+    "ko": {
+      "title": "젠젠젠세"
+    },
     "en": {
       "title": "Zenzenzense",
       "artist": "RADWIMPS",
@@ -280,6 +319,9 @@
     "title": "ドライフラワー",
     "artist": "유우리",
     "itunesQuery": "ドライフラワー 優里",
+    "ko": {
+      "title": "드라이 플라워"
+    },
     "en": {
       "title": "Dried Flower",
       "artist": "Yuuri"
@@ -293,6 +335,9 @@
     "title": "怪獣の花唄",
     "artist": "바운디",
     "itunesQuery": "怪獣の花唄 Vaundy",
+    "ko": {
+      "title": "카이쥬노 하나우타"
+    },
     "en": {
       "title": "Kaiju no Hanauta",
       "artist": "VAUNDY"
@@ -306,6 +351,9 @@
     "title": "上を向いて歩こう",
     "artist": "사카모토 큐",
     "itunesQuery": "Sukiyaki Kyu Sakamoto",
+    "ko": {
+      "title": "우에오 무이테 아루코"
+    },
     "en": {
       "title": "Sukiyaki",
       "artist": "Kyu Sakamoto"
@@ -319,6 +367,9 @@
     "title": "真夜中のドア〜stay with me",
     "artist": "마츠바라 미키",
     "itunesQuery": "真夜中のドア stay with me 松原みき",
+    "ko": {
+      "title": "마요나카노 도아"
+    },
     "en": {
       "title": "Mayonaka no Door ~Stay with Me",
       "artist": "Miki Matsubara"
@@ -344,6 +395,9 @@
     "title": "天体観測",
     "artist": "범프 오브 치킨",
     "itunesQuery": "天体観測 BUMP OF CHICKEN",
+    "ko": {
+      "title": "텐타이칸소쿠"
+    },
     "en": {
       "title": "Tentaikansoku",
       "artist": "BUMP OF CHICKEN"
@@ -358,6 +412,9 @@
     "artist": "타카하시 요코",
     "hint": "신세기 에반게리온",
     "itunesQuery": "残酷な天使のテーゼ 高橋洋子",
+    "ko": {
+      "title": "잔코쿠나 텐시노 테제"
+    },
     "en": {
       "title": "A Cruel Angel's Thesis",
       "artist": "Yoko Takahashi",
@@ -373,6 +430,9 @@
     "title": "恋",
     "artist": "호시노 겐",
     "itunesQuery": "恋 星野源",
+    "ko": {
+      "title": "코이"
+    },
     "en": {
       "title": "Koi",
       "artist": "Gen Hoshino"
@@ -386,6 +446,9 @@
     "title": "猫",
     "artist": "DISH//",
     "itunesQuery": "Neko DISH//",
+    "ko": {
+      "title": "네코"
+    },
     "en": {
       "title": "Neko"
     },
@@ -399,6 +462,9 @@
     "artist": "이브",
     "hint": "주술회전",
     "itunesQuery": "Kaikai Kitan Eve",
+    "ko": {
+      "title": "카이카이키탄"
+    },
     "en": {
       "title": "Kaikai Kitan",
       "artist": "EVE",
@@ -414,6 +480,9 @@
     "title": "感電",
     "artist": "요네즈 켄시",
     "itunesQuery": "感電 米津玄師",
+    "ko": {
+      "title": "칸덴"
+    },
     "en": {
       "title": "Kanden",
       "artist": "Kenshi Yonezu"
@@ -428,6 +497,9 @@
     "artist": "요아소비",
     "hint": "비스타즈",
     "itunesQuery": "怪物 YOASOBI",
+    "ko": {
+      "title": "카이부츠"
+    },
     "en": {
       "title": "Monster",
       "artist": "YOASOBI",
@@ -443,6 +515,9 @@
     "title": "唱",
     "artist": "아도",
     "itunesQuery": "唱 Ado",
+    "ko": {
+      "title": "쇼"
+    },
     "en": {
       "title": "Show",
       "artist": "ADO"
@@ -501,6 +576,9 @@
     "title": "ライラック",
     "artist": "미세스 그린 애플",
     "itunesQuery": "ライラック Mrs. GREEN APPLE",
+    "ko": {
+      "title": "라일락"
+    },
     "en": {
       "title": "Lilac",
       "artist": "Mrs. GREEN APPLE"
@@ -515,6 +593,9 @@
     "artist": "리사",
     "hint": "귀멸의 칼날 무한열차편",
     "itunesQuery": "炎 LiSA",
+    "ko": {
+      "title": "호무라"
+    },
     "en": {
       "title": "Homura",
       "artist": "LiSA",
@@ -531,6 +612,9 @@
     "artist": "크리피 너츠",
     "hint": "단다단",
     "itunesQuery": "オトノケ Creepy Nuts",
+    "ko": {
+      "title": "오토노케"
+    },
     "en": {
       "title": "Otonoke",
       "artist": "Creepy Nuts",
@@ -546,6 +630,9 @@
     "title": "踊り子",
     "artist": "바운디",
     "itunesQuery": "踊り子 Vaundy",
+    "ko": {
+      "title": "오도리코"
+    },
     "en": {
       "title": "Odoriko",
       "artist": "VAUNDY"
@@ -560,6 +647,9 @@
     "artist": "래드윔프스",
     "hint": "스즈메의 문단속",
     "itunesQuery": "すずめ RADWIMPS",
+    "ko": {
+      "title": "스즈메"
+    },
     "en": {
       "title": "Suzume",
       "artist": "RADWIMPS",
@@ -587,6 +677,9 @@
     "title": "カタオモイ",
     "artist": "에메",
     "itunesQuery": "カタオモイ Aimer",
+    "ko": {
+      "title": "카타오모이"
+    },
     "en": {
       "title": "Kataomoi",
       "artist": "Aimer"
@@ -600,6 +693,9 @@
     "title": "晩餐歌",
     "artist": "츠키",
     "itunesQuery": "晩餐歌 tuki.",
+    "ko": {
+      "title": "반산카"
+    },
     "en": {
       "title": "Bansanka",
       "artist": "TUKI."
@@ -613,6 +709,9 @@
     "title": "死ぬのがいいわ",
     "artist": "후지이 카제",
     "itunesQuery": "死ぬのがいいわ 藤井風",
+    "ko": {
+      "title": "시누노가 이이와"
+    },
     "en": {
       "title": "Shinunoga E-Wa",
       "artist": "Fujii Kaze"
@@ -659,6 +758,9 @@
     "title": "ポリリズム",
     "artist": "퍼퓸",
     "itunesQuery": "ポリリズム Perfume",
+    "ko": {
+      "title": "폴리리듬"
+    },
     "en": {
       "title": "Polyrhythm",
       "artist": "Perfume"
@@ -672,6 +774,9 @@
     "title": "瞳をとじて",
     "artist": "히라이 켄",
     "itunesQuery": "瞳をとじて 平井堅",
+    "ko": {
+      "title": "히토미오 토지테"
+    },
     "en": {
       "title": "Hitomi wo Tojite",
       "artist": "Ken Hirai"

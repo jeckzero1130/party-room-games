@@ -42,7 +42,9 @@ export function wordText(w: Pick<WordItem, 'word' | 'en' | 'ja'>, lang: Lang): s
 /** 곡 정보를 현재 언어로 (번역이 없으면 원래 값) */
 export function songText(s: SongItem, lang: Lang): { title: string; artist: string; hint?: string } {
   const tr = lang === 'en' ? s.en : lang === 'ja' ? (s.ja ?? s.en) : undefined
-  return { title: tr?.title ?? s.title, artist: tr?.artist ?? s.artist, hint: s.hint ? (tr?.hint ?? s.hint) : undefined }
+  // 한국어 화면: 일본어 제목 옆에 한국어 발음을 괄호로 (한자를 못 읽는 사람용)
+  const koTitle = lang === 'ko' && s.ko?.title ? `${s.title} (${s.ko.title})` : undefined
+  return { title: tr?.title ?? koTitle ?? s.title, artist: tr?.artist ?? s.artist, hint: s.hint ? (tr?.hint ?? s.hint) : undefined }
 }
 
 export function topicName(t: T, topic: PlayTopic | 'random'): string {
